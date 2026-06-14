@@ -1,0 +1,4 @@
+{
+  "path": "/tmp/sonarcloud-public-jvm-rules-snapshot.json",
+  "provenance_notes": "This is the committed public JVM default pack imported from the public SonarCloud rules API; it is not a demo seed."
+}

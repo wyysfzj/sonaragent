@@ -1,0 +1,49 @@
+ A .ai-governance/sonar/evidence/final-review-report.md
+ A MEMORY.md
+ A artifacts/SONAR-REPAIR-11/baseline_allowlist.diff
+ A artifacts/SONAR-REPAIR-11/baseline_external_files.txt
+ A artifacts/SONAR-REPAIR-11/commands.jsonl
+ A artifacts/SONAR-REPAIR-11/outputs/20260614T160502_lint.log
+ A artifacts/SONAR-REPAIR-11/outputs/20260614T160507_test.log
+ A artifacts/SONAR-REPAIR-11/outputs/20260614T160512_public-export-tmp.log
+ A artifacts/SONAR-REPAIR-11/outputs/20260614T160517_validate-rules-tmp.log
+ A artifacts/SONAR-REPAIR-11/outputs/20260614T160525_pull-issues.log
+ A artifacts/SONAR-REPAIR-11/outputs/20260614T160530_verify-no-new.log
+ A artifacts/SONAR-REPAIR-11/outputs/20260614T160534_shell-lint.log
+ A artifacts/SONAR-REPAIR-11/outputs/20260614T160540_validate-repair-07.log
+ A artifacts/SONAR-REPAIR-11/outputs/20260614T160546_validate-repair-08.log
+ A artifacts/SONAR-REPAIR-11/outputs/20260614T160553_validate-repair-09.log
+ A artifacts/SONAR-REPAIR-11/outputs/20260614T160558_validate-repair-10.log
+ A artifacts/SONAR-REPAIR-11/outputs/20260614T160723_review-shape.log
+ A artifacts/SONAR-REPAIR-11/outputs/20260614T160729_final-report-shape.log
+ A artifacts/SONAR-REPAIR-11/results.jsonl
+ A artifacts/SONAR-REPAIR-11/summary.md
+ A artifacts/SONAR-REPAIR-11/task.json
+ A review.md
+?? .agents/
+?? .ai-governance/sonar/config.example.json
+?? .ai-governance/sonar/default-rules/
+?? .ai-governance/sonar/evidence/implementation-report.md
+?? .ai-governance/sonar/rules/
+?? .github/
+?? .skills/
+?? AGENTS.md
+?? SonarSkillgoal.md
+?? artifacts/PROCESS-GOV-001/
+?? artifacts/SONAR-GOV-001/
+?? artifacts/SONAR-REPAIR-00/
+?? artifacts/SONAR-REPAIR-01/
+?? artifacts/SONAR-REPAIR-02/
+?? artifacts/SONAR-REPAIR-03/
+?? artifacts/SONAR-REPAIR-04/
+?? artifacts/SONAR-REPAIR-05/
+?? artifacts/SONAR-REPAIR-06/
+?? artifacts/SONAR-REPAIR-07/
+?? artifacts/SONAR-REPAIR-08/
+?? artifacts/SONAR-REPAIR-09/
+?? artifacts/SONAR-REPAIR-10/
+?? artifacts/SONAR-REVIEW-001/
+?? docs/
+?? scripts/
+?? tasks/
+?? tests/

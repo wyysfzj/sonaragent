@@ -1,0 +1,6 @@
+test_internal_language_detection_failure_is_reported (tests.test_sonar_export_rules.SonarExportRulesTests.test_internal_language_detection_failure_is_reported) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.026s
+
+OK

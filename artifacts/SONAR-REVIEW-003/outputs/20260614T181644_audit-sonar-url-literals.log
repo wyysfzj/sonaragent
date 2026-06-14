@@ -1,0 +1,6 @@
+./docs/vscode-copilot-sonar-guide.md:55:export SONAR_HOST_URL="https://sonarqube.company.internal"
+./docs/vscode-copilot-sonar-guide.md:56:export SONAR_TOKEN="***"
+./SonarSkillgoal.md:92:export SONAR_HOST_URL="https://sonarqube.company.internal"
+./SonarSkillgoal.md:93:export SONAR_TOKEN="***"
+./SonarSkillgoal.md:746:export SONAR_HOST_URL="https://sonarqube.company.internal"
+./SonarSkillgoal.md:747:export SONAR_TOKEN="***"

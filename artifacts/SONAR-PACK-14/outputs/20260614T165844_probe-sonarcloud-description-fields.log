@@ -1,0 +1,1 @@
+{"total":1041,"p":1,"ps":1,"rules":[{"key":"java:S1451","type":"CODE_SMELL","impacts":[{"softwareQuality":"MAINTAINABILITY","severity":"BLOCKER"}],"securityStandards":[],"requiredEntitlements":[]}]}

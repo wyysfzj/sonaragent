@@ -1,0 +1,83 @@
+## No commits yet on master
+ A MEMORY.md
+ A artifacts/SONAR-REVIEW-003/baseline_allowlist.diff
+ A artifacts/SONAR-REVIEW-003/baseline_external_files.txt
+ A artifacts/SONAR-REVIEW-003/commands.jsonl
+ A artifacts/SONAR-REVIEW-003/git/diff.patch
+ A artifacts/SONAR-REVIEW-003/git/rev.txt
+ A artifacts/SONAR-REVIEW-003/git/status.txt
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181523_check-task.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181554_lint.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181554_test.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181554_validate-active-kb.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181600_export-public-tmp.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181606_summarize-public-tmp.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181606_validate-public-tmp.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181629_audit-doc-active-kb-refs.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181629_audit-no-secrets.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181629_audit-required-files.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181629_diagnose-counts.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181644_audit-sonar-url-literals.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181644_audit-token-literals.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181704_audit-secret-placeholders.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181805_audit-artifact-gates.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181836_audit-artifact-file-completeness.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181849_audit-artifact-file-completeness-v2.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181905_audit-artifact-file-completeness-final-scope.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181939_pull-issues-smoke.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181939_py-compile.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181939_verify-no-new-smoke.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T181952_audit-doc-agent-matrix.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T182010_audit-doc-agent-matrix-v2.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T182022_audit-cli-required-flags.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T182022_audit-export-cli-help.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T182022_audit-export-subcommand-help.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T182051_audit-stale-doc-wording.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T182247_assert-review-structure.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T182257_final-test.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T182257_final-validate-active-kb.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T182257_validate-pack-18-gate.log
+ A artifacts/SONAR-REVIEW-003/outputs/20260614T182435_gate-validate.log
+ A artifacts/SONAR-REVIEW-003/results.jsonl
+ A artifacts/SONAR-REVIEW-003/summary.md
+ A artifacts/SONAR-REVIEW-003/task.json
+ A review.md
+ A tasks/sonar-review/SONAR-REVIEW-003-current-gap-audit.md
+?? .agents/
+?? .ai-governance/
+?? .github/
+?? .skills/
+?? AGENTS.md
+?? SonarSkillgoal.md
+?? artifacts/PROCESS-GOV-001/
+?? artifacts/SONAR-GOV-001/
+?? artifacts/SONAR-PACK-12/
+?? artifacts/SONAR-PACK-13/
+?? artifacts/SONAR-PACK-14/
+?? artifacts/SONAR-PACK-15/
+?? artifacts/SONAR-PACK-16/
+?? artifacts/SONAR-PACK-17/
+?? artifacts/SONAR-PACK-18/
+?? artifacts/SONAR-REPAIR-00/
+?? artifacts/SONAR-REPAIR-01/
+?? artifacts/SONAR-REPAIR-02/
+?? artifacts/SONAR-REPAIR-03/
+?? artifacts/SONAR-REPAIR-04/
+?? artifacts/SONAR-REPAIR-05/
+?? artifacts/SONAR-REPAIR-06/
+?? artifacts/SONAR-REPAIR-07/
+?? artifacts/SONAR-REPAIR-08/
+?? artifacts/SONAR-REPAIR-09/
+?? artifacts/SONAR-REPAIR-10/
+?? artifacts/SONAR-REPAIR-11/
+?? artifacts/SONAR-REVIEW-001/
+?? artifacts/SONAR-REVIEW-002/
+?? docs/
+?? scripts/
+?? tasks/PROCESS-GOV-001.md
+?? tasks/SONAR-GOV-001.md
+?? tasks/sonar-public-pack/
+?? tasks/sonar-repair/
+?? tasks/sonar-review/SONAR-REVIEW-001-current-gap-audit.md
+?? tasks/sonar-review/SONAR-REVIEW-002-current-gap-audit.md
+?? tests/

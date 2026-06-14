@@ -1,0 +1,20 @@
+{
+  "languages": [
+    {
+      "key": "java",
+      "name": "Java"
+    },
+    {
+      "key": "kotlin-internal",
+      "name": "Kotlin"
+    },
+    {
+      "key": "grvy",
+      "name": "Groovy"
+    },
+    {
+      "key": "scala",
+      "name": "Scala"
+    }
+  ]
+}

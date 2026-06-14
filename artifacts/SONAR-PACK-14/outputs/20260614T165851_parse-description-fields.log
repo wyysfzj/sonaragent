@@ -1,0 +1,14 @@
+{
+  "total": 1041,
+  "key": "java:S1451",
+  "lang": null,
+  "has_htmlDesc": false,
+  "has_mdDesc": false,
+  "fields": [
+    "impacts",
+    "key",
+    "requiredEntitlements",
+    "securityStandards",
+    "type"
+  ]
+}

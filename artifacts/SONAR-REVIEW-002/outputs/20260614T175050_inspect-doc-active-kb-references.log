@@ -1,0 +1,43 @@
+AGENTS.md:22:   - Produce and validate evidence artifacts when executing an atomic task with a task file.
+AGENTS.md:61:- Finalize and validate evidence before claiming PASS.
+AGENTS.md:103:- `python3 scripts/sonar_export_rules.py export --source public --languages java,kotlin,groovy,scala --out-dir .ai-governance/sonar/rules --default-rules-dir .ai-governance/sonar/default-rules`
+AGENTS.md:104:- `python3 scripts/sonar_export_rules.py validate --rules-dir .ai-governance/sonar/rules`
+AGENTS.md:105:- `python3 scripts/sonar_export_rules.py summarize --rules-dir .ai-governance/sonar/rules`
+AGENTS.md:109:- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate <TASK-ID>`
+.skills/sonar-quality-guard/SKILL.md:18:1. Internal project active rules in `.ai-governance/sonar/rules/normalized/active-rules.json`.
+.skills/sonar-quality-guard/SKILL.md:49:3. Prefer internal rules when `.ai-governance/sonar/rules/` exists.
+docs/superpowers/plans/2026-06-14-sonar-governance.md:7:**Architecture:** Use Python 3.11 standard-library scripts with JSON inputs and deterministic Markdown outputs. Keep rule export and normalization in `scripts/sonar_export_rules.py`; keep scanning, issue pulling, and no-new-issue verification as small helper scripts. Store committed public fallback data under `.ai-governance/sonar/default-rules/` and generated active rules under `.ai-governance/sonar/rules/`.
+docs/superpowers/plans/2026-06-14-sonar-governance.md:86:Implement argparse subcommands: `export`, `refresh-public`, `import-public-snapshot`, `summarize`, and `validate`.
+docs/superpowers/plans/2026-06-14-sonar-governance.md:96:Run: `python3 scripts/sonar_export_rules.py export --source public --languages java,kotlin,groovy,scala --out-dir .ai-governance/sonar/rules --default-rules-dir .ai-governance/sonar/default-rules`
+docs/superpowers/plans/2026-06-14-sonar-governance.md:102:Run: `python3 scripts/sonar_export_rules.py validate --rules-dir .ai-governance/sonar/rules`
+docs/superpowers/plans/2026-06-14-sonar-governance.md:175:- [ ] **Step 3: Finalize and validate evidence**
+docs/superpowers/plans/2026-06-14-sonar-governance.md:179:Then run: `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-GOV-001`
+docs/superpowers/plans/2026-06-14-sonar-review-repair.md:45:   - Answer: No. Validation must check the generated structure and consistency because downstream agents consume several files, not only `active-rules.json`.
+docs/superpowers/plans/2026-06-14-sonar-review-repair.md:52:- Evidence gap loop: prove the original patch is empty, identify why untracked files were missed, create a reviewable add-file patch, validate both old and new evidence.
+docs/superpowers/plans/2026-06-14-sonar-review-repair.md:55:- Validation loop: create missing and stale generated-file cases, then harden `validate_rules_dir`.
+docs/superpowers/plans/2026-06-14-sonar-review-repair.md:103:Task: `tasks/sonar-repair/SONAR-REPAIR-04-validate.md`
+docs/superpowers/plans/2026-06-14-sonar-review-repair.md:107:- Major: validate full generated rule pack structure, schema, by-language consistency, by-severity consistency, distilled summaries, and sync evidence.
+docs/superpowers/plans/2026-06-14-sonar-review-repair.md:112:- Hardened `validate`.
+.github/copilot-instructions.md:6:2. Read local Sonar distilled rules for the target language from `.ai-governance/sonar/rules/distilled/` when present, otherwise from `.ai-governance/sonar/default-rules/public-jvm-rules.summary.md`.
+docs/superpowers/plans/2026-06-14-sonar-public-pack-upgrade.md:45:3. Should generated active rules under `.ai-governance/sonar/rules/**` be updated in the pack generation task?
+docs/superpowers/plans/2026-06-14-sonar-public-pack-upgrade.md:49:   - Answer: A committed default pack with materially more than 4 rules, all four JVM languages present, provenance recorded, tests proving it is no longer a seed, and current export/validate evidence passing.
+docs/superpowers/plans/2026-06-14-sonar-public-pack-upgrade.md:55:- Generation loop: import the prepared snapshot, inspect metadata/rule counts, and validate exported active rules from `/tmp`.
+docs/superpowers/plans/2026-06-14-sonar-public-pack-upgrade.md:56:- Final review loop: run tests, export/validate/summarize, evidence gates, and update `review.md` to PASS only when evidence proves the public pack requirement.
+.agents/sonar-remediation-agent.md:20:4. Read the exact local rule summary from `.ai-governance/sonar/rules/distilled/`.
+docs/sonar-agent-governance.md:9:- `scripts/sonar_export_rules.py`: exports, imports, normalizes, summarizes, and validates rules.
+docs/sonar-agent-governance.md:11:- `.ai-governance/sonar/rules/`: generated active rule pack from public, internal, or auto sync.
+docs/sonar-agent-governance.md:44:.ai-governance/sonar/rules/
+docs/sonar-agent-governance.md:67:1. Export or validate committed rules.
+docs/sonar-agent-governance.md:84:Rule sync writes `.ai-governance/sonar/rules/evidence/sync-report.json` and `.ai-governance/sonar/rules/evidence/sync-report.md`.
+.agents/sonar-rules-sync-agent.md:58:   python scripts/sonar_export_rules.py validate \
+.agents/sonar-rules-sync-agent.md:59:     --rules-dir .ai-governance/sonar/rules
+.agents/sonar-rules-sync-agent.md:62:7. Inspect `.ai-governance/sonar/rules/evidence/sync-report.md`.
+docs/superpowers/plans/2026-06-14-sonar-current-review-repair.md:35:1. Should final integration verification write `.ai-governance/sonar/rules/**`?
+docs/superpowers/plans/2026-06-14-sonar-current-review-repair.md:49:- Evidence atomicity loop: run final verification using `/tmp` outputs, then validate the new task gate and confirm no repo generated files are newly touched by the task.
+docs/vscode-copilot-sonar-guide.md:16:python scripts/sonar_export_rules.py validate \
+docs/vscode-copilot-sonar-guide.md:17:  --rules-dir .ai-governance/sonar/rules
+docs/vscode-copilot-sonar-guide.md:85:Read .ai-governance/sonar/rules/distilled/sonar-rules-summary.md and apply only Java rules.
+docs/vscode-copilot-sonar-guide.md:178:- Review `.ai-governance/sonar/rules/evidence/sync-report.md` for fallback and warnings.
+docs/vscode-copilot-sonar-guide.md:184:- Empty rules: run `validate` and inspect the sync report warnings.
+.agents/sonar-vibe-coding-agent.md:12:   - prefer `.ai-governance/sonar/rules/distilled/sonar-rules-summary.md`
+.agents/sonar-vibe-coding-agent.md:29:Read .ai-governance/sonar/rules/distilled/sonar-rules-summary.md and apply only Java rules.

@@ -1,0 +1,71 @@
+--- export rc 0 ---
+usage: sonar_export_rules.py export [-h] [--source {public,internal,auto}]
+                                    [--sonar-url SONAR_URL]
+                                    [--token-env TOKEN_ENV]
+                                    [--project-key PROJECT_KEY]
+                                    [--profile-key PROFILE_KEY]
+                                    [--languages LANGUAGES] [--config CONFIG]
+                                    [--out-dir OUT_DIR]
+                                    [--default-rules-dir DEFAULT_RULES_DIR]
+                                    [--allow-fallback] [--no-fallback]
+                                    [--log-level LOG_LEVEL]
+
+options:
+  -h, --help            show this help message and exit
+  --source {public,internal,auto}
+  --sonar-url SONAR_URL
+  --token-env TOKEN_ENV
+  --project-key PROJECT_KEY
+  --profile-key PROFILE_KEY
+  --languages LANGUAGES
+  --config CONFIG
+  --out-dir OUT_DIR
+  --default-rules-dir DEFAULT_RULES_DIR
+  --allow-fallback
+  --no-fallback
+  --log-level LOG_LEVEL
+
+--- refresh-public rc 0 ---
+usage: sonar_export_rules.py refresh-public [-h] [--input INPUT]
+                                            [--out-dir OUT_DIR]
+                                            [--languages LANGUAGES]
+                                            [--log-level LOG_LEVEL]
+
+options:
+  -h, --help            show this help message and exit
+  --input INPUT
+  --out-dir OUT_DIR
+  --languages LANGUAGES
+  --log-level LOG_LEVEL
+
+--- import-public-snapshot rc 0 ---
+usage: sonar_export_rules.py import-public-snapshot [-h] --input INPUT
+                                                    --out-dir OUT_DIR
+                                                    [--languages LANGUAGES]
+                                                    [--log-level LOG_LEVEL]
+
+options:
+  -h, --help            show this help message and exit
+  --input INPUT
+  --out-dir OUT_DIR
+  --languages LANGUAGES
+  --log-level LOG_LEVEL
+
+--- summarize rc 0 ---
+usage: sonar_export_rules.py summarize [-h] --rules-dir RULES_DIR
+                                       [--log-level LOG_LEVEL]
+
+options:
+  -h, --help            show this help message and exit
+  --rules-dir RULES_DIR
+  --log-level LOG_LEVEL
+
+--- validate rc 0 ---
+usage: sonar_export_rules.py validate [-h] --rules-dir RULES_DIR
+                                      [--log-level LOG_LEVEL]
+
+options:
+  -h, --help            show this help message and exit
+  --rules-dir RULES_DIR
+  --log-level LOG_LEVEL
+

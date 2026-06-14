@@ -1,0 +1,68 @@
+{
+  "counts_by_language": {
+    "groovy": 62,
+    "java": 763,
+    "kotlin": 175,
+    "scala": 41
+  },
+  "counts_by_severity": {
+    "BLOCKER": 75,
+    "CRITICAL": 196,
+    "INFO": 19,
+    "MAJOR": 491,
+    "MINOR": 260
+  },
+  "generated_at": "2026-06-14T09:05:13Z",
+  "languages": [
+    "groovy",
+    "java",
+    "kotlin",
+    "scala"
+  ],
+  "normal_development_requires_public_internet": false,
+  "provenance": {
+    "duplicate_rule_keys": [],
+    "normal_development_requires_public_internet": false,
+    "page_manifest": [
+      {
+        "page": 1,
+        "rules": 500,
+        "url": "https://sonarcloud.io/api/rules/search?organization=sonarsource&languages=java%2Ckotlin%2Cgroovy%2Cscala&ps=500&p=1"
+      },
+      {
+        "page": 2,
+        "rules": 500,
+        "url": "https://sonarcloud.io/api/rules/search?organization=sonarsource&languages=java%2Ckotlin%2Cgroovy%2Cscala&ps=500&p=2"
+      },
+      {
+        "page": 3,
+        "rules": 41,
+        "url": "https://sonarcloud.io/api/rules/search?organization=sonarsource&languages=java%2Ckotlin%2Cgroovy%2Cscala&ps=500&p=3"
+      }
+    ],
+    "page_size": 500,
+    "pages_retrieved": 3,
+    "provenance_notes": "This is the committed public JVM default pack imported from the public SonarCloud rules API; it is not a demo seed.",
+    "public_default_pack_statement": "This is the committed public default pack, not a demo seed.",
+    "raw_counts_by_language": {
+      "groovy": 62,
+      "java": 763,
+      "kotlin": 175,
+      "scala": 41
+    },
+    "retrieval_command": "python3 urllib.request paginated fetch of SonarCloud /api/rules/search",
+    "retrieval_date": "2026-06-14",
+    "retrieved_at": "2026-06-14T09:04:07Z",
+    "snapshot_format": "json",
+    "snapshot_role": "committed_public_default_pack",
+    "source_reference": "SonarCloud public rules API under organization=sonarsource",
+    "source_total": 1041,
+    "source_url": "https://sonarcloud.io/api/rules/search",
+    "source_url_template": "https://sonarcloud.io/api/rules/search?organization=sonarsource&languages=java,kotlin,groovy,scala&ps=500&p=<page>",
+    "transformation_path": "/tmp/sonarcloud-public-jvm-rules-snapshot.json -> scripts/sonar_export_rules.py import-public-snapshot -> .ai-governance/sonar/default-rules/"
+  },
+  "rule_count": 1041,
+  "snapshot_format": "json",
+  "snapshot_input": "/tmp/sonarcloud-public-jvm-rules-snapshot.json",
+  "source": "sonarcloud-public-rules-api"
+}

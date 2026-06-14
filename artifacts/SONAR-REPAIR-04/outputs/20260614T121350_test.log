@@ -1,0 +1,7 @@
+test_validate_fails_when_generated_files_are_missing (tests.test_sonar_export_rules.SonarExportRulesTests.test_validate_fails_when_generated_files_are_missing) ... ok
+test_validate_fails_when_grouped_files_are_stale (tests.test_sonar_export_rules.SonarExportRulesTests.test_validate_fails_when_grouped_files_are_stale) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.034s
+
+OK

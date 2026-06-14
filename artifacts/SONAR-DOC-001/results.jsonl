@@ -1,0 +1,10 @@
+{"log": "artifacts/SONAR-DOC-001/outputs/20260614T194426_check-task.log", "rc": 0, "step": "check-task", "ts": "20260614T194426"}
+{"log": "artifacts/SONAR-DOC-001/outputs/20260614T194445_doc-matrix-red.log", "rc": 1, "step": "doc-matrix-red", "ts": "20260614T194445"}
+{"log": "artifacts/SONAR-DOC-001/outputs/20260614T194821_doc-matrix-green.log", "rc": 0, "step": "doc-matrix-green", "ts": "20260614T194821"}
+{"log": "artifacts/SONAR-DOC-001/outputs/20260614T194847_no-stale-guide-text.log", "rc": 0, "step": "no-stale-guide-text", "ts": "20260614T194847"}
+{"log": "artifacts/SONAR-DOC-001/outputs/20260614T194852_test.log", "rc": 0, "step": "test", "ts": "20260614T194852"}
+{"log": "artifacts/SONAR-DOC-001/outputs/20260614T194856_validate-active-kb.log", "rc": 0, "step": "validate-active-kb", "ts": "20260614T194856"}
+{"log": "artifacts/SONAR-DOC-001/outputs/20260614T194859_lint.log", "rc": 0, "step": "lint", "ts": "20260614T194859"}
+{"log": "artifacts/SONAR-DOC-001/outputs/20260614T194910_counts-audit.log", "rc": 0, "step": "counts-audit", "ts": "20260614T194910"}
+{"log": "artifacts/SONAR-DOC-001/outputs/20260614T194939_scope-audit.log", "rc": 0, "step": "scope-audit", "ts": "20260614T194939"}
+{"log": "artifacts/SONAR-DOC-001/outputs/20260614T195027_gate-validate.log", "rc": 0, "step": "gate-validate", "ts": "20260614T195027"}

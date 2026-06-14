@@ -1,0 +1,17 @@
+usage: sonar_export_rules.py [-h]
+                             {export,refresh-public,import-public-snapshot,summarize,validate}
+                             ...
+
+Export and normalize local Sonar JVM rules
+
+positional arguments:
+  {export,refresh-public,import-public-snapshot,summarize,validate}
+    export              export public, internal, or auto-selected rules
+    refresh-public      refresh public default rules from a prepared snapshot
+    import-public-snapshot
+                        import a prepared public Sonar rules snapshot
+    summarize           regenerate distilled Markdown summaries
+    validate            validate generated normalized rules
+
+options:
+  -h, --help            show this help message and exit

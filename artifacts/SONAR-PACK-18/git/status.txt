@@ -1,0 +1,83 @@
+## No commits yet on master
+ A .ai-governance/sonar/rules/distilled/high-risk-rules.md
+ A .ai-governance/sonar/rules/distilled/sonar-fix-patterns.md
+ A .ai-governance/sonar/rules/distilled/sonar-rules-summary.md
+ A .ai-governance/sonar/rules/evidence/sync-report.json
+ A .ai-governance/sonar/rules/evidence/sync-report.md
+ A .ai-governance/sonar/rules/normalized/active-rules.by-language.json
+ A .ai-governance/sonar/rules/normalized/active-rules.by-severity.json
+ A .ai-governance/sonar/rules/normalized/active-rules.json
+ A .ai-governance/sonar/rules/raw/public-default.raw.json
+ A MEMORY.md
+ A artifacts/SONAR-PACK-18/baseline_allowlist.diff
+ A artifacts/SONAR-PACK-18/baseline_external_files.txt
+ A artifacts/SONAR-PACK-18/commands.jsonl
+ A artifacts/SONAR-PACK-18/git/diff.patch
+ A artifacts/SONAR-PACK-18/git/rev.txt
+ A artifacts/SONAR-PACK-18/git/status.txt
+ A artifacts/SONAR-PACK-18/outputs/20260614T180311_check-task.log
+ A artifacts/SONAR-PACK-18/outputs/20260614T180321_diagnose-active-stale.log
+ A artifacts/SONAR-PACK-18/outputs/20260614T180353_red-active-kb-freshness-test.log
+ A artifacts/SONAR-PACK-18/outputs/20260614T180403_export-active-kb.log
+ A artifacts/SONAR-PACK-18/outputs/20260614T180410_green-active-kb-freshness-test.log
+ A artifacts/SONAR-PACK-18/outputs/20260614T180423_inspect-active-counts.log
+ A artifacts/SONAR-PACK-18/outputs/20260614T180435_full-unittest.log
+ A artifacts/SONAR-PACK-18/outputs/20260614T180441_shell-lint.log
+ A artifacts/SONAR-PACK-18/outputs/20260614T180441_validate-active-kb.log
+ A artifacts/SONAR-PACK-18/outputs/20260614T180447_summarize-active-kb.log
+ A artifacts/SONAR-PACK-18/outputs/20260614T180451_validate-after-summarize.log
+ A artifacts/SONAR-PACK-18/outputs/20260614T180641_final-full-unittest.log
+ A artifacts/SONAR-PACK-18/outputs/20260614T180647_diagnose-status-granularity.log
+ A artifacts/SONAR-PACK-18/outputs/20260614T180741_lint.log
+ A artifacts/SONAR-PACK-18/outputs/20260614T180741_test.log
+ A artifacts/SONAR-PACK-18/outputs/20260614T180905_gate-validate.log
+ A artifacts/SONAR-PACK-18/results.jsonl
+ A artifacts/SONAR-PACK-18/summary.md
+ A artifacts/SONAR-PACK-18/task.json
+ A review.md
+ A tasks/sonar-public-pack/SONAR-PACK-18-active-kb-sync.md
+ A tests/test_sonar_export_rules.py
+?? .agents/
+?? .ai-governance/sonar/config.example.json
+?? .ai-governance/sonar/default-rules/
+?? .ai-governance/sonar/evidence/
+?? .github/
+?? .skills/
+?? AGENTS.md
+?? SonarSkillgoal.md
+?? artifacts/PROCESS-GOV-001/
+?? artifacts/SONAR-GOV-001/
+?? artifacts/SONAR-PACK-12/
+?? artifacts/SONAR-PACK-13/
+?? artifacts/SONAR-PACK-14/
+?? artifacts/SONAR-PACK-15/
+?? artifacts/SONAR-PACK-16/
+?? artifacts/SONAR-PACK-17/
+?? artifacts/SONAR-REPAIR-00/
+?? artifacts/SONAR-REPAIR-01/
+?? artifacts/SONAR-REPAIR-02/
+?? artifacts/SONAR-REPAIR-03/
+?? artifacts/SONAR-REPAIR-04/
+?? artifacts/SONAR-REPAIR-05/
+?? artifacts/SONAR-REPAIR-06/
+?? artifacts/SONAR-REPAIR-07/
+?? artifacts/SONAR-REPAIR-08/
+?? artifacts/SONAR-REPAIR-09/
+?? artifacts/SONAR-REPAIR-10/
+?? artifacts/SONAR-REPAIR-11/
+?? artifacts/SONAR-REVIEW-001/
+?? artifacts/SONAR-REVIEW-002/
+?? docs/
+?? scripts/
+?? tasks/PROCESS-GOV-001.md
+?? tasks/SONAR-GOV-001.md
+?? tasks/sonar-public-pack/SONAR-PACK-12-planning.md
+?? tasks/sonar-public-pack/SONAR-PACK-13-source-discovery.md
+?? tasks/sonar-public-pack/SONAR-PACK-14-importer-compatibility.md
+?? tasks/sonar-public-pack/SONAR-PACK-15-public-pack-generation.md
+?? tasks/sonar-public-pack/SONAR-PACK-16-validation-docs.md
+?? tasks/sonar-public-pack/SONAR-PACK-17-final-review.md
+?? tasks/sonar-repair/
+?? tasks/sonar-review/
+?? tests/__pycache__/
+?? tests/fixtures/

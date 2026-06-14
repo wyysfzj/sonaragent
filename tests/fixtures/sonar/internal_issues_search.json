@@ -1,0 +1,33 @@
+{
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 500,
+    "total": 2
+  },
+  "issues": [
+    {
+      "key": "ISSUE-1",
+      "rule": "java:S112",
+      "severity": "MAJOR",
+      "component": "demo:src/main/java/App.java",
+      "project": "demo",
+      "line": 12,
+      "status": "OPEN",
+      "type": "CODE_SMELL",
+      "message": "Generic exceptions should never be thrown",
+      "language": "java"
+    },
+    {
+      "key": "ISSUE-2",
+      "rule": "kotlin:S6518",
+      "severity": "CRITICAL",
+      "component": "demo:src/main/kotlin/App.kt",
+      "project": "demo",
+      "line": 8,
+      "status": "OPEN",
+      "type": "BUG",
+      "message": "Nullable values should not be dereferenced unsafely",
+      "language": "kotlin"
+    }
+  ]
+}

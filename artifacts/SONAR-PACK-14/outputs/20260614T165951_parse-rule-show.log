@@ -1,0 +1,42 @@
+{
+  "top_keys": [
+    "actives",
+    "rule"
+  ],
+  "rule_keys": [
+    "cleanCodeAttribute",
+    "cleanCodeAttributeCategory",
+    "createdAt",
+    "debtOverloaded",
+    "debtRemFnOffset",
+    "debtRemFnType",
+    "defaultDebtRemFnOffset",
+    "defaultDebtRemFnType",
+    "defaultRemFnBaseEffort",
+    "defaultRemFnType",
+    "impacts",
+    "isExternal",
+    "isTemplate",
+    "key",
+    "lang",
+    "langName",
+    "name",
+    "params",
+    "remFnBaseEffort",
+    "remFnOverloaded",
+    "remFnType",
+    "repo",
+    "requiredEntitlements",
+    "scope",
+    "securityStandards",
+    "severity",
+    "status",
+    "sysTags",
+    "type"
+  ],
+  "has_htmlDesc": false,
+  "has_mdDesc": false,
+  "name": "Track lack of copyright and license headers",
+  "severity": "BLOCKER",
+  "lang": "java"
+}

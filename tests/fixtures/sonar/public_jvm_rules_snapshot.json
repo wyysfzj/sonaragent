@@ -1,0 +1,68 @@
+{
+  "source": "prepared-public-sonar-jvm-snapshot",
+  "provenance": {
+    "source_type": "prepared_snapshot",
+    "snapshot_role": "offline_fallback_seed",
+    "importer": "scripts/sonar_export_rules.py import-public-snapshot",
+    "note": "Use JSON, XML, or CSV import to replace this seed with a fuller public JVM Sonar rule snapshot when a traceable machine-readable source is available."
+  },
+  "languages": ["java", "kotlin", "groovy", "scala"],
+  "rules": [
+    {
+      "key": "java:S112",
+      "language": "java",
+      "name": "Generic exceptions should never be thrown",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "tags": ["error-handling"],
+      "htmlDesc": "Throw specific exception types so callers can handle failures precisely.",
+      "agent_summary": "Use specific exception types instead of throwing Exception, Throwable, or RuntimeException directly.",
+      "bad_pattern": "Throwing new Exception or RuntimeException for domain failures.",
+      "good_pattern": "Throwing a domain-specific or standard precise exception.",
+      "fix_strategy": "Replace broad throws with the narrowest meaningful exception without changing behavior.",
+      "false_positive_note": "Do not change public APIs without checking callers."
+    },
+    {
+      "key": "kotlin:S6518",
+      "language": "kotlin",
+      "name": "Nullable values should not be dereferenced unsafely",
+      "severity": "CRITICAL",
+      "type": "BUG",
+      "tags": ["null-safety"],
+      "htmlDesc": "Avoid using not-null assertions when a nullable value can be handled explicitly.",
+      "agent_summary": "Handle nullable Kotlin values explicitly instead of using unsafe not-null assertions.",
+      "bad_pattern": "Using value!! when value may be null.",
+      "good_pattern": "Use safe calls, Elvis operators, or explicit validation.",
+      "fix_strategy": "Replace unsafe dereference with explicit null handling that preserves behavior.",
+      "false_positive_note": "Do not hide required validation failures by silently returning defaults."
+    },
+    {
+      "key": "groovy:S1192",
+      "language": "groovy",
+      "name": "String literals should not be duplicated",
+      "severity": "MINOR",
+      "type": "CODE_SMELL",
+      "tags": ["design"],
+      "htmlDesc": "Repeated string literals make Groovy code harder to maintain.",
+      "agent_summary": "Extract repeated Groovy string literals only when the name improves clarity.",
+      "bad_pattern": "Repeating the same magic string across a class.",
+      "good_pattern": "Use a well-named constant for repeated domain strings.",
+      "fix_strategy": "Extract repeated literals locally without widening visibility unnecessarily.",
+      "false_positive_note": "Do not extract one-off literals or reduce readability."
+    },
+    {
+      "key": "scala:S3776",
+      "language": "scala",
+      "name": "Cognitive Complexity of functions should not be too high",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "tags": ["brain-overload"],
+      "htmlDesc": "Complex Scala functions should be split into clearer behavior-preserving units.",
+      "agent_summary": "Keep Scala functions understandable by reducing nested control flow.",
+      "bad_pattern": "Deeply nested match, if, and loop structures in one function.",
+      "good_pattern": "Small named helpers that preserve the same semantics.",
+      "fix_strategy": "Extract cohesive helper functions only after tests prove behavior.",
+      "false_positive_note": "Do not refactor complex business logic without adequate tests."
+    }
+  ]
+}

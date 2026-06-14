@@ -1,0 +1,3 @@
+{"log": "artifacts/PROCESS-GOV-001/outputs/20260614T111311_lint.log", "rc": 0, "step": "lint", "ts": "20260614T111311"}
+{"log": "artifacts/PROCESS-GOV-001/outputs/20260614T111319_test.log", "rc": 1, "step": "test", "ts": "20260614T111319"}
+{"log": "artifacts/PROCESS-GOV-001/outputs/20260614T111342_test.log", "rc": 0, "step": "test", "ts": "20260614T111342"}

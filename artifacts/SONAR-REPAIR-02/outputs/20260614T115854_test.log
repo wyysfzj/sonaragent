@@ -1,0 +1,9 @@
+test_project_profile_precedence_wins_over_explicit_profiles (tests.test_sonar_export_rules.SonarExportRulesTests.test_project_profile_precedence_wins_over_explicit_profiles) ... ok
+test_explicit_profiles_used_when_project_profiles_missing (tests.test_sonar_export_rules.SonarExportRulesTests.test_explicit_profiles_used_when_project_profiles_missing) ... ok
+test_internal_language_keys_are_detected_from_api (tests.test_sonar_export_rules.SonarExportRulesTests.test_internal_language_keys_are_detected_from_api) ... ok
+test_language_key_overrides_beat_detected_keys (tests.test_sonar_export_rules.SonarExportRulesTests.test_language_key_overrides_beat_detected_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.030s
+
+OK

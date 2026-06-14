@@ -1,0 +1,155 @@
+test_auto_mode_falls_back_to_public_default_when_internal_config_missing (test_sonar_export_rules.SonarExportRulesTests.test_auto_mode_falls_back_to_public_default_when_internal_config_missing) ... ERROR
+test_auto_mode_uses_internal_rules_when_config_complete (test_sonar_export_rules.SonarExportRulesTests.test_auto_mode_uses_internal_rules_when_config_complete) ... ERROR
+test_distilled_markdown_summaries_are_generated (test_sonar_export_rules.SonarExportRulesTests.test_distilled_markdown_summaries_are_generated) ... ERROR
+test_internal_api_fixture_rules_normalize_correctly (test_sonar_export_rules.SonarExportRulesTests.test_internal_api_fixture_rules_normalize_correctly) ... ERROR
+test_language_filtering_works_for_jvm_languages (test_sonar_export_rules.SonarExportRulesTests.test_language_filtering_works_for_jvm_languages) ... ERROR
+test_language_key_overrides_work (test_sonar_export_rules.SonarExportRulesTests.test_language_key_overrides_work) ... ERROR
+test_pagination_is_handled (test_sonar_export_rules.SonarExportRulesTests.test_pagination_is_handled) ... ERROR
+test_public_default_rules_load_successfully (test_sonar_export_rules.SonarExportRulesTests.test_public_default_rules_load_successfully) ... ERROR
+test_token_redaction_works (test_sonar_export_rules.SonarExportRulesTests.test_token_redaction_works) ... ERROR
+test_validation_fails_clearly_when_no_usable_rules_exist (test_sonar_export_rules.SonarExportRulesTests.test_validation_fails_clearly_when_no_usable_rules_exist) ... ERROR
+
+======================================================================
+ERROR: test_auto_mode_falls_back_to_public_default_when_internal_config_missing (test_sonar_export_rules.SonarExportRulesTests.test_auto_mode_falls_back_to_public_default_when_internal_config_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 87, in test_auto_mode_falls_back_to_public_default_when_internal_config_missing
+    module = load_module()
+             ^^^^^^^^^^^^^
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 17, in load_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/cfcc/Workshop/myprojects/sonaragent/scripts/sonar_export_rules.py'
+
+======================================================================
+ERROR: test_auto_mode_uses_internal_rules_when_config_complete (test_sonar_export_rules.SonarExportRulesTests.test_auto_mode_uses_internal_rules_when_config_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 122, in test_auto_mode_uses_internal_rules_when_config_complete
+    module = load_module()
+             ^^^^^^^^^^^^^
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 17, in load_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/cfcc/Workshop/myprojects/sonaragent/scripts/sonar_export_rules.py'
+
+======================================================================
+ERROR: test_distilled_markdown_summaries_are_generated (test_sonar_export_rules.SonarExportRulesTests.test_distilled_markdown_summaries_are_generated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 198, in test_distilled_markdown_summaries_are_generated
+    module = load_module()
+             ^^^^^^^^^^^^^
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 17, in load_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/cfcc/Workshop/myprojects/sonaragent/scripts/sonar_export_rules.py'
+
+======================================================================
+ERROR: test_internal_api_fixture_rules_normalize_correctly (test_sonar_export_rules.SonarExportRulesTests.test_internal_api_fixture_rules_normalize_correctly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 70, in test_internal_api_fixture_rules_normalize_correctly
+    module = load_module()
+             ^^^^^^^^^^^^^
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 17, in load_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/cfcc/Workshop/myprojects/sonaragent/scripts/sonar_export_rules.py'
+
+======================================================================
+ERROR: test_language_filtering_works_for_jvm_languages (test_sonar_export_rules.SonarExportRulesTests.test_language_filtering_works_for_jvm_languages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 148, in test_language_filtering_works_for_jvm_languages
+    module = load_module()
+             ^^^^^^^^^^^^^
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 17, in load_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/cfcc/Workshop/myprojects/sonaragent/scripts/sonar_export_rules.py'
+
+======================================================================
+ERROR: test_language_key_overrides_work (test_sonar_export_rules.SonarExportRulesTests.test_language_key_overrides_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 159, in test_language_key_overrides_work
+    module = load_module()
+             ^^^^^^^^^^^^^
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 17, in load_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/cfcc/Workshop/myprojects/sonaragent/scripts/sonar_export_rules.py'
+
+======================================================================
+ERROR: test_pagination_is_handled (test_sonar_export_rules.SonarExportRulesTests.test_pagination_is_handled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 184, in test_pagination_is_handled
+    module = load_module()
+             ^^^^^^^^^^^^^
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 17, in load_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/cfcc/Workshop/myprojects/sonaragent/scripts/sonar_export_rules.py'
+
+======================================================================
+ERROR: test_public_default_rules_load_successfully (test_sonar_export_rules.SonarExportRulesTests.test_public_default_rules_load_successfully)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 36, in test_public_default_rules_load_successfully
+    module = load_module()
+             ^^^^^^^^^^^^^
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 17, in load_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/cfcc/Workshop/myprojects/sonaragent/scripts/sonar_export_rules.py'
+
+======================================================================
+ERROR: test_token_redaction_works (test_sonar_export_rules.SonarExportRulesTests.test_token_redaction_works)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 178, in test_token_redaction_works
+    module = load_module()
+             ^^^^^^^^^^^^^
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 17, in load_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/cfcc/Workshop/myprojects/sonaragent/scripts/sonar_export_rules.py'
+
+======================================================================
+ERROR: test_validation_fails_clearly_when_no_usable_rules_exist (test_sonar_export_rules.SonarExportRulesTests.test_validation_fails_clearly_when_no_usable_rules_exist)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 211, in test_validation_fails_clearly_when_no_usable_rules_exist
+    module = load_module()
+             ^^^^^^^^^^^^^
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 17, in load_module
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/cfcc/Workshop/myprojects/sonaragent/scripts/sonar_export_rules.py'
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+FAILED (errors=10)

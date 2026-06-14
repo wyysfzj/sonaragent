@@ -1,0 +1,7 @@
+{"log": "artifacts/SONAR-REPAIR-07/outputs/20260614T155024_lint.log", "rc": 0, "step": "lint", "ts": "20260614T155024"}
+{"log": "artifacts/SONAR-REPAIR-07/outputs/20260614T155029_check-task-08.log", "rc": 0, "step": "check-task-08", "ts": "20260614T155029"}
+{"log": "artifacts/SONAR-REPAIR-07/outputs/20260614T155034_check-task-09.log", "rc": 0, "step": "check-task-09", "ts": "20260614T155034"}
+{"log": "artifacts/SONAR-REPAIR-07/outputs/20260614T155040_check-task-10.log", "rc": 0, "step": "check-task-10", "ts": "20260614T155040"}
+{"log": "artifacts/SONAR-REPAIR-07/outputs/20260614T155045_check-task-11.log", "rc": 0, "step": "check-task-11", "ts": "20260614T155045"}
+{"log": "artifacts/SONAR-REPAIR-07/outputs/20260614T155050_test.log", "rc": 0, "step": "test", "ts": "20260614T155050"}
+{"log": "artifacts/SONAR-REPAIR-07/outputs/20260614T155157_diagnose-status-granularity.log", "rc": 0, "step": "diagnose-status-granularity", "ts": "20260614T155157"}

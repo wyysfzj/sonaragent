@@ -1,0 +1,8 @@
+{"log": "artifacts/SONAR-REPAIR-09/outputs/20260614T155743_red-language-warning.log", "rc": 1, "step": "red-language-warning", "ts": "20260614T155743"}
+{"log": "artifacts/SONAR-REPAIR-09/outputs/20260614T155804_lint.log", "rc": 0, "step": "lint", "ts": "20260614T155804"}
+{"log": "artifacts/SONAR-REPAIR-09/outputs/20260614T155809_target-test.log", "rc": 0, "step": "target-test", "ts": "20260614T155809"}
+{"log": "artifacts/SONAR-REPAIR-09/outputs/20260614T155813_test.log", "rc": 0, "step": "test", "ts": "20260614T155813"}
+{"log": "artifacts/SONAR-REPAIR-09/outputs/20260614T155818_public-export-tmp.log", "rc": 0, "step": "public-export-tmp", "ts": "20260614T155818"}
+{"log": "artifacts/SONAR-REPAIR-09/outputs/20260614T155825_validate-rules-tmp.log", "rc": 0, "step": "validate-rules-tmp", "ts": "20260614T155825"}
+{"log": "artifacts/SONAR-REPAIR-09/outputs/20260614T155831_docs-importer-formats.log", "rc": 0, "step": "docs-importer-formats", "ts": "20260614T155831"}
+{"log": "artifacts/SONAR-REPAIR-09/outputs/20260614T155903_diagnose-status-granularity.log", "rc": 0, "step": "diagnose-status-granularity", "ts": "20260614T155903"}

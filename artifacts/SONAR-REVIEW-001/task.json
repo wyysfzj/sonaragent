@@ -1,0 +1,13 @@
+{
+  "task_id": "SONAR-REVIEW-001",
+  "task_file": "tasks/sonar-review/SONAR-REVIEW-001-current-gap-audit.md",
+  "allowlist": [
+    "tasks/sonar-review/SONAR-REVIEW-001-current-gap-audit.md",
+    "review.md",
+    "MEMORY.md",
+    "artifacts/SONAR-REVIEW-001/**"
+  ],
+  "init_ts": "20260614T153111",
+  "baseline_dirty": true,
+  "repo_root": "/Users/cfcc/Workshop/myprojects/sonaragent"
+}

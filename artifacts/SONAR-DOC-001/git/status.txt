@@ -1,0 +1,21 @@
+## No commits yet on master
+ A MEMORY.md
+ A docs/vscode-copilot-sonar-guide.md
+ A tasks/sonar-docs/SONAR-DOC-001-vscode-copilot-guide-enhancement.md
+?? .agents/
+?? .ai-governance/
+?? .github/
+?? .skills/
+?? AGENTS.md
+?? SonarSkillgoal.md
+?? artifacts/
+?? docs/sonar-agent-governance.md
+?? docs/superpowers/
+?? review.md
+?? scripts/
+?? tasks/PROCESS-GOV-001.md
+?? tasks/SONAR-GOV-001.md
+?? tasks/sonar-public-pack/
+?? tasks/sonar-repair/
+?? tasks/sonar-review/
+?? tests/

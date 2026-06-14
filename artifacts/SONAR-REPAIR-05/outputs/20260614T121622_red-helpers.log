@@ -1,0 +1,30 @@
+test_auto_mode_no_fallback_fails_without_internal_config (tests.test_sonar_export_rules.SonarExportRulesTests.test_auto_mode_no_fallback_fails_without_internal_config) ... ERROR:root:Auto mode requires complete internal configuration when fallback is disabled.
+ok
+test_verify_no_new_issues_fails_for_new_major_by_default (tests.test_sonar_export_rules.SonarExportRulesTests.test_verify_no_new_issues_fails_for_new_major_by_default) ... FAIL
+test_pull_issues_live_mode_applies_language_key_overrides (tests.test_sonar_export_rules.SonarExportRulesTests.test_pull_issues_live_mode_applies_language_key_overrides) ... FAIL
+
+======================================================================
+FAIL: test_verify_no_new_issues_fails_for_new_major_by_default (tests.test_sonar_export_rules.SonarExportRulesTests.test_verify_no_new_issues_fails_for_new_major_by_default)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 563, in test_verify_no_new_issues_fails_for_new_major_by_default
+    self.assertEqual(proc.returncode, 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_pull_issues_live_mode_applies_language_key_overrides (tests.test_sonar_export_rules.SonarExportRulesTests.test_pull_issues_live_mode_applies_language_key_overrides)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 612, in test_pull_issues_live_mode_applies_language_key_overrides
+    self.assertEqual(fake.calls[0][1]["languages"], "grvy")
+AssertionError: 'groovy' != 'grvy'
+- groovy
+?   --
++ grvy
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.056s
+
+FAILED (failures=2)
+Wrote 0 issue(s) to /var/folders/sk/ztjhws892vb_t2v7fplsqk7h0000gn/T/tmpo78_6_o7/issues.json

@@ -1,0 +1,8 @@
+artifacts/SONAR-GOV-001 results=ok summary=ok diff=ok outputs=29
+artifacts/SONAR-REPAIR-00 results=ok summary=ok diff=ok outputs=11
+artifacts/SONAR-REPAIR-01 results=ok summary=ok diff=ok outputs=8
+artifacts/SONAR-REPAIR-02 results=ok summary=ok diff=ok outputs=5
+artifacts/SONAR-REPAIR-03 results=ok summary=ok diff=ok outputs=8
+artifacts/SONAR-REPAIR-04 results=ok summary=ok diff=ok outputs=7
+artifacts/SONAR-REPAIR-05 results=ok summary=ok diff=ok outputs=6
+artifacts/SONAR-REPAIR-06 results=ok summary=ok diff=ok outputs=17

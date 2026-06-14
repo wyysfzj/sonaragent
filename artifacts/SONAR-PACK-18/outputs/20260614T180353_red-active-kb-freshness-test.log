@@ -1,0 +1,14 @@
+test_committed_public_active_kb_matches_default_pack (tests.test_sonar_export_rules.SonarExportRulesTests.test_committed_public_active_kb_matches_default_pack) ... FAIL
+
+======================================================================
+FAIL: test_committed_public_active_kb_matches_default_pack (tests.test_sonar_export_rules.SonarExportRulesTests.test_committed_public_active_kb_matches_default_pack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 139, in test_committed_public_active_kb_matches_default_pack
+    self.assertEqual(len(active["rules"]), metadata["rule_count"])
+AssertionError: 4 != 1041
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

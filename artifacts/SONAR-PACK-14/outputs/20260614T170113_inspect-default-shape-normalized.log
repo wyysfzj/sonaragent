@@ -1,0 +1,9 @@
+{
+  "rule_count": 1,
+  "key": "java:S1451",
+  "language": "java",
+  "severity": "BLOCKER",
+  "tags": [
+    "convention"
+  ]
+}

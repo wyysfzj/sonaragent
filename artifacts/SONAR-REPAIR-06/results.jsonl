@@ -1,0 +1,17 @@
+{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121833_lint.log", "rc": 0, "step": "lint", "ts": "20260614T121833"}
+{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121837_test.log", "rc": 0, "step": "test", "ts": "20260614T121837"}
+{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121843_public-export.log", "rc": 0, "step": "public-export", "ts": "20260614T121843"}
+{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121847_validate-rules.log", "rc": 0, "step": "validate-rules", "ts": "20260614T121847"}
+{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121855_summarize.log", "rc": 0, "step": "summarize", "ts": "20260614T121855"}
+{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121859_pull-issues.log", "rc": 0, "step": "pull-issues", "ts": "20260614T121859"}
+{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121908_verify-no-new.log", "rc": 0, "step": "verify-no-new", "ts": "20260614T121908"}
+{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121912_shell-lint.log", "rc": 0, "step": "shell-lint", "ts": "20260614T121912"}
+{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121917_validate-repair-01.log", "rc": 0, "step": "validate-repair-01", "ts": "20260614T121917"}
+{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121924_validate-repair-02.log", "rc": 0, "step": "validate-repair-02", "ts": "20260614T121924"}
+{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121929_validate-repair-03.log", "rc": 0, "step": "validate-repair-03", "ts": "20260614T121929"}
+{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121933_validate-repair-04.log", "rc": 0, "step": "validate-repair-04", "ts": "20260614T121933"}
+{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121937_validate-repair-05.log", "rc": 0, "step": "validate-repair-05", "ts": "20260614T121937"}
+{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121942_validate-planning-00.log", "rc": 0, "step": "validate-planning-00", "ts": "20260614T121942"}
+{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T122010_py-compile.log", "rc": 0, "step": "py-compile", "ts": "20260614T122010"}
+{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T122127_report-check.log", "rc": 0, "step": "report-check", "ts": "20260614T122127"}
+{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T122150_patch.log", "rc": 0, "step": "patch", "ts": "20260614T122150"}

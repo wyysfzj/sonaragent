@@ -1,0 +1,45 @@
+ A MEMORY.md
+ A artifacts/SONAR-REPAIR-09/baseline_allowlist.diff
+ A artifacts/SONAR-REPAIR-09/baseline_external_files.txt
+ A artifacts/SONAR-REPAIR-09/commands.jsonl
+ A artifacts/SONAR-REPAIR-09/outputs/20260614T155743_red-language-warning.log
+ A artifacts/SONAR-REPAIR-09/outputs/20260614T155804_lint.log
+ A artifacts/SONAR-REPAIR-09/outputs/20260614T155809_target-test.log
+ A artifacts/SONAR-REPAIR-09/outputs/20260614T155813_test.log
+ A artifacts/SONAR-REPAIR-09/outputs/20260614T155818_public-export-tmp.log
+ A artifacts/SONAR-REPAIR-09/outputs/20260614T155825_validate-rules-tmp.log
+ A artifacts/SONAR-REPAIR-09/outputs/20260614T155831_docs-importer-formats.log
+ A artifacts/SONAR-REPAIR-09/results.jsonl
+ A artifacts/SONAR-REPAIR-09/summary.md
+ A artifacts/SONAR-REPAIR-09/task.json
+ A docs/vscode-copilot-sonar-guide.md
+ A scripts/sonar_export_rules.py
+ A tests/test_sonar_export_rules.py
+?? .agents/
+?? .ai-governance/
+?? .github/
+?? .skills/
+?? AGENTS.md
+?? SonarSkillgoal.md
+?? artifacts/PROCESS-GOV-001/
+?? artifacts/SONAR-GOV-001/
+?? artifacts/SONAR-REPAIR-00/
+?? artifacts/SONAR-REPAIR-01/
+?? artifacts/SONAR-REPAIR-02/
+?? artifacts/SONAR-REPAIR-03/
+?? artifacts/SONAR-REPAIR-04/
+?? artifacts/SONAR-REPAIR-05/
+?? artifacts/SONAR-REPAIR-06/
+?? artifacts/SONAR-REPAIR-07/
+?? artifacts/SONAR-REPAIR-08/
+?? artifacts/SONAR-REVIEW-001/
+?? docs/sonar-agent-governance.md
+?? docs/superpowers/
+?? review.md
+?? scripts/__pycache__/
+?? scripts/sonar_pull_issues.py
+?? scripts/sonar_scan.sh
+?? scripts/sonar_verify_no_new_issues.py
+?? tasks/
+?? tests/__pycache__/
+?? tests/fixtures/

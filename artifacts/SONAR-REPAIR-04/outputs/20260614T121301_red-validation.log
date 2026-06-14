@@ -1,0 +1,23 @@
+test_validate_fails_when_generated_files_are_missing (tests.test_sonar_export_rules.SonarExportRulesTests.test_validate_fails_when_generated_files_are_missing) ... FAIL
+test_validate_fails_when_grouped_files_are_stale (tests.test_sonar_export_rules.SonarExportRulesTests.test_validate_fails_when_grouped_files_are_stale) ... FAIL
+
+======================================================================
+FAIL: test_validate_fails_when_generated_files_are_missing (tests.test_sonar_export_rules.SonarExportRulesTests.test_validate_fails_when_generated_files_are_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 416, in test_validate_fails_when_generated_files_are_missing
+    self.assertTrue(any("high-risk-rules.md" in error for error in errors))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_validate_fails_when_grouped_files_are_stale (tests.test_sonar_export_rules.SonarExportRulesTests.test_validate_fails_when_grouped_files_are_stale)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 437, in test_validate_fails_when_grouped_files_are_stale
+    self.assertTrue(any("active-rules.by-language.json" in error for error in errors))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.027s
+
+FAILED (failures=2)

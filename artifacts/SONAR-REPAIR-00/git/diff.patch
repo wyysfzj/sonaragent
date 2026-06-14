@@ -1,0 +1,743 @@
+diff --git a/docs/superpowers/plans/2026-06-14-sonar-review-repair.md b/docs/superpowers/plans/2026-06-14-sonar-review-repair.md
+new file mode 100644
+index 0000000..2d7079e
+--- /dev/null
++++ b/docs/superpowers/plans/2026-06-14-sonar-review-repair.md
+@@ -0,0 +1,171 @@
++# Sonar Review Repair Plan
++
++Date: 2026-06-14
++
++## Objective
++
++Fully resolve every finding in `review.md` so the Sonar governance implementation satisfies `SonarSkillgoal.md`, with repo-wide process compliance from `AGENTS.md` and `MEMORY.md`.
++
++## Brainstorming Result
++
++Intent:
++
++- Repair implementation gaps, not expand scope beyond `SonarSkillgoal.md`.
++- Preserve stdlib-only Python and local offline operation.
++- Keep private Sonar data parameterized and redacted.
++- Produce evidence that can be reviewed from `artifacts/<TASK-ID>/`.
++
++Success criteria:
++
++- `review.md` Critical, Major, and Minor findings are fixed or re-reviewed with concrete evidence.
++- New tests prove each repaired behavior.
++- Every coding wave follows RED-GREEN-REFACTOR and Atomic Evidence Gates.
++- `SONAR-GOV-001` has a non-empty reviewable patch even though the repository has no baseline commit.
++- `MEMORY.md` records the repair waves, decisions, evidence paths, and remaining follow-ups.
++
++Constraints:
++
++- No hardcoded internal URL, token, project key, profile key, or private rule content.
++- No fabricated public Sonar rules. Public rule data must come from a traceable source or an importer path must make the source requirement explicit.
++- No non-stdlib Python runtime dependency.
++- No unrelated refactor.
++
++## Grill-Me Decision Questions
++
++1. Should explicit profile keys override project active rules?
++   - Answer: No. Source precedence is fixed by `SonarSkillgoal.md`: internal project active rules, then internal explicit profile rules, then public defaults.
++
++2. Should explicit language-key config override API-detected language keys?
++   - Answer: Yes. Language key precedence is config override, then internal API detection, then default mapping.
++
++3. Should a small hand-authored default pack be kept as production public rules?
++   - Answer: No. The public pack must be traceable. If a full prepared snapshot cannot be obtained in this workspace, the importer path must state that condition and avoid made-up rule content.
++
++4. Should validation remain a smoke check?
++   - Answer: No. Validation must check the generated structure and consistency because downstream agents consume several files, not only `active-rules.json`.
++
++5. Should helper defaults require explicit `--fail-on MAJOR`?
++   - Answer: No. The default no-new-issues gate should include BLOCKER, CRITICAL, and MAJOR to match the spec wording.
++
++## Diagnose Feedback Loops
++
++- Evidence gap loop: prove the original patch is empty, identify why untracked files were missed, create a reviewable add-file patch, validate both old and new evidence.
++- Internal sync loop: write failing tests for project-profile precedence and language-key detection, then repair the minimal branch logic.
++- Importer loop: write failing tests for XML and CSV snapshots, then add stdlib parsers and normalize them through the existing schema.
++- Validation loop: create missing and stale generated-file cases, then harden `validate_rules_dir`.
++- Helper loop: create failing tests for issue language mapping and default severity behavior, then align helpers.
++
++## Wave Decomposition
++
++### Wave 1: Evidence Repair
++
++Task: `tasks/sonar-repair/SONAR-REPAIR-01-evidence.md`
++
++Fixes:
++
++- Critical: empty `artifacts/SONAR-GOV-001/git/diff.patch`.
++
++Output:
++
++- Non-empty `SONAR-GOV-001` patch showing untracked implementation content.
++- Fresh evidence under `artifacts/SONAR-REPAIR-01/`.
++
++### Wave 2: Internal Precedence And Language Detection
++
++Task: `tasks/sonar-repair/SONAR-REPAIR-02-internal.md`
++
++Fixes:
++
++- Critical: project active rules must take precedence over explicit profile rules.
++- Major: detect internal language keys when the API exposes them.
++
++Output:
++
++- Tests and implementation for rule-source precedence.
++- Tests and implementation for language-key detection and override priority.
++
++### Wave 3: Snapshot Importer And Public Pack
++
++Task: `tasks/sonar-repair/SONAR-REPAIR-03-snapshot.md`
++
++Fixes:
++
++- Major: JSON/XML/CSV snapshot importer support.
++- Major: replace the demo public pack with traceable public JVM rule data, or document a compliant importer path without inventing rules when no traceable snapshot is available.
++
++Output:
++
++- JSON, XML, and CSV importer tests and implementation.
++- Public pack metadata with provenance and rule counts.
++
++### Wave 4: Validation Hardening
++
++Task: `tasks/sonar-repair/SONAR-REPAIR-04-validate.md`
++
++Fixes:
++
++- Major: validate full generated rule pack structure, schema, by-language consistency, by-severity consistency, distilled summaries, and sync evidence.
++- Major: test missing and stale generated-file failure cases.
++
++Output:
++
++- Hardened `validate`.
++- Tests proving failure on missing or stale generated files.
++
++### Wave 5: Issue Helpers And Cleanup
++
++Task: `tasks/sonar-repair/SONAR-REPAIR-05-helpers.md`
++
++Fixes:
++
++- Minor: remove unused imports.
++- Minor: apply language-key overrides in live issue pull filtering.
++- Minor: default no-new-issues severity set includes MAJOR.
++- Major test gaps for `--no-fallback`, no-new-issues failure path, and issue language key override.
++
++Output:
++
++- Helper tests and small implementation changes.
++
++### Wave 6: Final Integration And Review Evidence
++
++Task: `tasks/sonar-repair/SONAR-REPAIR-06-final.md`
++
++Fixes:
++
++- Final review evidence and memory.
++
++Output:
++
++- Full test run, exports, validation, summaries, helper commands, evidence gate validations.
++- Final review note showing every `review.md` finding resolved or re-reviewed.
++
++## Dependency Order
++
++1. `SONAR-REPAIR-01-EVIDENCE`
++2. `SONAR-REPAIR-02-INTERNAL`
++3. `SONAR-REPAIR-03-SNAPSHOT`
++4. `SONAR-REPAIR-04-VALIDATE`
++5. `SONAR-REPAIR-05-HELPERS`
++6. `SONAR-REPAIR-06-FINAL`
++
++Shared files are serialized by this order. `scripts/sonar_export_rules.py` is owned by waves 2, 3, and 4 in sequence. `tests/test_sonar_export_rules.py` is owned by waves 2 through 5 in sequence.
++
++## Review Finding Coverage
++
++- Empty evidence patch: Wave 1.
++- Internal precedence: Wave 2.
++- Public pack or importer path: Wave 3.
++- JSON/XML/CSV importer: Wave 3.
++- Internal language-key detection: Wave 2.
++- Validation depth: Wave 4.
++- Missing tests: Waves 2 through 5.
++- Unused import: Wave 5.
++- Issue language filtering overrides: Wave 5.
++- No-new-issues default severity: Wave 5.
++
++## Stop Conditions
++
++- Stop a coding wave if its RED test cannot be made to fail for the intended behavior.
++- Stop a public pack update if no traceable public snapshot source is available locally or through an approved fetch path.
++- Stop if an evidence gate detects out-of-scope files.
+diff --git a/tasks/sonar-repair/SONAR-REPAIR-00-planning.md b/tasks/sonar-repair/SONAR-REPAIR-00-planning.md
+new file mode 100644
+index 0000000..87f0093
+--- /dev/null
++++ b/tasks/sonar-repair/SONAR-REPAIR-00-planning.md
+@@ -0,0 +1,80 @@
++# SONAR-REPAIR-00: Review Repair Planning And Wave Breakdown
++
++## Design References
++
++- `AGENTS.md`
++- `MEMORY.md`
++- `review.md`
++- `SonarSkillgoal.md`
++- `/Users/cfcc/.codex/superpowers/skills/brainstorming/SKILL.md`
++- `/Users/cfcc/.codex/superpowers/skills/writing-plans/SKILL.md`
++- `/Users/cfcc/.codex/superpowers/skills/test-driven-development/SKILL.md`
++- `/Users/cfcc/.codex/skills/atomic-evidence-gates/SKILL.md`
++- `/Users/cfcc/.codex/skills/grill-me/SKILL.md`
++- `/Users/cfcc/.codex/skills/diagnose/SKILL.md`
++
++## Story Shape
++
++- shared_file_density: medium
++- prereq_dependency_density: high
++- be_fe_coupling: none
++- evidence_cost: medium
++- chosen_runbook: multi-wave-serialized-repair
++
++## Exact Closure Slice
++
++Create a repair plan and serialized atomic wave task files for every finding in `review.md` that blocks or weakens compliance with `SonarSkillgoal.md`.
++
++The closed behavior is:
++
++- The repair plan maps each review finding to one repair wave.
++- Every wave has a task file under `tasks/sonar-repair/`.
++- Every wave task defines exact closure, explicit non-closure, remaining follow-up IDs, allowed files, verification commands, and evidence path.
++- The plan records key `grill-me` decision questions and `diagnose` feedback loops before coding.
++- `MEMORY.md` records the planning decision and evidence path.
++
++## Explicit Non-Closure
++
++- Do not modify Sonar implementation scripts.
++- Do not modify tests.
++- Do not modify local rule packs.
++- Do not repair `SONAR-GOV-001` evidence yet.
++- Do not run source behavior changes.
++
++## Remaining Follow-Up Task IDs
++
++- `SONAR-REPAIR-01-EVIDENCE`
++- `SONAR-REPAIR-02-INTERNAL`
++- `SONAR-REPAIR-03-SNAPSHOT`
++- `SONAR-REPAIR-04-VALIDATE`
++- `SONAR-REPAIR-05-HELPERS`
++- `SONAR-REPAIR-06-FINAL`
++
++## Allowed Files
++
++- `tasks/sonar-repair/SONAR-REPAIR-00-planning.md`
++- `tasks/sonar-repair/SONAR-REPAIR-01-evidence.md`
++- `tasks/sonar-repair/SONAR-REPAIR-02-internal.md`
++- `tasks/sonar-repair/SONAR-REPAIR-03-snapshot.md`
++- `tasks/sonar-repair/SONAR-REPAIR-04-validate.md`
++- `tasks/sonar-repair/SONAR-REPAIR-05-helpers.md`
++- `tasks/sonar-repair/SONAR-REPAIR-06-final.md`
++- `docs/superpowers/plans/2026-06-14-sonar-review-repair.md`
++- `MEMORY.md`
++- `artifacts/SONAR-REPAIR-00/**`
++
++## Verification Commands
++
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/sonar-repair/SONAR-REPAIR-00-planning.md`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/sonar-repair/SONAR-REPAIR-01-evidence.md`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/sonar-repair/SONAR-REPAIR-02-internal.md`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/sonar-repair/SONAR-REPAIR-03-snapshot.md`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/sonar-repair/SONAR-REPAIR-04-validate.md`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/sonar-repair/SONAR-REPAIR-05-helpers.md`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/sonar-repair/SONAR-REPAIR-06-final.md`
++- `python3 -m unittest discover -s tests -v`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-00`
++
++## Evidence Path
++
++- `artifacts/SONAR-REPAIR-00/`
+diff --git a/tasks/sonar-repair/SONAR-REPAIR-01-evidence.md b/tasks/sonar-repair/SONAR-REPAIR-01-evidence.md
+new file mode 100644
+index 0000000..9b827e0
+--- /dev/null
++++ b/tasks/sonar-repair/SONAR-REPAIR-01-evidence.md
+@@ -0,0 +1,65 @@
++# SONAR-REPAIR-01: Repair SONAR-GOV-001 Evidence Patch
++
++## Design References
++
++- `review.md`
++- `SonarSkillgoal.md`
++- `tasks/SONAR-GOV-001.md`
++- `artifacts/SONAR-GOV-001/`
++- `docs/superpowers/plans/2026-06-14-sonar-review-repair.md`
++
++## Story Shape
++
++- shared_file_density: low
++- prereq_dependency_density: high
++- be_fe_coupling: none
++- evidence_cost: medium
++- chosen_runbook: evidence-repair-only
++
++## Exact Closure Slice
++
++Repair the prior `SONAR-GOV-001` evidence bundle so its patch is non-empty and reviewable despite the repository having no baseline commit.
++
++The closed behavior is:
++
++- `artifacts/SONAR-GOV-001/git/diff.patch` contains a readable add-file patch for files delivered by `SONAR-GOV-001`.
++- The repaired patch includes implementation, documentation, test, task, and evidence-report files that were invisible to the original `git diff`.
++- The repair summary records the diagnosis: untracked files were not captured by the original patch command.
++- `SONAR-GOV-001` evidence gate still validates.
++- `SONAR-REPAIR-01` evidence records the repair.
++
++## Explicit Non-Closure
++
++- Do not modify source scripts.
++- Do not modify tests.
++- Do not modify rule packs.
++- Do not modify Sonar docs.
++- Do not change `tasks/SONAR-GOV-001.md`.
++
++## Remaining Follow-Up Task IDs
++
++- `SONAR-REPAIR-02-INTERNAL`
++- `SONAR-REPAIR-03-SNAPSHOT`
++- `SONAR-REPAIR-04-VALIDATE`
++- `SONAR-REPAIR-05-HELPERS`
++- `SONAR-REPAIR-06-FINAL`
++
++## Allowed Files
++
++- `artifacts/SONAR-GOV-001/git/diff.patch`
++- `artifacts/SONAR-GOV-001/summary.md`
++- `artifacts/SONAR-GOV-001/outputs/**`
++- `MEMORY.md`
++- `artifacts/SONAR-REPAIR-01/**`
++
++## Verification Commands
++
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/sonar-repair/SONAR-REPAIR-01-evidence.md`
++- `test -s artifacts/SONAR-GOV-001/git/diff.patch`
++- `grep -q "scripts/sonar_export_rules.py" artifacts/SONAR-GOV-001/git/diff.patch`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-GOV-001`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-01`
++
++## Evidence Path
++
++- `artifacts/SONAR-REPAIR-01/`
+diff --git a/tasks/sonar-repair/SONAR-REPAIR-02-internal.md b/tasks/sonar-repair/SONAR-REPAIR-02-internal.md
+new file mode 100644
+index 0000000..78f2182
+--- /dev/null
++++ b/tasks/sonar-repair/SONAR-REPAIR-02-internal.md
+@@ -0,0 +1,67 @@
++# SONAR-REPAIR-02: Internal Precedence And Language Detection
++
++## Design References
++
++- `review.md`
++- `SonarSkillgoal.md`
++- `scripts/sonar_export_rules.py`
++- `tests/test_sonar_export_rules.py`
++- `docs/superpowers/plans/2026-06-14-sonar-review-repair.md`
++
++## Story Shape
++
++- shared_file_density: medium
++- prereq_dependency_density: medium
++- be_fe_coupling: none
++- evidence_cost: medium
++- chosen_runbook: TDD-single-script-core
++
++## Exact Closure Slice
++
++Fix internal SonarQube rule-source precedence and internal language-key detection in `scripts/sonar_export_rules.py`.
++
++The closed behavior is:
++
++- With both `project_key` and explicit `profile_keys`, project quality profiles are queried first and project profile rules are used when found.
++- Explicit profile keys are used when no project profile can be resolved or no project key is configured.
++- Rule-source precedence is `Internal project active rules > internal explicit profile rules > public default rules`.
++- When an internal API exposes available languages, detected internal keys are used for requested JVM languages.
++- Explicit `language_key_overrides` remain highest priority over detected keys.
++- New tests cover project profile precedence, explicit-profile fallback, detected language keys, and override priority.
++
++## Explicit Non-Closure
++
++- Do not modify snapshot importer formats.
++- Do not modify public default rule pack contents.
++- Do not harden `validate`.
++- Do not modify issue helper scripts.
++- Do not change documentation outside memory.
++
++## Remaining Follow-Up Task IDs
++
++- `SONAR-REPAIR-03-SNAPSHOT`
++- `SONAR-REPAIR-04-VALIDATE`
++- `SONAR-REPAIR-05-HELPERS`
++- `SONAR-REPAIR-06-FINAL`
++
++## Allowed Files
++
++- `scripts/sonar_export_rules.py`
++- `tests/test_sonar_export_rules.py`
++- `tests/fixtures/sonar/internal_languages.json`
++- `MEMORY.md`
++- `artifacts/SONAR-REPAIR-02/**`
++
++## Verification Commands
++
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/sonar-repair/SONAR-REPAIR-02-internal.md`
++- `python3 -m unittest tests.test_sonar_export_rules.SonarExportRulesTests.test_project_profile_precedence_wins_over_explicit_profiles -v`
++- `python3 -m unittest tests.test_sonar_export_rules.SonarExportRulesTests.test_explicit_profiles_used_when_project_profiles_missing -v`
++- `python3 -m unittest tests.test_sonar_export_rules.SonarExportRulesTests.test_internal_language_keys_are_detected_from_api -v`
++- `python3 -m unittest tests.test_sonar_export_rules.SonarExportRulesTests.test_language_key_overrides_beat_detected_keys -v`
++- `python3 -m unittest discover -s tests -v`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-02`
++
++## Evidence Path
++
++- `artifacts/SONAR-REPAIR-02/`
+diff --git a/tasks/sonar-repair/SONAR-REPAIR-03-snapshot.md b/tasks/sonar-repair/SONAR-REPAIR-03-snapshot.md
+new file mode 100644
+index 0000000..1ca803b
+--- /dev/null
++++ b/tasks/sonar-repair/SONAR-REPAIR-03-snapshot.md
+@@ -0,0 +1,74 @@
++# SONAR-REPAIR-03: Snapshot Importer And Public Rule Pack
++
++## Design References
++
++- `review.md`
++- `SonarSkillgoal.md`
++- `scripts/sonar_export_rules.py`
++- `.ai-governance/sonar/default-rules/`
++- `tests/fixtures/sonar/`
++- `docs/superpowers/plans/2026-06-14-sonar-review-repair.md`
++
++## Story Shape
++
++- shared_file_density: medium
++- prereq_dependency_density: medium
++- be_fe_coupling: none
++- evidence_cost: high
++- chosen_runbook: TDD-data-importer
++
++## Exact Closure Slice
++
++Make `import-public-snapshot` accept JSON, XML, and CSV snapshots using Python stdlib, and remove the demo-only public pack gap without inventing public rule content.
++
++The closed behavior is:
++
++- JSON snapshot import still works.
++- XML snapshot import works through `xml.etree.ElementTree`.
++- CSV snapshot import works through `csv.DictReader`.
++- All import paths normalize into the existing rule schema.
++- Public default metadata records traceable provenance, snapshot format, language coverage, rule count, counts by language, and counts by severity.
++- The committed public pack is either replaced by a traceable public JVM snapshot or explicitly generated from a documented prepared snapshot source.
++- New tests cover JSON, XML, and CSV import.
++
++## Explicit Non-Closure
++
++- Do not change internal profile precedence.
++- Do not change internal language-key detection.
++- Do not harden `validate`.
++- Do not modify issue helper scripts.
++- Do not create private or internal rule content.
++
++## Remaining Follow-Up Task IDs
++
++- `SONAR-REPAIR-04-VALIDATE`
++- `SONAR-REPAIR-05-HELPERS`
++- `SONAR-REPAIR-06-FINAL`
++
++## Allowed Files
++
++- `scripts/sonar_export_rules.py`
++- `.ai-governance/sonar/default-rules/metadata.json`
++- `.ai-governance/sonar/default-rules/public-jvm-rules.raw.json`
++- `.ai-governance/sonar/default-rules/public-jvm-rules.normalized.json`
++- `.ai-governance/sonar/default-rules/public-jvm-rules.summary.md`
++- `tests/test_sonar_export_rules.py`
++- `tests/fixtures/sonar/public_jvm_rules_snapshot.json`
++- `tests/fixtures/sonar/public_jvm_rules_snapshot.xml`
++- `tests/fixtures/sonar/public_jvm_rules_snapshot.csv`
++- `MEMORY.md`
++- `artifacts/SONAR-REPAIR-03/**`
++
++## Verification Commands
++
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/sonar-repair/SONAR-REPAIR-03-snapshot.md`
++- `python3 -m unittest tests.test_sonar_export_rules.SonarExportRulesTests.test_import_public_snapshot_accepts_json_xml_and_csv -v`
++- `python3 scripts/sonar_export_rules.py import-public-snapshot --input tests/fixtures/sonar/public_jvm_rules_snapshot.json --out-dir /tmp/sonar-public-import-json`
++- `python3 scripts/sonar_export_rules.py import-public-snapshot --input tests/fixtures/sonar/public_jvm_rules_snapshot.xml --out-dir /tmp/sonar-public-import-xml`
++- `python3 scripts/sonar_export_rules.py import-public-snapshot --input tests/fixtures/sonar/public_jvm_rules_snapshot.csv --out-dir /tmp/sonar-public-import-csv`
++- `python3 -m unittest discover -s tests -v`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-03`
++
++## Evidence Path
++
++- `artifacts/SONAR-REPAIR-03/`
+diff --git a/tasks/sonar-repair/SONAR-REPAIR-04-validate.md b/tasks/sonar-repair/SONAR-REPAIR-04-validate.md
+new file mode 100644
+index 0000000..5c7aa09
+--- /dev/null
++++ b/tasks/sonar-repair/SONAR-REPAIR-04-validate.md
+@@ -0,0 +1,67 @@
++# SONAR-REPAIR-04: Validate Full Generated Rule Pack
++
++## Design References
++
++- `review.md`
++- `SonarSkillgoal.md`
++- `scripts/sonar_export_rules.py`
++- `tests/test_sonar_export_rules.py`
++- `.ai-governance/sonar/rules/`
++- `docs/superpowers/plans/2026-06-14-sonar-review-repair.md`
++
++## Story Shape
++
++- shared_file_density: medium
++- prereq_dependency_density: medium
++- be_fe_coupling: none
++- evidence_cost: medium
++- chosen_runbook: TDD-validator
++
++## Exact Closure Slice
++
++Strengthen `validate` so it checks the full generated rule pack structure and consistency required by `SonarSkillgoal.md`.
++
++The closed behavior is:
++
++- `validate` fails when required raw, normalized, distilled, or evidence files are missing.
++- `validate` checks required normalized rule fields for every rule.
++- `validate` checks `active-rules.by-language.json` matches `active-rules.json`.
++- `validate` checks `active-rules.by-severity.json` matches `active-rules.json`.
++- `validate` checks distilled summary files exist and mention rules from the active pack.
++- `validate` checks sync evidence exists and matches active rule counts.
++- New tests prove missing and stale generated files fail clearly.
++
++## Explicit Non-Closure
++
++- Do not change importer formats.
++- Do not change public default rule content.
++- Do not change internal profile resolution.
++- Do not modify issue helper scripts.
++- Do not broaden validation beyond files generated by this package.
++
++## Remaining Follow-Up Task IDs
++
++- `SONAR-REPAIR-05-HELPERS`
++- `SONAR-REPAIR-06-FINAL`
++
++## Allowed Files
++
++- `scripts/sonar_export_rules.py`
++- `tests/test_sonar_export_rules.py`
++- `.ai-governance/sonar/rules/**`
++- `MEMORY.md`
++- `artifacts/SONAR-REPAIR-04/**`
++
++## Verification Commands
++
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/sonar-repair/SONAR-REPAIR-04-validate.md`
++- `python3 -m unittest tests.test_sonar_export_rules.SonarExportRulesTests.test_validate_fails_when_generated_files_are_missing -v`
++- `python3 -m unittest tests.test_sonar_export_rules.SonarExportRulesTests.test_validate_fails_when_grouped_files_are_stale -v`
++- `python3 scripts/sonar_export_rules.py export --source public --languages java,kotlin,groovy,scala --out-dir .ai-governance/sonar/rules --default-rules-dir .ai-governance/sonar/default-rules`
++- `python3 scripts/sonar_export_rules.py validate --rules-dir .ai-governance/sonar/rules`
++- `python3 -m unittest discover -s tests -v`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-04`
++
++## Evidence Path
++
++- `artifacts/SONAR-REPAIR-04/`
+diff --git a/tasks/sonar-repair/SONAR-REPAIR-05-helpers.md b/tasks/sonar-repair/SONAR-REPAIR-05-helpers.md
+new file mode 100644
+index 0000000..cd36dca
+--- /dev/null
++++ b/tasks/sonar-repair/SONAR-REPAIR-05-helpers.md
+@@ -0,0 +1,66 @@
++# SONAR-REPAIR-05: Issue Helpers And Cleanup
++
++## Design References
++
++- `review.md`
++- `SonarSkillgoal.md`
++- `scripts/sonar_export_rules.py`
++- `scripts/sonar_pull_issues.py`
++- `scripts/sonar_verify_no_new_issues.py`
++- `tests/test_sonar_export_rules.py`
++- `docs/superpowers/plans/2026-06-14-sonar-review-repair.md`
++
++## Story Shape
++
++- shared_file_density: medium
++- prereq_dependency_density: low
++- be_fe_coupling: none
++- evidence_cost: medium
++- chosen_runbook: TDD-helper-cleanup
++
++## Exact Closure Slice
++
++Fix helper-script gaps and small cleanup items identified in `review.md`.
++
++The closed behavior is:
++
++- Remove the unused `shutil` import from `scripts/sonar_export_rules.py`.
++- `scripts/sonar_pull_issues.py` applies language-key overrides to live API language filters while keeping output languages canonical.
++- Issue language inference respects configured key mappings.
++- `scripts/sonar_verify_no_new_issues.py` defaults to `BLOCKER,CRITICAL,MAJOR`.
++- New tests cover `--no-fallback`, no-new-issues failure path, and issue language key override behavior.
++
++## Explicit Non-Closure
++
++- Do not change importer formats.
++- Do not change public default rule content.
++- Do not change internal profile resolution.
++- Do not change validation semantics.
++- Do not modify docs outside memory.
++
++## Remaining Follow-Up Task IDs
++
++- `SONAR-REPAIR-06-FINAL`
++
++## Allowed Files
++
++- `scripts/sonar_export_rules.py`
++- `scripts/sonar_pull_issues.py`
++- `scripts/sonar_verify_no_new_issues.py`
++- `tests/test_sonar_export_rules.py`
++- `MEMORY.md`
++- `artifacts/SONAR-REPAIR-05/**`
++
++## Verification Commands
++
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/sonar-repair/SONAR-REPAIR-05-helpers.md`
++- `python3 -m unittest tests.test_sonar_export_rules.SonarExportRulesTests.test_auto_mode_no_fallback_fails_without_internal_config -v`
++- `python3 -m unittest tests.test_sonar_export_rules.SonarExportRulesTests.test_verify_no_new_issues_fails_for_new_major_by_default -v`
++- `python3 -m unittest tests.test_sonar_export_rules.SonarExportRulesTests.test_pull_issues_live_mode_applies_language_key_overrides -v`
++- `python3 -m unittest discover -s tests -v`
++- `python3 scripts/sonar_verify_no_new_issues.py --baseline tests/fixtures/sonar/baseline_issues.json --latest tests/fixtures/sonar/latest_issues.json`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-05`
++
++## Evidence Path
++
++- `artifacts/SONAR-REPAIR-05/`
+diff --git a/tasks/sonar-repair/SONAR-REPAIR-06-final.md b/tasks/sonar-repair/SONAR-REPAIR-06-final.md
+new file mode 100644
+index 0000000..d114edb
+--- /dev/null
++++ b/tasks/sonar-repair/SONAR-REPAIR-06-final.md
+@@ -0,0 +1,74 @@
++# SONAR-REPAIR-06: Final Integration And Review Evidence
++
++## Design References
++
++- `review.md`
++- `SonarSkillgoal.md`
++- `AGENTS.md`
++- `MEMORY.md`
++- `docs/superpowers/plans/2026-06-14-sonar-review-repair.md`
++- `artifacts/SONAR-REPAIR-01/`
++- `artifacts/SONAR-REPAIR-02/`
++- `artifacts/SONAR-REPAIR-03/`
++- `artifacts/SONAR-REPAIR-04/`
++- `artifacts/SONAR-REPAIR-05/`
++
++## Story Shape
++
++- shared_file_density: low
++- prereq_dependency_density: high
++- be_fe_coupling: none
++- evidence_cost: high
++- chosen_runbook: final-verification-review
++
++## Exact Closure Slice
++
++Run final integration verification and produce a review report showing every `review.md` finding is resolved or re-reviewed with evidence.
++
++The closed behavior is:
++
++- Full unit tests pass.
++- Public export, validation, summarize, pull-issues fixture, no-new-issues check, and shell lint commands pass.
++- All repair evidence gates validate.
++- `MEMORY.md` records final repair evidence and follow-ups.
++- A final review report references evidence paths and maps each finding to proof.
++
++## Explicit Non-Closure
++
++- Do not add new product behavior.
++- Do not broaden Sonar functionality beyond repaired review findings.
++- Do not make unrelated refactors.
++- Do not commit changes.
++
++## Remaining Follow-Up Task IDs
++
++None
++
++## Allowed Files
++
++- `review.md`
++- `MEMORY.md`
++- `.ai-governance/sonar/evidence/implementation-report.md`
++- `.ai-governance/sonar/evidence/final-review-report.md`
++- `artifacts/SONAR-REPAIR-06/**`
++
++## Verification Commands
++
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/sonar-repair/SONAR-REPAIR-06-final.md`
++- `python3 -m unittest discover -s tests -v`
++- `python3 scripts/sonar_export_rules.py export --source public --languages java,kotlin,groovy,scala --out-dir .ai-governance/sonar/rules --default-rules-dir .ai-governance/sonar/default-rules`
++- `python3 scripts/sonar_export_rules.py validate --rules-dir .ai-governance/sonar/rules`
++- `python3 scripts/sonar_export_rules.py summarize --rules-dir .ai-governance/sonar/rules`
++- `python3 scripts/sonar_pull_issues.py --from-file tests/fixtures/sonar/internal_issues_search.json --out /tmp/sonar-issues.json --markdown-out /tmp/sonar-issues.md --languages java,kotlin`
++- `python3 scripts/sonar_verify_no_new_issues.py --baseline tests/fixtures/sonar/baseline_issues.json --latest tests/fixtures/sonar/latest_issues.json`
++- `bash -n scripts/sonar_scan.sh`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-01`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-02`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-03`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-04`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-05`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-06`
++
++## Evidence Path
++
++- `artifacts/SONAR-REPAIR-06/`
+diff --git a/MEMORY.md b/MEMORY.md
+new file mode 100644
+index 0000000..d7bc12a
+--- /dev/null
++++ b/MEMORY.md
+@@ -0,0 +1,25 @@
++# Memory
++
++## 2026-06-14 - Global Agent Workflow Governance
++
++- Decision: future non-trivial work in this repository must follow the Superpowers Execution Loop: skill check, Brainstorming, Planning, atomic tasking, execution with verification, and memory update.
++- Decision: coding tasks are atomic by default and require task files under `tasks/` unless the prompt explicitly authorizes a trivial-work bypass.
++- Decision: coding changes require strict TDD RED-GREEN-REFACTOR and Atomic Evidence Gates before PASS claims.
++- Decision: large tasks must be split into waves before coding starts, with explicit closure, non-closure, allowed files, verification commands, evidence path, and dependency ordering.
++- Decision: mattpocock `grill-me` style questioning is required for important plans and ambiguous decisions; `diagnose` is required for bugs, regressions, evidence gaps, and suspicious behavior.
++- Decision: YAGNI and surgical changes are mandatory for every task.
++- Reason: the previous Sonar governance implementation showed that a broad task can pass shallow checks while still leaving Spec and evidence gaps. The repository now treats process discipline as a default guardrail against vibe coding.
++- Affected scope: `AGENTS.md`, future `tasks/**`, future `artifacts/<TASK-ID>/`, and future major-task/session memory updates.
++- Evidence path: `artifacts/PROCESS-GOV-001/`
++- Follow-up tasks: None
++
++## 2026-06-14 - Sonar Review Repair Planning
++
++- Decision: repair `review.md` findings through serialized atomic waves instead of one broad implementation pass.
++- Decision: coding waves will follow strict RED-GREEN-REFACTOR and Atomic Evidence Gates before any PASS claim.
++- Decision: public Sonar rule content must be traceable or imported from a prepared snapshot source; invented public rule content is out of scope.
++- Decision: language-key precedence is explicit config override, then internal API detection, then defaults; rule-source precedence is internal project active rules, then internal explicit profile rules, then public defaults.
++- Reason: `review.md` found critical evidence and precedence gaps plus major importer, validation, public-pack, and test coverage gaps. The repair needs wave ownership to keep changes surgical and auditable.
++- Affected scope: `tasks/sonar-repair/**`, `docs/superpowers/plans/2026-06-14-sonar-review-repair.md`, future `artifacts/SONAR-REPAIR-*/`, and the Sonar governance implementation files named in those task files.
++- Evidence path: `artifacts/SONAR-REPAIR-00/`
++- Follow-up tasks: `SONAR-REPAIR-01-EVIDENCE`, `SONAR-REPAIR-02-INTERNAL`, `SONAR-REPAIR-03-SNAPSHOT`, `SONAR-REPAIR-04-VALIDATE`, `SONAR-REPAIR-05-HELPERS`, `SONAR-REPAIR-06-FINAL`

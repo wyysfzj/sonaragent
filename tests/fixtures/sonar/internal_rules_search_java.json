@@ -1,0 +1,45 @@
+{
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 500,
+    "total": 2
+  },
+  "rules": [
+    {
+      "key": "java:S112",
+      "lang": "java",
+      "name": "Generic exceptions should never be thrown",
+      "severity": "MAJOR",
+      "type": "CODE_SMELL",
+      "tags": ["error-handling"],
+      "params": [],
+      "htmlDesc": "Internal active Java rule for broad exception handling."
+    },
+    {
+      "key": "java:S2095",
+      "lang": "java",
+      "name": "Resources should be closed",
+      "severity": "BLOCKER",
+      "type": "BUG",
+      "tags": ["leak"],
+      "params": [{"key": "excludedResourceTypes", "defaultValue": ""}],
+      "htmlDesc": "Internal active Java rule for closing resources."
+    }
+  ],
+  "actives": {
+    "java:S112": [
+      {
+        "qProfile": "java-profile-internal",
+        "severity": "MAJOR",
+        "inherit": "NONE"
+      }
+    ],
+    "java:S2095": [
+      {
+        "qProfile": "java-profile-internal",
+        "severity": "BLOCKER",
+        "inherit": "NONE"
+      }
+    ]
+  }
+}

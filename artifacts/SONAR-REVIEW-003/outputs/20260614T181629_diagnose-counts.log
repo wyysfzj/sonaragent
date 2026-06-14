@@ -1,0 +1,3 @@
+default 1041 {'groovy': 62, 'java': 763, 'kotlin': 175, 'scala': 41} {'BLOCKER': 75, 'CRITICAL': 196, 'INFO': 19, 'MAJOR': 491, 'MINOR': 260}
+active 1041 {'groovy': 62, 'java': 763, 'kotlin': 175, 'scala': 41} {'BLOCKER': 75, 'CRITICAL': 196, 'INFO': 19, 'MAJOR': 491, 'MINOR': 260}
+tmp 1041

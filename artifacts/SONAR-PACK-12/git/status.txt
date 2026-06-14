@@ -1,0 +1,57 @@
+## No commits yet on master
+ A MEMORY.md
+ A artifacts/SONAR-PACK-12/baseline_allowlist.diff
+ A artifacts/SONAR-PACK-12/baseline_external_files.txt
+ A artifacts/SONAR-PACK-12/commands.jsonl
+ A artifacts/SONAR-PACK-12/outputs/20260614T164824_lint.log
+ A artifacts/SONAR-PACK-12/outputs/20260614T164831_check-task-13.log
+ A artifacts/SONAR-PACK-12/outputs/20260614T164838_check-task-14.log
+ A artifacts/SONAR-PACK-12/outputs/20260614T164842_check-task-15.log
+ A artifacts/SONAR-PACK-12/outputs/20260614T164851_check-task-16.log
+ A artifacts/SONAR-PACK-12/outputs/20260614T164856_check-task-17.log
+ A artifacts/SONAR-PACK-12/outputs/20260614T164904_test.log
+ A artifacts/SONAR-PACK-12/results.jsonl
+ A artifacts/SONAR-PACK-12/summary.md
+ A artifacts/SONAR-PACK-12/task.json
+ A docs/superpowers/plans/2026-06-14-sonar-public-pack-upgrade.md
+ A tasks/sonar-public-pack/SONAR-PACK-12-planning.md
+ A tasks/sonar-public-pack/SONAR-PACK-13-source-discovery.md
+ A tasks/sonar-public-pack/SONAR-PACK-14-importer-compatibility.md
+ A tasks/sonar-public-pack/SONAR-PACK-15-public-pack-generation.md
+ A tasks/sonar-public-pack/SONAR-PACK-16-validation-docs.md
+ A tasks/sonar-public-pack/SONAR-PACK-17-final-review.md
+?? .agents/
+?? .ai-governance/
+?? .github/
+?? .skills/
+?? AGENTS.md
+?? SonarSkillgoal.md
+?? artifacts/PROCESS-GOV-001/
+?? artifacts/SONAR-GOV-001/
+?? artifacts/SONAR-PACK-12/git/
+?? artifacts/SONAR-PACK-12/outputs/20260614T164931_diagnose-status-granularity.log
+?? artifacts/SONAR-REPAIR-00/
+?? artifacts/SONAR-REPAIR-01/
+?? artifacts/SONAR-REPAIR-02/
+?? artifacts/SONAR-REPAIR-03/
+?? artifacts/SONAR-REPAIR-04/
+?? artifacts/SONAR-REPAIR-05/
+?? artifacts/SONAR-REPAIR-06/
+?? artifacts/SONAR-REPAIR-07/
+?? artifacts/SONAR-REPAIR-08/
+?? artifacts/SONAR-REPAIR-09/
+?? artifacts/SONAR-REPAIR-10/
+?? artifacts/SONAR-REPAIR-11/
+?? artifacts/SONAR-REVIEW-001/
+?? docs/sonar-agent-governance.md
+?? docs/superpowers/plans/2026-06-14-sonar-current-review-repair.md
+?? docs/superpowers/plans/2026-06-14-sonar-governance.md
+?? docs/superpowers/plans/2026-06-14-sonar-review-repair.md
+?? docs/vscode-copilot-sonar-guide.md
+?? review.md
+?? scripts/
+?? tasks/PROCESS-GOV-001.md
+?? tasks/SONAR-GOV-001.md
+?? tasks/sonar-repair/
+?? tasks/sonar-review/
+?? tests/

@@ -1,0 +1,17 @@
+{
+  "task_id": "SONAR-PACK-12",
+  "task_file": "tasks/sonar-public-pack/SONAR-PACK-12-planning.md",
+  "allowlist": [
+    "docs/superpowers/plans/2026-06-14-sonar-public-pack-upgrade.md",
+    "tasks/sonar-public-pack/SONAR-PACK-12-planning.md",
+    "tasks/sonar-public-pack/SONAR-PACK-13-source-discovery.md",
+    "tasks/sonar-public-pack/SONAR-PACK-14-importer-compatibility.md",
+    "tasks/sonar-public-pack/SONAR-PACK-15-public-pack-generation.md",
+    "tasks/sonar-public-pack/SONAR-PACK-16-validation-docs.md",
+    "tasks/sonar-public-pack/SONAR-PACK-17-final-review.md",
+    "MEMORY.md"
+  ],
+  "init_ts": "20260614T164803",
+  "baseline_dirty": true,
+  "repo_root": "/Users/cfcc/Workshop/myprojects/sonaragent"
+}

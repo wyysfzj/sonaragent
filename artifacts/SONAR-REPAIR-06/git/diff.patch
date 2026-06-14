@@ -1,0 +1,677 @@
+diff --git a/.ai-governance/sonar/evidence/final-review-report.md b/.ai-governance/sonar/evidence/final-review-report.md
+new file mode 100644
+index 0000000..5885227
+--- /dev/null
++++ b/.ai-governance/sonar/evidence/final-review-report.md
+@@ -0,0 +1,106 @@
++# Sonar Review Repair Final Report
++
++Date: 2026-06-14
++
++## Final Conclusion
++
++CONDITIONAL PASS.
++
++All Critical findings and implementation behavior gaps from `review.md` are repaired with passing tests and evidence. The public rule-pack finding is resolved through the documented importer-path clause: JSON, XML, and CSV prepared snapshots are supported, and the committed public pack is clearly marked as a traceable offline fallback seed rather than a full public corpus.
++
++## Evidence Index
++
++- Planning: `artifacts/SONAR-REPAIR-00/`
++- Evidence repair: `artifacts/SONAR-REPAIR-01/`
++- Internal precedence and language detection: `artifacts/SONAR-REPAIR-02/`
++- Snapshot importer and public pack metadata: `artifacts/SONAR-REPAIR-03/`
++- Validation hardening: `artifacts/SONAR-REPAIR-04/`
++- Helper cleanup and defaults: `artifacts/SONAR-REPAIR-05/`
++- Final integration: `artifacts/SONAR-REPAIR-06/`
++
++## Finding Resolution
++
++### Critical
++
++1. Empty `SONAR-GOV-001` patch evidence
++   - Status: Resolved.
++   - Evidence: `artifacts/SONAR-GOV-001/git/diff.patch` is non-empty and contains add-file diffs for the original Sonar governance deliverables.
++   - Repair evidence: `artifacts/SONAR-REPAIR-01/`
++
++2. Internal precedence reversed
++   - Status: Resolved.
++   - Fix: `scripts/sonar_export_rules.py` now queries project quality profiles before explicit profile keys when a project key is present.
++   - Tests: `test_project_profile_precedence_wins_over_explicit_profiles`, `test_explicit_profiles_used_when_project_profiles_missing`
++   - Evidence: `artifacts/SONAR-REPAIR-02/`
++
++### Major
++
++1. Public default pack was a 4-rule unlabeled demo
++   - Status: Resolved by importer-path route.
++   - Fix: `import-public-snapshot` accepts JSON, XML, and CSV; default metadata records snapshot format, input path, and provenance.
++   - Note: the committed pack remains a compact offline seed. A fuller public corpus should be imported from a prepared traceable snapshot when available.
++   - Evidence: `artifacts/SONAR-REPAIR-03/`
++
++2. JSON-only importer
++   - Status: Resolved.
++   - Tests: `test_import_public_snapshot_accepts_json_xml_and_csv`
++   - Evidence: `artifacts/SONAR-REPAIR-03/`
++
++3. Missing internal language-key detection
++   - Status: Resolved.
++   - Fix: internal export uses `/api/languages/list` when available; explicit overrides remain highest priority.
++   - Tests: `test_internal_language_keys_are_detected_from_api`, `test_language_key_overrides_beat_detected_keys`
++   - Evidence: `artifacts/SONAR-REPAIR-02/`
++
++4. Shallow `validate`
++   - Status: Resolved.
++   - Fix: validation checks raw, normalized, grouped, distilled, and sync evidence consistency.
++   - Tests: `test_validate_fails_when_generated_files_are_missing`, `test_validate_fails_when_grouped_files_are_stale`
++   - Evidence: `artifacts/SONAR-REPAIR-04/`
++
++5. Missing test coverage
++   - Status: Resolved.
++   - Final suite: 22 tests passed in `artifacts/SONAR-REPAIR-06/outputs/20260614T121837_test.log`.
++
++### Minor
++
++1. Unused import
++   - Status: Resolved.
++   - Fix: removed unused `shutil` import.
++   - Evidence: `artifacts/SONAR-REPAIR-05/`
++
++2. Issue pull language-key drift
++   - Status: Resolved.
++   - Fix: live issue pulls map canonical languages to Sonar keys and canonicalize returned issues.
++   - Test: `test_pull_issues_live_mode_applies_language_key_overrides`
++   - Evidence: `artifacts/SONAR-REPAIR-05/`
++
++3. No-new-issues default excluded MAJOR
++   - Status: Resolved.
++   - Fix: default `--fail-on` is now `BLOCKER,CRITICAL,MAJOR`.
++   - Test: `test_verify_no_new_issues_fails_for_new_major_by_default`
++   - Evidence: `artifacts/SONAR-REPAIR-05/`
++
++## Final Verification
++
++Passing commands in `artifacts/SONAR-REPAIR-06/`:
++
++- `python3 -m unittest discover -s tests -v`
++- `python3 scripts/sonar_export_rules.py export --source public --languages java,kotlin,groovy,scala --out-dir .ai-governance/sonar/rules --default-rules-dir .ai-governance/sonar/default-rules`
++- `python3 scripts/sonar_export_rules.py validate --rules-dir .ai-governance/sonar/rules`
++- `python3 scripts/sonar_export_rules.py summarize --rules-dir .ai-governance/sonar/rules`
++- `python3 scripts/sonar_pull_issues.py --from-file tests/fixtures/sonar/internal_issues_search.json --out /tmp/sonar-issues.json --markdown-out /tmp/sonar-issues.md --languages java,kotlin`
++- `python3 scripts/sonar_verify_no_new_issues.py --baseline tests/fixtures/sonar/baseline_issues.json --latest tests/fixtures/sonar/latest_issues.json`
++- `bash -n scripts/sonar_scan.sh`
++- `python3 -m py_compile scripts/sonar_export_rules.py scripts/sonar_pull_issues.py scripts/sonar_verify_no_new_issues.py`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-00`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-01`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-02`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-03`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-04`
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-05`
++
++## Residual Risk
++
++- The current public default pack is an offline seed, not a full public Sonar JVM corpus. The importer path is the production mechanism for loading a fuller prepared snapshot without inventing rule content.
++- Historical `SONAR-GOV-001` gate validation is affected by later files outside that original task's allowlist. The repaired patch itself is non-empty and Wave 1 evidence validates.
+diff --git a/.ai-governance/sonar/evidence/implementation-report.md b/.ai-governance/sonar/evidence/implementation-report.md
+new file mode 100644
+index 0000000..c12d780
+--- /dev/null
++++ b/.ai-governance/sonar/evidence/implementation-report.md
+@@ -0,0 +1,129 @@
++# Sonar Governance Implementation Report
++
++## Files Created Or Updated
++
++- `scripts/sonar_export_rules.py`
++- `scripts/sonar_scan.sh`
++- `scripts/sonar_pull_issues.py`
++- `scripts/sonar_verify_no_new_issues.py`
++- `.ai-governance/sonar/config.example.json`
++- `.ai-governance/sonar/default-rules/*`
++- `.ai-governance/sonar/rules/*`
++- `.skills/sonar-quality-guard/SKILL.md`
++- `.agents/sonar-rules-sync-agent.md`
++- `.agents/sonar-remediation-agent.md`
++- `.agents/sonar-vibe-coding-agent.md`
++- `.github/copilot-instructions.md`
++- `docs/vscode-copilot-sonar-guide.md`
++- `docs/sonar-agent-governance.md`
++- `docs/superpowers/plans/2026-06-14-sonar-governance.md`
++- `tasks/SONAR-GOV-001.md`
++- `tests/test_sonar_export_rules.py`
++- `tests/fixtures/sonar/*`
++- `AGENTS.md`
++
++## Commands Run
++
++- `python3 -m unittest discover -s tests -v`
++- `python3 -m py_compile scripts/sonar_export_rules.py scripts/sonar_pull_issues.py scripts/sonar_verify_no_new_issues.py`
++- `python3 scripts/sonar_export_rules.py export --source public --languages java,kotlin,groovy,scala --out-dir .ai-governance/sonar/rules --default-rules-dir .ai-governance/sonar/default-rules`
++- `python3 scripts/sonar_export_rules.py validate --rules-dir .ai-governance/sonar/rules`
++- `python3 scripts/sonar_export_rules.py summarize --rules-dir .ai-governance/sonar/rules`
++- `python3 scripts/sonar_export_rules.py import-public-snapshot --input tests/fixtures/sonar/public_jvm_rules_snapshot.json --out-dir /tmp/sonar-public-import`
++- `python3 scripts/sonar_pull_issues.py --from-file tests/fixtures/sonar/internal_issues_search.json --out /tmp/sonar-issues.json --markdown-out /tmp/sonar-issues.md --languages java,kotlin`
++- `python3 scripts/sonar_verify_no_new_issues.py --baseline tests/fixtures/sonar/baseline_issues.json --latest tests/fixtures/sonar/latest_issues.json --fail-on BLOCKER,CRITICAL,MAJOR`
++- `bash -n scripts/sonar_scan.sh`
++
++Evidence logs are under `artifacts/SONAR-GOV-001/outputs/`.
++
++## Tests Run
++
++`python3 -m unittest discover -s tests -v` ran 22 tests and passed.
++
++Coverage includes:
++
++- public default rules load
++- internal fixture normalization
++- auto fallback when internal config is missing
++- auto internal selection when config and client are available
++- Java, Kotlin, Groovy, and Scala language filtering
++- language key overrides
++- token redaction
++- pagination
++- Markdown summary generation
++- validation failure for empty rules
++- issue fixture pull and Markdown output
++- no-new-issue verification
++- project profile precedence over explicit profiles
++- explicit-profile fallback when project profiles are missing
++- internal language-key detection and override priority
++- JSON, XML, and CSV public snapshot import
++- validation failure for missing generated files
++- validation failure for stale grouped files
++- auto mode `--no-fallback`
++- no-new-issues default failure for new MAJOR issues
++- live issue pull language-key mapping
++
++## Sample Public Export Output
++
++Public export source: `public-default`
++
++Rule counts by language:
++
++- `groovy`: 1
++- `java`: 1
++- `kotlin`: 1
++- `scala`: 1
++
++Rule counts by severity:
++
++- `CRITICAL`: 1
++- `MAJOR`: 2
++- `MINOR`: 1
++
++Generated files:
++
++- `.ai-governance/sonar/rules/raw/public-default.raw.json`
++- `.ai-governance/sonar/rules/normalized/active-rules.json`
++- `.ai-governance/sonar/rules/normalized/active-rules.by-language.json`
++- `.ai-governance/sonar/rules/normalized/active-rules.by-severity.json`
++- `.ai-governance/sonar/rules/distilled/sonar-rules-summary.md`
++- `.ai-governance/sonar/rules/distilled/high-risk-rules.md`
++- `.ai-governance/sonar/rules/distilled/sonar-fix-patterns.md`
++- `.ai-governance/sonar/rules/evidence/sync-report.json`
++- `.ai-governance/sonar/rules/evidence/sync-report.md`
++
++## Sample Internal Fixture Normalization Output
++
++Fixture: `tests/fixtures/sonar/internal_rules_search_java.json`
++
++Normalized internal rules:
++
++- `java:S112` / `MAJOR` / `CODE_SMELL`
++- `java:S2095` / `BLOCKER` / `BUG`
++
++Internal source metadata redacts the Sonar URL as `redacted-internal` and does not persist token values.
++
++## Known Limitations
++
++- Live public rule download is not implemented because a stable public machine-readable endpoint is not assumed. Refresh public defaults with `import-public-snapshot` using a prepared snapshot.
++- The committed public default pack is a compact offline fallback seed covering all required JVM languages. Replace it with a fuller prepared public snapshot through the JSON, XML, or CSV importer when a traceable corpus is available.
++- Internal synced rule packs may contain confidential enterprise policy. Commit them only when repository policy allows it.
++- `scripts/sonar_scan.sh` delegates to Maven, Gradle, or `sonar-scanner`; it does not install scanner tooling.
++
++## Review Repair Addendum
++
++- Critical evidence patch gap repaired in `artifacts/SONAR-REPAIR-01/`.
++- Internal precedence and language-key detection repaired in `artifacts/SONAR-REPAIR-02/`.
++- JSON/XML/CSV importer support and default pack provenance repaired in `artifacts/SONAR-REPAIR-03/`.
++- Generated rule-pack validation hardened in `artifacts/SONAR-REPAIR-04/`.
++- Helper defaults and cleanup repaired in `artifacts/SONAR-REPAIR-05/`.
++- Final integration evidence is in `artifacts/SONAR-REPAIR-06/`.
++
++## Next Recommended CI Integration Steps
++
++1. Add a CI job that runs `python3 -m unittest discover -s tests -v`.
++2. Add a CI job that validates committed local rules with `python3 scripts/sonar_export_rules.py validate --rules-dir .ai-governance/sonar/rules`.
++3. Run the project build and tests before Sonar remediation patches.
++4. Configure internal SonarQube secrets in CI and run `scripts/sonar_scan.sh`.
++5. Pull latest issues and compare against a baseline with `scripts/sonar_verify_no_new_issues.py`.
+diff --git a/review.md b/review.md
+new file mode 100644
+index 0000000..5a4f6a9
+--- /dev/null
++++ b/review.md
+@@ -0,0 +1,226 @@
++# Review: SonarSkillgoal.md Implementation GAP Audit
++
++## GAP 总结
++
++结论：当前实现不能按 `SonarSkillgoal.md` 判定为完成，建议返回 Implementer 修复。
++
++主要 GAP：
++
++- 证据硬缺陷：`artifacts/SONAR-GOV-001/git/diff.patch` 是 0 字节，而当前实现全部仍是 untracked 文件；原子证据没有记录实际实现内容。
++- 内部 SonarQube 规则优先级实现不符合 Spec：当同时存在 `project_key` 与显式 `profile_keys` 时，代码直接使用显式 profile，跳过项目 profile，违反 `Internal project active rules > internal explicit profile rules > public default rules`。
++- 默认 public rule pack 只有 4 条样例规则，每种 JVM 语言 1 条；这不是 production-ready 的“Public Sonar rules for JVM languages”本地规则包。
++- `import-public-snapshot` 实际只支持 JSON；Spec 要求在无法可靠下载时提供接受 JSON/XML/CSV snapshot 的 importer。
++- 未实现“内部 SonarQube API 提供语言时优先检测到的 internal language keys”的逻辑。
++- 测试覆盖当前 happy path，但没有覆盖上述关键决策分支，因此绿灯不足以证明 Spec 完成。
++
++## Spec Compliance 检查结果
++
++### 已满足或基本满足
++
++- 必需文件均存在。检查脚本对 `SonarSkillgoal.md` 列出的 required files 返回 `missing=[]`。
++- `scripts/sonar_export_rules.py` 提供 `export`、`refresh-public`、`import-public-snapshot`、`summarize`、`validate` 子命令；对应位置：`scripts/sonar_export_rules.py:697-727`。
++- JVM canonical languages 出现在 config、rule pack、skill、agents、Copilot guide、tests 中。
++- `python3 -m unittest discover -s tests -v` 通过：12 tests OK。
++- `python3 scripts/sonar_export_rules.py validate --rules-dir .ai-governance/sonar/rules` 通过。
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-GOV-001` 返回 `Task Gate PASS`。
++- `secret-scan` 未发现常见 token pattern。
++
++### 未满足或部分满足
++
++- `SonarSkillgoal.md:43-65` 要求提交 public Sonar JVM rules 默认包。当前 `.ai-governance/sonar/default-rules/metadata.json:2-22` 显示 `rule_count: 4`，实际只有 `java`、`kotlin`、`groovy`、`scala` 各 1 条规则。这只能算 demo fallback，不符合 production-ready 本地规则知识库。
++- `SonarSkillgoal.md:77` 要求 prepared JSON/XML/CSV snapshot importer。当前 `import_public_snapshot()` 直接 `read_json()`，位置 `scripts/sonar_export_rules.py:396-414`。诊断命令用 CSV 输入运行 `import-public-snapshot`，结果 `rc=1`。
++- `SonarSkillgoal.md:261-267` 要求 sync precedence 为项目 active rules 高于显式 profile rules。当前 `resolve_profile_keys()` 在 `config.profile_keys` 非空时直接返回，跳过 `/api/qualityprofiles/search` 项目 profile 查询，位置 `scripts/sonar_export_rules.py:435-449`。诊断探针显示调用序列只有 `('/api/rules/search', {'qprofile': 'explicit-profile', ...})`，没有查询 project profile。
++- `SonarSkillgoal.md:353` 要求如果内部 API 提供 available languages，应优先使用检测到的 internal language keys。当前代码只使用默认/配置 mapping 与 quality profile language 字段，没有调用或抽象 available languages API；相关实现集中在 `scripts/sonar_export_rules.py:149-162`、`435-475`。
++- `SonarSkillgoal.md:182-199` 的 expected output 展示 `raw/internal.raw.json` 与 `raw/public-default.raw.json`。当前 public export 只生成 `public-default.raw.json`；如果按“完整结构始终存在”理解，则未满足。若按“按 source 生成对应 raw”理解则可接受，但文档未说明。
++- `validate` 只检查 `normalized/active-rules.json` 及少数字段，位置 `scripts/sonar_export_rules.py:556-572`；没有验证 by-language、by-severity、distilled summaries、sync evidence 是否存在，无法作为完整 rule pack validation。
++
++## Code Quality 检查结果
++
++- 代码总体保持 stdlib-only，结构清晰，CLI 入口集中，符合 YAGNI 方向。
++- 关键风险在行为正确性而不是代码风格：内部 profile precedence、language key detection、importer 格式支持、validation 深度。
++- `scripts/sonar_export_rules.py:18` 导入 `shutil` 但未使用，属于 Minor 清理项。
++- `scripts/sonar_pull_issues.py` live mode 将 `--languages` 原样传给 Sonar API，未复用 export script 的 language key override；如果 Groovy 在内部 SonarQube 中是 `grvy`，issue pull 可能过滤错误。位置：`scripts/sonar_pull_issues.py:107-116`。
++- `scripts/sonar_verify_no_new_issues.py` 默认 `--fail-on` 为 `BLOCKER,CRITICAL`，虽然可通过 flag 支持 MAJOR，但默认语义与 Spec “no new blocker/critical/major”不完全一致。位置：`scripts/sonar_verify_no_new_issues.py:76-82`。
++
++## 深度问题发现
++
++### /grill-me 风格拷问
++
++1. 为什么 4 条 public rules 足以支撑 “production-ready local Sonar rules governance package”？
++   - 推荐答案：不足。应提交真实、完整或明确可追溯的 public JVM rule snapshot；若只提交示例，应降级标注为 sample，不能声称 production-ready。
++
++2. 当 project profile 与 explicit profile 同时可用时，为什么 explicit profile 可以跳过 project active rules？
++   - 推荐答案：不可以。Spec 明确 project active rules 优先。当前实现反向选择，必须修复。
++
++3. 为什么 importer 只支持 JSON？
++   - 推荐答案：如果 Spec 保持 JSON/XML/CSV，则必须支持 XML/CSV；否则应回到 Spec 修改范围，而不是实现时静默收窄。
++
++4. 为什么 validate 命令只检查一个 normalized 文件？
++   - 推荐答案：不够。validate 应覆盖完整输出结构和 schema，否则无法证明本地 KB 可被 agents/Copilot 稳定消费。
++
++5. 为什么 evidence gate PASS 可以接受空 diff？
++   - 推荐答案：不应接受。当前仓库无提交且全部文件 untracked，`git diff` 不包含 untracked 文件，导致 `diff.patch` 不能作为审计证据。
++
++### /diagnose 结构化诊断
++
++反馈环：
++
++- `python3 -m unittest discover -s tests -v`：12 tests OK。
++- `python3 scripts/sonar_export_rules.py validate --rules-dir .ai-governance/sonar/rules`：PASS。
++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-GOV-001`：`Task Gate PASS`。
++- CSV importer probe：`import-public-snapshot` with CSV returned `rc=1`。
++- Internal precedence probe：with `project_key` and `profile_keys`, implementation called only `/api/rules/search` with explicit profile.
++- Evidence size probe：`artifacts/SONAR-GOV-001/git/diff.patch` size is `0`.
++
++Ranked hypotheses and results:
++
++1. Tests are green because they do not cover highest-risk Spec branches. Confirmed: no tests for project-vs-explicit profile precedence, CSV/XML import, internal language detection, validation completeness.
++2. Evidence gate PASS is insufficient because untracked files are invisible to `git diff`. Confirmed: `git/status.txt` shows all deliverables untracked, while `diff.patch` is empty.
++3. Public rule pack is a sample, not the requested production rule corpus. Confirmed: metadata and raw pack both show 4 rules total.
++4. Internal language-key behavior is config-only, not detection-based. Confirmed by code search: no available-languages API path or equivalent detection.
++
++## 证据完整性与原子性审计结果
++
++Evidence directory exists and contains:
++
++- `artifacts/SONAR-GOV-001/results.jsonl`
++- `artifacts/SONAR-GOV-001/commands.jsonl`
++- `artifacts/SONAR-GOV-001/summary.md`
++- `artifacts/SONAR-GOV-001/git/diff.patch`
++- `artifacts/SONAR-GOV-001/git/status.txt`
++- command logs under `artifacts/SONAR-GOV-001/outputs/`
++
++Hard audit findings:
++
++- `artifacts/SONAR-GOV-001/git/diff.patch` is empty (`0` bytes). This is a hard evidence gap because current implementation files are untracked; `git diff` did not capture them.
++- `artifacts/SONAR-GOV-001/git/status.txt:1-12` shows the repo has no commits and all implementation directories/files are untracked.
++- `artifacts/SONAR-GOV-001/baseline_external_files.txt` contains `docs/` and `tasks/`, meaning some planning/task artifacts existed before evidence initialization. This weakens “initialize evidence before edits” compliance for those files.
++- `artifacts/SONAR-GOV-001/task.json:4-24` allowlist includes relevant implementation paths and the gate now passes, but the empty diff means scope compliance cannot be independently audited from the patch artifact.
++
++Atomicity assessment:
++
++- No obvious out-of-scope source paths were found beyond the requested governance package and evidence artifacts.
++- However, because `diff.patch` is empty, atomicity is not sufficiently proven by evidence. Per the user’s audit rule, this must be treated as a hard issue.
++
++## 问题列表
++
++### Critical
++
++1. Empty diff evidence invalidates the atomic evidence bundle.
++   - Location: `artifacts/SONAR-GOV-001/git/diff.patch`, `artifacts/SONAR-GOV-001/git/status.txt:1-12`
++   - Evidence: `wc -c` reports `0` bytes for `diff.patch`; `status.txt` shows all deliverables as `??`.
++   - Impact: Reviewer cannot audit the implementation patch from the required evidence artifact. This violates the requested atomic-evidence-gates audit.
++
++2. Internal SonarQube precedence is implemented incorrectly.
++   - Location: `scripts/sonar_export_rules.py:435-449`, `scripts/sonar_export_rules.py:459-475`
++   - Spec: `SonarSkillgoal.md:261-267`
++   - Evidence: diagnostic probe with both `project_key` and explicit `profile_keys` skipped `/api/qualityprofiles/search` and used only `explicit-profile`.
++   - Impact: Agent can use explicit profile rules when project active rules are available, violating the core source-of-truth model.
++
++### Major
++
++1. Public default rule pack is too small to satisfy production-ready public Sonar JVM rules.
++   - Location: `.ai-governance/sonar/default-rules/metadata.json:2-22`
++   - Spec: `SonarSkillgoal.md:43-65`
++   - Evidence: `rule_count` is 4, one rule per JVM language.
++   - Impact: Local KB cannot realistically guide vibe coding against Sonar JVM rules.
++
++2. Snapshot importer supports JSON only, not JSON/XML/CSV.
++   - Location: `scripts/sonar_export_rules.py:396-414`
++   - Spec: `SonarSkillgoal.md:77`
++   - Evidence: CSV probe returned `rc=1` with JSON parse error.
++   - Impact: Required fallback importer surface is incomplete.
++
++3. Internal language-key detection is missing.
++   - Location: `scripts/sonar_export_rules.py:149-162`, `scripts/sonar_export_rules.py:435-475`
++   - Spec: `SonarSkillgoal.md:331-353`
++   - Impact: Internal SonarQube/plugin language identifiers may be wrong unless manually configured, contrary to the Spec’s preference for detected keys.
++
++4. Validation is too shallow for a generated governance package.
++   - Location: `scripts/sonar_export_rules.py:556-572`
++   - Spec: `SonarSkillgoal.md:168-199`, `SonarSkillgoal.md:737-763`
++   - Impact: `validate` can pass even if by-language, by-severity, distilled summaries, or sync reports are missing/stale.
++
++5. Tests do not cover several required risk branches.
++   - Location: `tests/test_sonar_export_rules.py:35-269`
++   - Missing coverage: project profile precedence over explicit profiles, CSV/XML import, internal language detection, validation completeness, `--no-fallback`, no-new-issues failure path, and issue language key override.
++   - Impact: Current green tests overstate confidence.
++
++### Minor
++
++1. Unused import.
++   - Location: `scripts/sonar_export_rules.py:18`
++   - Detail: `shutil` is imported but unused.
++
++2. `sonar_pull_issues.py` does not apply language-key overrides for live API language filtering.
++   - Location: `scripts/sonar_pull_issues.py:107-116`
++   - Impact: Internal Groovy installations using `grvy` may not filter correctly.
++
++3. `sonar_verify_no_new_issues.py` default severity set excludes `MAJOR`.
++   - Location: `scripts/sonar_verify_no_new_issues.py:76-82`
++   - Detail: The script supports `MAJOR` via `--fail-on`, but default behavior does not match the broad “no new blocker/critical/major” wording.
++
++## 修复建议
++
++1. Return to Implementer and fix evidence first.
++   - Ensure untracked files are represented in `artifacts/SONAR-GOV-001/git/diff.patch`.
++   - Options: create an initial baseline commit before implementation, or update the evidence tooling/runbook to include untracked file patches explicitly.
++   - Re-run `finalize` and `validate`; confirm `diff.patch` is non-empty and audit-relevant.
++
++2. Fix internal precedence.
++   - When `project_key` is present, query project quality profiles first and use project active profile keys per language.
++   - Use explicit `profile_keys` only when project profile discovery is unavailable or project key is absent.
++   - Add a regression test proving project profile wins over explicit profile.
++
++3. Replace sample public rule pack with a real prepared public JVM snapshot.
++   - Import a fuller public Sonar JVM rule snapshot with provenance metadata.
++   - Record generation source, snapshot date, language coverage, and rule counts.
++
++4. Implement XML/CSV import or formally narrow the Spec.
++   - If preserving Spec: add CSV and XML parsers using stdlib (`csv`, `xml.etree.ElementTree`).
++   - Add tests for all supported snapshot formats.
++
++5. Implement internal language-key detection.
++   - Add a small abstraction for available-language discovery when the Sonar API supports it.
++   - Respect explicit config overrides as the final authority.
++   - Add fixtures and tests for detected vs overridden keys.
++
++6. Strengthen `validate`.
++   - Check required output files exist.
++   - Validate normalized rule schema for all required fields.
++   - Verify by-language and by-severity files match `active-rules.json`.
++   - Verify distilled summaries and sync evidence exist.
++
++7. Expand tests around failure modes.
++   - Add tests for `--no-fallback`, no-new-issues failing path, stale/missing generated files, CLI config env resolution, and live API parameter construction.
++
++## 最终结论
++
++FAIL.
++
++理由：虽然 required files 存在、当前 unit tests 通过、rule validation 通过、atomic gate 返回 PASS，但存在两个硬性阻断：
++
++1. atomic evidence 的 `diff.patch` 为空，无法审计实际实现内容；
++2. 内部规则 source precedence 与 Spec 明确要求相反。
++
++此外，public rule pack 覆盖度、CSV/XML importer、内部 language-key detection 和 validate 深度均与 `SonarSkillgoal.md` 存在 Major GAP。建议返回 Implementer 修复后再复审。
++
++## Repair Addendum - 2026-06-14
++
++The findings above were repaired through `SONAR-REPAIR-00` through `SONAR-REPAIR-06`.
++
++Final repair report:
++
++- `.ai-governance/sonar/evidence/final-review-report.md`
++
++Evidence paths:
++
++- `artifacts/SONAR-REPAIR-00/`
++- `artifacts/SONAR-REPAIR-01/`
++- `artifacts/SONAR-REPAIR-02/`
++- `artifacts/SONAR-REPAIR-03/`
++- `artifacts/SONAR-REPAIR-04/`
++- `artifacts/SONAR-REPAIR-05/`
++- `artifacts/SONAR-REPAIR-06/`
++
++Updated conclusion: CONDITIONAL PASS. Critical implementation and evidence gaps are repaired. The public rule-pack finding is resolved through the documented JSON/XML/CSV importer path rather than committing a larger public corpus.
+diff --git a/MEMORY.md b/MEMORY.md
+new file mode 100644
+index 0000000..ea2fa3f
+--- /dev/null
++++ b/MEMORY.md
+@@ -0,0 +1,82 @@
++# Memory
++
++## 2026-06-14 - Global Agent Workflow Governance
++
++- Decision: future non-trivial work in this repository must follow the Superpowers Execution Loop: skill check, Brainstorming, Planning, atomic tasking, execution with verification, and memory update.
++- Decision: coding tasks are atomic by default and require task files under `tasks/` unless the prompt explicitly authorizes a trivial-work bypass.
++- Decision: coding changes require strict TDD RED-GREEN-REFACTOR and Atomic Evidence Gates before PASS claims.
++- Decision: large tasks must be split into waves before coding starts, with explicit closure, non-closure, allowed files, verification commands, evidence path, and dependency ordering.
++- Decision: mattpocock `grill-me` style questioning is required for important plans and ambiguous decisions; `diagnose` is required for bugs, regressions, evidence gaps, and suspicious behavior.
++- Decision: YAGNI and surgical changes are mandatory for every task.
++- Reason: the previous Sonar governance implementation showed that a broad task can pass shallow checks while still leaving Spec and evidence gaps. The repository now treats process discipline as a default guardrail against vibe coding.
++- Affected scope: `AGENTS.md`, future `tasks/**`, future `artifacts/<TASK-ID>/`, and future major-task/session memory updates.
++- Evidence path: `artifacts/PROCESS-GOV-001/`
++- Follow-up tasks: None
++
++## 2026-06-14 - Sonar Review Repair Planning
++
++- Decision: repair `review.md` findings through serialized atomic waves instead of one broad implementation pass.
++- Decision: coding waves will follow strict RED-GREEN-REFACTOR and Atomic Evidence Gates before any PASS claim.
++- Decision: public Sonar rule content must be traceable or imported from a prepared snapshot source; invented public rule content is out of scope.
++- Decision: language-key precedence is explicit config override, then internal API detection, then defaults; rule-source precedence is internal project active rules, then internal explicit profile rules, then public defaults.
++- Reason: `review.md` found critical evidence and precedence gaps plus major importer, validation, public-pack, and test coverage gaps. The repair needs wave ownership to keep changes surgical and auditable.
++- Affected scope: `tasks/sonar-repair/**`, `docs/superpowers/plans/2026-06-14-sonar-review-repair.md`, future `artifacts/SONAR-REPAIR-*/`, and the Sonar governance implementation files named in those task files.
++- Evidence path: `artifacts/SONAR-REPAIR-00/`
++- Follow-up tasks: `SONAR-REPAIR-01-EVIDENCE`, `SONAR-REPAIR-02-INTERNAL`, `SONAR-REPAIR-03-SNAPSHOT`, `SONAR-REPAIR-04-VALIDATE`, `SONAR-REPAIR-05-HELPERS`, `SONAR-REPAIR-06-FINAL`
++
++## 2026-06-14 - SONAR-REPAIR-01 Evidence Repair
++
++- Decision: repaired `artifacts/SONAR-GOV-001/git/diff.patch` by generating add-file diffs for the original Sonar governance deliverables.
++- Reason: the repository has no baseline commit, so the original `git diff` captured no untracked implementation files and produced a zero-byte patch.
++- Affected scope: `artifacts/SONAR-GOV-001/git/diff.patch`, `artifacts/SONAR-GOV-001/summary.md`, `artifacts/SONAR-REPAIR-01/`
++- Evidence path: `artifacts/SONAR-REPAIR-01/`
++- Follow-up tasks: `SONAR-REPAIR-02-INTERNAL`, `SONAR-REPAIR-03-SNAPSHOT`, `SONAR-REPAIR-04-VALIDATE`, `SONAR-REPAIR-05-HELPERS`, `SONAR-REPAIR-06-FINAL`
++
++## 2026-06-14 - SONAR-REPAIR-02 Internal Precedence And Language Keys
++
++- Decision: internal export now queries project quality profiles before using explicit profile keys when a project key is configured.
++- Decision: explicit profile keys remain fallback when no project profile is resolved or project lookup fails.
++- Decision: internal language-key detection uses `/api/languages/list` when available, while explicit `language_key_overrides` remain highest priority.
++- Reason: `review.md` identified reversed source precedence and missing internal language-key detection against `SonarSkillgoal.md`.
++- Affected scope: `scripts/sonar_export_rules.py`, `tests/test_sonar_export_rules.py`, `tests/fixtures/sonar/internal_languages.json`
++- Evidence path: `artifacts/SONAR-REPAIR-02/`
++- Follow-up tasks: `SONAR-REPAIR-03-SNAPSHOT`, `SONAR-REPAIR-04-VALIDATE`, `SONAR-REPAIR-05-HELPERS`, `SONAR-REPAIR-06-FINAL`
++
++## 2026-06-14 - SONAR-REPAIR-03 Snapshot Importer
++
++- Decision: `import-public-snapshot` supports JSON, XML, and CSV using Python stdlib parsers.
++- Decision: the committed public default metadata now records snapshot format, input path, provenance, and that the current pack is an offline fallback seed.
++- Decision: no larger public rule corpus was invented after shell fetches for public SonarSource snapshots failed in this environment.
++- Reason: `review.md` required JSON/XML/CSV importer support and either traceable public rule data or a compliant importer path without fabricated rule content.
++- Affected scope: `scripts/sonar_export_rules.py`, `.ai-governance/sonar/default-rules/**`, `tests/test_sonar_export_rules.py`, `tests/fixtures/sonar/public_jvm_rules_snapshot.*`
++- Evidence path: `artifacts/SONAR-REPAIR-03/`
++- Follow-up tasks: `SONAR-REPAIR-04-VALIDATE`, `SONAR-REPAIR-05-HELPERS`, `SONAR-REPAIR-06-FINAL`
++
++## 2026-06-14 - SONAR-REPAIR-04 Validation Hardening
++
++- Decision: `validate` now checks required raw, normalized, distilled, and sync-evidence files.
++- Decision: `validate` compares by-language and by-severity generated files to `active-rules.json`.
++- Decision: `validate` checks sync-report counts and verifies distilled summaries mention active rules.
++- Reason: `review.md` found that validation could pass when generated files were missing or stale.
++- Affected scope: `scripts/sonar_export_rules.py`, `tests/test_sonar_export_rules.py`, `.ai-governance/sonar/rules/**`
++- Evidence path: `artifacts/SONAR-REPAIR-04/`
++- Follow-up tasks: `SONAR-REPAIR-05-HELPERS`, `SONAR-REPAIR-06-FINAL`
++
++## 2026-06-14 - SONAR-REPAIR-05 Helper Defaults And Cleanup
++
++- Decision: live issue pulls convert requested canonical languages to Sonar language keys and canonicalize returned issue languages.
++- Decision: `sonar_verify_no_new_issues.py` defaults to `BLOCKER,CRITICAL,MAJOR`.
++- Decision: unused `shutil` import was removed from `sonar_export_rules.py`.
++- Reason: `review.md` identified helper language-key drift, default severity mismatch, and unused import cleanup.
++- Affected scope: `scripts/sonar_export_rules.py`, `scripts/sonar_pull_issues.py`, `scripts/sonar_verify_no_new_issues.py`, `tests/test_sonar_export_rules.py`
++- Evidence path: `artifacts/SONAR-REPAIR-05/`
++- Follow-up tasks: `SONAR-REPAIR-06-FINAL`
++
++## 2026-06-14 - SONAR-REPAIR-06 Final Integration
++
++- Decision: final repair conclusion is CONDITIONAL PASS because the public rule-pack gap is resolved through the importer-path clause rather than by committing a fuller public corpus.
++- Decision: final report maps every `review.md` finding to repair evidence and verification logs.
++- Reason: all critical behavior and evidence gaps are fixed, tests pass, and repair evidence gates validate.
++- Affected scope: `.ai-governance/sonar/evidence/final-review-report.md`, `.ai-governance/sonar/evidence/implementation-report.md`, `review.md`, `MEMORY.md`
++- Evidence path: `artifacts/SONAR-REPAIR-06/`
++- Follow-up tasks: import a fuller traceable public JVM Sonar snapshot when a prepared source is available.
+diff --git a/artifacts/SONAR-REPAIR-06/summary.md b/artifacts/SONAR-REPAIR-06/summary.md
+new file mode 100644
+index 0000000..59de303
+--- /dev/null
++++ b/artifacts/SONAR-REPAIR-06/summary.md
+@@ -0,0 +1,39 @@
++# SONAR-REPAIR-06 Summary
++
++## Status
++- Final status: PASS
++
++## Task
++- Role: final integration reviewer
++- Runbook: final-verification-review
++- Closure slice: final verification, final report, review addendum, and memory update
++- Non-closure boundary: no new product behavior and no unrelated refactors
++
++## Modified Files
++- `.ai-governance/sonar/evidence/final-review-report.md`
++- `.ai-governance/sonar/evidence/implementation-report.md`
++- `review.md`
++- `MEMORY.md`
++- `artifacts/SONAR-REPAIR-06/**`
++
++## Verification
++- `lint`: task shape check passed.
++- `test`: full unittest suite passed with 22 tests.
++- `public-export`: public export passed.
++- `validate-rules`: hardened rule-pack validation passed.
++- `summarize`: summary regeneration passed.
++- `pull-issues`: fixture issue pull passed.
++- `verify-no-new`: no-new-issues default check passed.
++- `shell-lint`: `bash -n scripts/sonar_scan.sh` passed.
++- `py-compile`: Python script compile check passed.
++- `validate-planning-00`: planning evidence gate passed.
++- `validate-repair-01` through `validate-repair-05`: repair evidence gates passed.
++- `report-check`: final review report exists and is non-empty.
++
++## Scope Compliance
++- Changes are inside the `SONAR-REPAIR-06` allowlist.
++- Final report maps each `review.md` finding to evidence.
++- The final conclusion is conditional because public rule-pack repair used the importer-path clause, not a full corpus replacement.
++
++## Notes
++- Final integration verification passed; final review report produced with conditional-pass public-pack importer-path caveat.
+diff --git a/artifacts/SONAR-REPAIR-06/task.json b/artifacts/SONAR-REPAIR-06/task.json
+new file mode 100644
+index 0000000..ba37b89
+--- /dev/null
++++ b/artifacts/SONAR-REPAIR-06/task.json
+@@ -0,0 +1,14 @@
++{
++  "task_id": "SONAR-REPAIR-06",
++  "task_file": "tasks/sonar-repair/SONAR-REPAIR-06-final.md",
++  "allowlist": [
++    "review.md",
++    "MEMORY.md",
++    "ai-governance/sonar/evidence/implementation-report.md",
++    "ai-governance/sonar/evidence/final-review-report.md",
++    "artifacts/SONAR-REPAIR-06/**"
++  ],
++  "init_ts": "20260614T121818",
++  "baseline_dirty": true,
++  "repo_root": "/Users/cfcc/Workshop/myprojects/sonaragent"
++}
+diff --git a/artifacts/SONAR-REPAIR-06/results.jsonl b/artifacts/SONAR-REPAIR-06/results.jsonl
+new file mode 100644
+index 0000000..c72926d
+--- /dev/null
++++ b/artifacts/SONAR-REPAIR-06/results.jsonl
+@@ -0,0 +1,16 @@
++{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121833_lint.log", "rc": 0, "step": "lint", "ts": "20260614T121833"}
++{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121837_test.log", "rc": 0, "step": "test", "ts": "20260614T121837"}
++{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121843_public-export.log", "rc": 0, "step": "public-export", "ts": "20260614T121843"}
++{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121847_validate-rules.log", "rc": 0, "step": "validate-rules", "ts": "20260614T121847"}
++{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121855_summarize.log", "rc": 0, "step": "summarize", "ts": "20260614T121855"}
++{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121859_pull-issues.log", "rc": 0, "step": "pull-issues", "ts": "20260614T121859"}
++{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121908_verify-no-new.log", "rc": 0, "step": "verify-no-new", "ts": "20260614T121908"}
++{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121912_shell-lint.log", "rc": 0, "step": "shell-lint", "ts": "20260614T121912"}
++{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121917_validate-repair-01.log", "rc": 0, "step": "validate-repair-01", "ts": "20260614T121917"}
++{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121924_validate-repair-02.log", "rc": 0, "step": "validate-repair-02", "ts": "20260614T121924"}
++{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121929_validate-repair-03.log", "rc": 0, "step": "validate-repair-03", "ts": "20260614T121929"}
++{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121933_validate-repair-04.log", "rc": 0, "step": "validate-repair-04", "ts": "20260614T121933"}
++{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121937_validate-repair-05.log", "rc": 0, "step": "validate-repair-05", "ts": "20260614T121937"}
++{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T121942_validate-planning-00.log", "rc": 0, "step": "validate-planning-00", "ts": "20260614T121942"}
++{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T122010_py-compile.log", "rc": 0, "step": "py-compile", "ts": "20260614T122010"}
++{"log": "artifacts/SONAR-REPAIR-06/outputs/20260614T122127_report-check.log", "rc": 0, "step": "report-check", "ts": "20260614T122127"}
+diff --git a/artifacts/SONAR-REPAIR-06/commands.jsonl b/artifacts/SONAR-REPAIR-06/commands.jsonl
+new file mode 100644
+index 0000000..1b99723
+--- /dev/null
++++ b/artifacts/SONAR-REPAIR-06/commands.jsonl
+@@ -0,0 +1,17 @@
++{"cmd": "python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/sonar-repair/SONAR-REPAIR-06-final.md", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "lint", "ts": "20260614T121833"}
++{"cmd": "python3 -m unittest discover -s tests -v", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "test", "ts": "20260614T121837"}
++{"cmd": "python3 scripts/sonar_export_rules.py export --source public --languages java,kotlin,groovy,scala --out-dir .ai-governance/sonar/rules --default-rules-dir .ai-governance/sonar/default-rules", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "public-export", "ts": "20260614T121843"}
++{"cmd": "python3 scripts/sonar_export_rules.py validate --rules-dir .ai-governance/sonar/rules", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "validate-rules", "ts": "20260614T121847"}
++{"cmd": "python3 scripts/sonar_export_rules.py summarize --rules-dir .ai-governance/sonar/rules", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "summarize", "ts": "20260614T121855"}
++{"cmd": "python3 scripts/sonar_pull_issues.py --from-file tests/fixtures/sonar/internal_issues_search.json --out /tmp/sonar-issues.json --markdown-out /tmp/sonar-issues.md --languages java,kotlin", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "pull-issues", "ts": "20260614T121859"}
++{"cmd": "python3 scripts/sonar_verify_no_new_issues.py --baseline tests/fixtures/sonar/baseline_issues.json --latest tests/fixtures/sonar/latest_issues.json", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "verify-no-new", "ts": "20260614T121908"}
++{"cmd": "bash -n scripts/sonar_scan.sh", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "shell-lint", "ts": "20260614T121912"}
++{"cmd": "python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-01", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "validate-repair-01", "ts": "20260614T121917"}
++{"cmd": "python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-02", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "validate-repair-02", "ts": "20260614T121924"}
++{"cmd": "python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-03", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "validate-repair-03", "ts": "20260614T121929"}
++{"cmd": "python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-04", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "validate-repair-04", "ts": "20260614T121933"}
++{"cmd": "python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-05", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "validate-repair-05", "ts": "20260614T121937"}
++{"cmd": "python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-REPAIR-00", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "validate-planning-00", "ts": "20260614T121942"}
++{"cmd": "python3 -m py_compile scripts/sonar_export_rules.py scripts/sonar_pull_issues.py scripts/sonar_verify_no_new_issues.py", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "py-compile", "ts": "20260614T122010"}
++{"cmd": "test -s .ai-governance/sonar/evidence/final-review-report.md", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "report-check", "ts": "20260614T122127"}
++{"cmd": "/bin/zsh -lc 'patch=artifacts/SONAR-REPAIR-06/git/diff.patch; : > \"$patch\"; files=(.ai-governance/sonar/evidence/final-review-report.md .ai-governance/sonar/evidence/implementation-report.md review.md MEMORY.md artifacts/SONAR-REPAIR-06/summary.md artifacts/SONAR-REPAIR-06/task.json artifacts/SONAR-REPAIR-06/results.jsonl artifacts/SONAR-REPAIR-06/commands.jsonl); for f in $files; do if [ -f \"$f\" ]; then git diff --no-index -- /dev/null \"$f\" >> \"$patch\" || true; fi; done; test -s \"$patch\"'", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "patch", "ts": "20260614T122150"}

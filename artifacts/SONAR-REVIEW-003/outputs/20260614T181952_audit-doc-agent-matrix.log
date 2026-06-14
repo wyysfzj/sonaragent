@@ -1,0 +1,5 @@
+.skills/sonar-quality-guard/SKILL.md missing []
+.agents/sonar-rules-sync-agent.md missing []
+.agents/sonar-remediation-agent.md missing ['safe automatic fixes', 'risky fixes requiring human review', 'likely false positives', 'design refactoring']
+docs/vscode-copilot-sonar-guide.md missing []
+.github/copilot-instructions.md missing []

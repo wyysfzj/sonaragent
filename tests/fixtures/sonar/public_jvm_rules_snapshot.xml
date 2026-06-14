@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<snapshot source="prepared-public-sonar-jvm-xml-snapshot" languages="java,kotlin,groovy,scala">
+  <rule key="java:S112" language="java" name="Generic exceptions should never be thrown" severity="MAJOR" type="CODE_SMELL" tags="error-handling">
+    <htmlDesc>Throw specific exception types so callers can handle failures precisely.</htmlDesc>
+    <agent_summary>Use specific exception types instead of throwing Exception, Throwable, or RuntimeException directly.</agent_summary>
+    <bad_pattern>Throwing new Exception or RuntimeException for domain failures.</bad_pattern>
+    <good_pattern>Throwing a domain-specific or standard precise exception.</good_pattern>
+    <fix_strategy>Replace broad throws with the narrowest meaningful exception without changing behavior.</fix_strategy>
+    <false_positive_note>Do not change public APIs without checking callers.</false_positive_note>
+  </rule>
+  <rule key="kotlin:S6518" language="kotlin" name="Nullable values should not be dereferenced unsafely" severity="CRITICAL" type="BUG" tags="null-safety">
+    <htmlDesc>Avoid unsafe nullable dereferences.</htmlDesc>
+  </rule>
+  <rule key="groovy:S1192" language="groovy" name="String literals should not be duplicated" severity="MINOR" type="CODE_SMELL" tags="design">
+    <htmlDesc>Repeated string literals make Groovy code harder to maintain.</htmlDesc>
+  </rule>
+  <rule key="scala:S3776" language="scala" name="Cognitive Complexity of functions should not be too high" severity="MAJOR" type="CODE_SMELL" tags="brain-overload">
+    <htmlDesc>Complex Scala functions should be split into clearer behavior-preserving units.</htmlDesc>
+  </rule>
+</snapshot>

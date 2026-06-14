@@ -1,0 +1,16 @@
+{
+  "task_id": "SONAR-PACK-18",
+  "task_file": "tasks/sonar-public-pack/SONAR-PACK-18-active-kb-sync.md",
+  "allowlist": [
+    "tasks/sonar-public-pack/SONAR-PACK-18-active-kb-sync.md",
+    "tests/test_sonar_export_rules.py",
+    "ai-governance/sonar/rules/**",
+    ".ai-governance/sonar/rules/**",
+    "review.md",
+    "MEMORY.md",
+    "artifacts/SONAR-PACK-18/**"
+  ],
+  "init_ts": "20260614T180303",
+  "baseline_dirty": true,
+  "repo_root": "/Users/cfcc/Workshop/myprojects/sonaragent"
+}

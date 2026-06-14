@@ -1,0 +1,10 @@
+{"cmd": "python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/sonar-repair/SONAR-REPAIR-08-final-evidence-atomicity.md", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "lint", "ts": "20260614T155458"}
+{"cmd": "python3 -m unittest discover -s tests -v", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "test", "ts": "20260614T155505"}
+{"cmd": "python3 scripts/sonar_export_rules.py export --source public --languages java,kotlin,groovy,scala --out-dir /tmp/sonar-repair-08-rules --default-rules-dir .ai-governance/sonar/default-rules", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "public-export-tmp", "ts": "20260614T155509"}
+{"cmd": "python3 scripts/sonar_export_rules.py validate --rules-dir /tmp/sonar-repair-08-rules", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "validate-rules-tmp", "ts": "20260614T155515"}
+{"cmd": "python3 scripts/sonar_export_rules.py summarize --rules-dir /tmp/sonar-repair-08-rules", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "summarize-tmp", "ts": "20260614T155522"}
+{"cmd": "python3 scripts/sonar_pull_issues.py --from-file tests/fixtures/sonar/internal_issues_search.json --out /tmp/sonar-repair-08-issues.json --markdown-out /tmp/sonar-repair-08-issues.md --languages java,kotlin", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "pull-issues", "ts": "20260614T155527"}
+{"cmd": "python3 scripts/sonar_verify_no_new_issues.py --baseline tests/fixtures/sonar/baseline_issues.json --latest tests/fixtures/sonar/latest_issues.json", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "verify-no-new", "ts": "20260614T155532"}
+{"cmd": "bash -n scripts/sonar_scan.sh", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "shell-lint", "ts": "20260614T155536"}
+{"cmd": "git status --short", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "repo-status-after-tmp-export", "ts": "20260614T155544"}
+{"cmd": "git status --porcelain", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "diagnose-status-granularity", "ts": "20260614T155608"}

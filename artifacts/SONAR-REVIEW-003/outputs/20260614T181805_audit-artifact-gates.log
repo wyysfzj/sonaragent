@@ -1,0 +1,48 @@
+task_ids PROCESS-GOV-001,SONAR-GOV-001,SONAR-PACK-12,SONAR-PACK-13,SONAR-PACK-14,SONAR-PACK-15,SONAR-PACK-16,SONAR-PACK-17,SONAR-PACK-18,SONAR-REPAIR-00,SONAR-REPAIR-01,SONAR-REPAIR-02,SONAR-REPAIR-03,SONAR-REPAIR-04,SONAR-REPAIR-05,SONAR-REPAIR-06,SONAR-REPAIR-07,SONAR-REPAIR-08,SONAR-REPAIR-09,SONAR-REPAIR-10,SONAR-REPAIR-11,SONAR-REVIEW-001,SONAR-REVIEW-002,SONAR-REVIEW-003
+--- PROCESS-GOV-001 rc=0 ---
+Task Gate PASS
+--- SONAR-GOV-001 rc=1 ---
+Dirty files outside task allowlist appeared after init: MEMORY.md, review.md
+--- SONAR-PACK-12 rc=0 ---
+Task Gate PASS
+--- SONAR-PACK-13 rc=0 ---
+Task Gate PASS
+--- SONAR-PACK-14 rc=0 ---
+Task Gate PASS
+--- SONAR-PACK-15 rc=0 ---
+Task Gate PASS
+--- SONAR-PACK-16 rc=0 ---
+Task Gate PASS
+--- SONAR-PACK-17 rc=0 ---
+Task Gate PASS
+--- SONAR-PACK-18 rc=0 ---
+Task Gate PASS
+--- SONAR-REPAIR-00 rc=0 ---
+Task Gate PASS
+--- SONAR-REPAIR-01 rc=0 ---
+Task Gate PASS
+--- SONAR-REPAIR-02 rc=0 ---
+Task Gate PASS
+--- SONAR-REPAIR-03 rc=0 ---
+Task Gate PASS
+--- SONAR-REPAIR-04 rc=0 ---
+Task Gate PASS
+--- SONAR-REPAIR-05 rc=0 ---
+Task Gate PASS
+--- SONAR-REPAIR-06 rc=0 ---
+Task Gate PASS
+--- SONAR-REPAIR-07 rc=0 ---
+Task Gate PASS
+--- SONAR-REPAIR-08 rc=0 ---
+Task Gate PASS
+--- SONAR-REPAIR-09 rc=0 ---
+Task Gate PASS
+--- SONAR-REPAIR-10 rc=0 ---
+Task Gate PASS
+--- SONAR-REPAIR-11 rc=0 ---
+Task Gate PASS
+--- SONAR-REVIEW-001 rc=0 ---
+Task Gate PASS
+--- SONAR-REVIEW-002 rc=0 ---
+Task Gate PASS
+failed ['SONAR-GOV-001']

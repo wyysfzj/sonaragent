@@ -1,0 +1,14 @@
+test_internal_language_detection_failure_is_reported (tests.test_sonar_export_rules.SonarExportRulesTests.test_internal_language_detection_failure_is_reported) ... FAIL
+
+======================================================================
+FAIL: test_internal_language_detection_failure_is_reported (tests.test_sonar_export_rules.SonarExportRulesTests.test_internal_language_detection_failure_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 363, in test_internal_language_detection_failure_is_reported
+    self.assertTrue(
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.022s
+
+FAILED (failures=1)

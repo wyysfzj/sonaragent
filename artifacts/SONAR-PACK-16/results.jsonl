@@ -1,0 +1,8 @@
+{"log": "artifacts/SONAR-PACK-16/outputs/20260614T170813_lint.log", "rc": 0, "step": "lint", "ts": "20260614T170813"}
+{"log": "artifacts/SONAR-PACK-16/outputs/20260614T170932_assert-no-legacy-doc-text.log", "rc": 0, "step": "assert-no-legacy-doc-text", "ts": "20260614T170932"}
+{"log": "artifacts/SONAR-PACK-16/outputs/20260614T170940_assert-current-doc-text.log", "rc": 0, "step": "assert-current-doc-text", "ts": "20260614T170940"}
+{"log": "artifacts/SONAR-PACK-16/outputs/20260614T170940_test.log", "rc": 0, "step": "test", "ts": "20260614T170940"}
+{"log": "artifacts/SONAR-PACK-16/outputs/20260614T170949_validate-public-pack-export.log", "rc": 1, "step": "validate-public-pack-export", "ts": "20260614T170949"}
+{"log": "artifacts/SONAR-PACK-16/outputs/20260614T170949_export-public-pack.log", "rc": 0, "step": "export-public-pack", "ts": "20260614T170949"}
+{"log": "artifacts/SONAR-PACK-16/outputs/20260614T171000_validate-public-pack-export-retry.log", "rc": 0, "step": "validate-public-pack-export-retry", "ts": "20260614T171000"}
+{"log": "artifacts/SONAR-PACK-16/outputs/20260614T171034_diagnose-status-granularity.log", "rc": 0, "step": "diagnose-status-granularity", "ts": "20260614T171034"}

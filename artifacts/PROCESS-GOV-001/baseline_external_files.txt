@@ -1,0 +1,10 @@
+.agents/
+.ai-governance/
+.github/
+.skills/
+SonarSkillgoal.md
+docs/
+review.md
+scripts/
+tasks/
+tests/

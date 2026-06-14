@@ -1,0 +1,15 @@
+{
+  "task_id": "SONAR-PACK-14",
+  "task_file": "tasks/sonar-public-pack/SONAR-PACK-14-importer-compatibility.md",
+  "allowlist": [
+    "scripts/sonar_export_rules.py",
+    "tests/test_sonar_export_rules.py",
+    "tests/fixtures/sonar/public_jvm_rules_snapshot.json",
+    "tests/fixtures/sonar/public_jvm_rules_snapshot.xml",
+    "tests/fixtures/sonar/public_jvm_rules_snapshot.csv",
+    "MEMORY.md"
+  ],
+  "init_ts": "20260614T165822",
+  "baseline_dirty": true,
+  "repo_root": "/Users/cfcc/Workshop/myprojects/sonaragent"
+}

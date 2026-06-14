@@ -1,0 +1,55 @@
+ A .ai-governance/sonar/evidence/public-rules-source-decision.md
+ A MEMORY.md
+ A artifacts/SONAR-PACK-13/baseline_allowlist.diff
+ A artifacts/SONAR-PACK-13/baseline_external_files.txt
+ A artifacts/SONAR-PACK-13/commands.jsonl
+ A artifacts/SONAR-PACK-13/outputs/20260614T165157_lint.log
+ A artifacts/SONAR-PACK-13/outputs/20260614T165209_probe-sonarcloud-java-quoted.log
+ A artifacts/SONAR-PACK-13/outputs/20260614T165225_probe-sonarcloud-java-org.log
+ A artifacts/SONAR-PACK-13/outputs/20260614T165237_probe-sonarcloud-jvm-counts.log
+ A artifacts/SONAR-PACK-13/outputs/20260614T165259_probe-sonarcloud-groovy-count.log
+ A artifacts/SONAR-PACK-13/outputs/20260614T165259_probe-sonarcloud-java-count.log
+ A artifacts/SONAR-PACK-13/outputs/20260614T165259_probe-sonarcloud-kotlin-count.log
+ A artifacts/SONAR-PACK-13/outputs/20260614T165259_probe-sonarcloud-scala-count.log
+ A artifacts/SONAR-PACK-13/outputs/20260614T165309_parse-sonarcloud-counts.log
+ A artifacts/SONAR-PACK-13/outputs/20260614T165320_probe-sonarcloud-groovy-key.log
+ A artifacts/SONAR-PACK-13/outputs/20260614T165331_parse-sonarcloud-groovy-key.log
+ A artifacts/SONAR-PACK-13/outputs/20260614T165346_probe-sonarcloud-jvm-public-keys.log
+ A artifacts/SONAR-PACK-13/outputs/20260614T165358_parse-sonarcloud-jvm-public-keys.log
+ A artifacts/SONAR-PACK-13/outputs/20260614T165412_probe-sonarcloud-pagination.log
+ A artifacts/SONAR-PACK-13/outputs/20260614T165419_parse-sonarcloud-pagination.log
+ A artifacts/SONAR-PACK-13/outputs/20260614T165455_test.log
+ A artifacts/SONAR-PACK-13/results.jsonl
+ A artifacts/SONAR-PACK-13/summary.md
+ A artifacts/SONAR-PACK-13/task.json
+?? .agents/
+?? .ai-governance/sonar/config.example.json
+?? .ai-governance/sonar/default-rules/
+?? .ai-governance/sonar/evidence/final-review-report.md
+?? .ai-governance/sonar/evidence/implementation-report.md
+?? .ai-governance/sonar/rules/
+?? .github/
+?? .skills/
+?? AGENTS.md
+?? SonarSkillgoal.md
+?? artifacts/PROCESS-GOV-001/
+?? artifacts/SONAR-GOV-001/
+?? artifacts/SONAR-PACK-12/
+?? artifacts/SONAR-REPAIR-00/
+?? artifacts/SONAR-REPAIR-01/
+?? artifacts/SONAR-REPAIR-02/
+?? artifacts/SONAR-REPAIR-03/
+?? artifacts/SONAR-REPAIR-04/
+?? artifacts/SONAR-REPAIR-05/
+?? artifacts/SONAR-REPAIR-06/
+?? artifacts/SONAR-REPAIR-07/
+?? artifacts/SONAR-REPAIR-08/
+?? artifacts/SONAR-REPAIR-09/
+?? artifacts/SONAR-REPAIR-10/
+?? artifacts/SONAR-REPAIR-11/
+?? artifacts/SONAR-REVIEW-001/
+?? docs/
+?? review.md
+?? scripts/
+?? tasks/
+?? tests/

@@ -1,0 +1,18 @@
+{
+  "rule_count": 1041,
+  "counts_by_language": {
+    "groovy": 62,
+    "java": 763,
+    "kotlin": 175,
+    "scala": 41
+  },
+  "counts_by_severity": {
+    "BLOCKER": 75,
+    "CRITICAL": 196,
+    "INFO": 19,
+    "MAJOR": 491,
+    "MINOR": 260
+  },
+  "snapshot_role": "committed_public_default_pack",
+  "notes": "This is the committed public JVM default pack imported from the public SonarCloud rules API; it is not a demo seed."
+}

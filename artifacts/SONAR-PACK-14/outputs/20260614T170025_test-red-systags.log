@@ -1,0 +1,21 @@
+test_sonarcloud_sys_tags_are_preserved_as_tags (tests.test_sonar_export_rules.SonarExportRulesTests.test_sonarcloud_sys_tags_are_preserved_as_tags) ... FAIL
+
+======================================================================
+FAIL: test_sonarcloud_sys_tags_are_preserved_as_tags (tests.test_sonar_export_rules.SonarExportRulesTests.test_sonarcloud_sys_tags_are_preserved_as_tags)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 398, in test_sonarcloud_sys_tags_are_preserved_as_tags
+    self.assertEqual(normalized["rules"][0]["tags"], ["convention"])
+AssertionError: Lists differ: [] != ['convention']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'convention'
+
+- []
++ ['convention']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.020s
+
+FAILED (failures=1)

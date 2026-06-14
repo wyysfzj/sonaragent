@@ -1,0 +1,17 @@
+{
+  "rule_count": 1041,
+  "languages": {
+    "groovy": 62,
+    "java": 763,
+    "kotlin": 175,
+    "scala": 41
+  },
+  "severities": {
+    "BLOCKER": 75,
+    "CRITICAL": 196,
+    "INFO": 19,
+    "MAJOR": 491,
+    "MINOR": 260
+  },
+  "source_type": "public-default"
+}

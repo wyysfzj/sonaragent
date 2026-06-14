@@ -1,0 +1,53 @@
+ A MEMORY.md
+ A artifacts/SONAR-REPAIR-07/baseline_allowlist.diff
+ A artifacts/SONAR-REPAIR-07/baseline_external_files.txt
+ A artifacts/SONAR-REPAIR-07/commands.jsonl
+ A artifacts/SONAR-REPAIR-07/outputs/20260614T155024_lint.log
+ A artifacts/SONAR-REPAIR-07/outputs/20260614T155029_check-task-08.log
+ A artifacts/SONAR-REPAIR-07/outputs/20260614T155034_check-task-09.log
+ A artifacts/SONAR-REPAIR-07/outputs/20260614T155040_check-task-10.log
+ A artifacts/SONAR-REPAIR-07/outputs/20260614T155045_check-task-11.log
+ A artifacts/SONAR-REPAIR-07/outputs/20260614T155050_test.log
+ A artifacts/SONAR-REPAIR-07/results.jsonl
+ A artifacts/SONAR-REPAIR-07/summary.md
+ A artifacts/SONAR-REPAIR-07/task.json
+ A docs/superpowers/plans/2026-06-14-sonar-current-review-repair.md
+ A tasks/sonar-repair/SONAR-REPAIR-07-current-review-planning.md
+ A tasks/sonar-repair/SONAR-REPAIR-08-final-evidence-atomicity.md
+ A tasks/sonar-repair/SONAR-REPAIR-09-language-warning-docs.md
+ A tasks/sonar-repair/SONAR-REPAIR-10-public-pack-acceptance.md
+ A tasks/sonar-repair/SONAR-REPAIR-11-final-current-review.md
+?? .agents/
+?? .ai-governance/
+?? .github/
+?? .skills/
+?? AGENTS.md
+?? SonarSkillgoal.md
+?? artifacts/PROCESS-GOV-001/
+?? artifacts/SONAR-GOV-001/
+?? artifacts/SONAR-REPAIR-00/
+?? artifacts/SONAR-REPAIR-01/
+?? artifacts/SONAR-REPAIR-02/
+?? artifacts/SONAR-REPAIR-03/
+?? artifacts/SONAR-REPAIR-04/
+?? artifacts/SONAR-REPAIR-05/
+?? artifacts/SONAR-REPAIR-06/
+?? artifacts/SONAR-REPAIR-07/git/
+?? artifacts/SONAR-REVIEW-001/
+?? docs/sonar-agent-governance.md
+?? docs/superpowers/plans/2026-06-14-sonar-governance.md
+?? docs/superpowers/plans/2026-06-14-sonar-review-repair.md
+?? docs/vscode-copilot-sonar-guide.md
+?? review.md
+?? scripts/
+?? tasks/PROCESS-GOV-001.md
+?? tasks/SONAR-GOV-001.md
+?? tasks/sonar-repair/SONAR-REPAIR-00-planning.md
+?? tasks/sonar-repair/SONAR-REPAIR-01-evidence.md
+?? tasks/sonar-repair/SONAR-REPAIR-02-internal.md
+?? tasks/sonar-repair/SONAR-REPAIR-03-snapshot.md
+?? tasks/sonar-repair/SONAR-REPAIR-04-validate.md
+?? tasks/sonar-repair/SONAR-REPAIR-05-helpers.md
+?? tasks/sonar-repair/SONAR-REPAIR-06-final.md
+?? tasks/sonar-review/
+?? tests/

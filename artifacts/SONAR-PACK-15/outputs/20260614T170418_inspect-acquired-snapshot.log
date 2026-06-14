@@ -1,0 +1,33 @@
+{
+  "source": "sonarcloud-public-rules-api",
+  "rule_count": 1041,
+  "languages": [
+    "java",
+    "kotlin",
+    "groovy",
+    "scala"
+  ],
+  "provenance": {
+    "snapshot_role": "committed_public_default_pack",
+    "source_reference": "SonarCloud public rules API under organization=sonarsource",
+    "retrieved_at": "2026-06-14T09:04:07Z",
+    "source_total": 1041,
+    "raw_counts_by_language": {
+      "groovy": 62,
+      "java": 763,
+      "kotlin": 175,
+      "scala": 41
+    },
+    "duplicate_rule_keys": []
+  },
+  "first_rule": {
+    "key": "java:S1451",
+    "lang": "java",
+    "name": "Track lack of copyright and license headers",
+    "severity": "BLOCKER",
+    "type": "CODE_SMELL",
+    "sysTags": [
+      "convention"
+    ]
+  }
+}

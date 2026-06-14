@@ -1,0 +1,7 @@
+docs/vscode-copilot-sonar-guide.md:25:python scripts/sonar_export_rules.py import-public-snapshot \
+docs/sonar-agent-governance.md:79:- Live public rule downloading is not implemented because the stable machine-readable public source can vary. Use `import-public-snapshot` with a prepared public snapshot to refresh the committed fallback pack.
+.ai-governance/sonar/evidence/implementation-report.md:32:- `python3 scripts/sonar_export_rules.py import-public-snapshot --input tests/fixtures/sonar/public_jvm_rules_snapshot.json --out-dir /tmp/sonar-public-import`
+.ai-governance/sonar/evidence/implementation-report.md:60:- JSON, XML, and CSV public snapshot import
+.ai-governance/sonar/evidence/implementation-report.md:109:- Live public rule download is not implemented because a stable public machine-readable endpoint is not assumed. Refresh public defaults with `import-public-snapshot` using a prepared snapshot.
+.ai-governance/sonar/evidence/implementation-report.md:110:- The committed public default pack is a compact offline fallback seed covering all required JVM languages. Replace it with a fuller prepared public snapshot through the JSON, XML, or CSV importer when a traceable corpus is available.
+.ai-governance/sonar/evidence/implementation-report.md:118:- JSON/XML/CSV importer support and default pack provenance repaired in `artifacts/SONAR-REPAIR-03/`.

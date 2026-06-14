@@ -1,0 +1,61 @@
+{
+  "checked": [
+    {
+      "task": "SONAR-GOV-001",
+      "results.jsonl": 3756,
+      "summary.md": 2339,
+      "git/diff.patch": 135858,
+      "output_logs": 29
+    },
+    {
+      "task": "SONAR-PACK-12",
+      "results.jsonl": 1080,
+      "summary.md": 1523,
+      "git/diff.patch": 50789,
+      "output_logs": 8
+    },
+    {
+      "task": "SONAR-PACK-13",
+      "results.jsonl": 2716,
+      "summary.md": 1288,
+      "git/diff.patch": 503130,
+      "output_logs": 17
+    },
+    {
+      "task": "SONAR-PACK-14",
+      "results.jsonl": 3172,
+      "summary.md": 2005,
+      "git/diff.patch": 117521,
+      "output_logs": 20
+    },
+    {
+      "task": "SONAR-PACK-15",
+      "results.jsonl": 2512,
+      "summary.md": 2444,
+      "git/diff.patch": 3583037,
+      "output_logs": 16
+    },
+    {
+      "task": "SONAR-PACK-16",
+      "results.jsonl": 1202,
+      "summary.md": 1629,
+      "git/diff.patch": 54907,
+      "output_logs": 8
+    },
+    {
+      "task": "SONAR-PACK-17",
+      "results.jsonl": 2324,
+      "summary.md": 1724,
+      "git/diff.patch": 53862,
+      "output_logs": 16
+    },
+    {
+      "task": "SONAR-REVIEW-001",
+      "results.jsonl": 2552,
+      "summary.md": 1644,
+      "git/diff.patch": 39138,
+      "output_logs": 18
+    }
+  ],
+  "failures": []
+}

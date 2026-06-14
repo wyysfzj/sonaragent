@@ -1,0 +1,6 @@
+metadata_rule_count 1041
+active_rule_count 1041
+metadata_counts_by_language {'groovy': 62, 'java': 763, 'kotlin': 175, 'scala': 41}
+sync_counts_by_language {'groovy': 62, 'java': 763, 'kotlin': 175, 'scala': 41}
+metadata_counts_by_severity {'BLOCKER': 75, 'CRITICAL': 196, 'INFO': 19, 'MAJOR': 491, 'MINOR': 260}
+sync_counts_by_severity {'BLOCKER': 75, 'CRITICAL': 196, 'INFO': 19, 'MAJOR': 491, 'MINOR': 260}

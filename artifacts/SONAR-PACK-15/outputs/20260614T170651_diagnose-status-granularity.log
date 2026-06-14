@@ -1,0 +1,59 @@
+ A .ai-governance/sonar/default-rules/metadata.json
+ A .ai-governance/sonar/default-rules/public-jvm-rules.normalized.json
+ A .ai-governance/sonar/default-rules/public-jvm-rules.raw.json
+ A .ai-governance/sonar/default-rules/public-jvm-rules.summary.md
+ A MEMORY.md
+ A artifacts/SONAR-PACK-15/baseline_allowlist.diff
+ A artifacts/SONAR-PACK-15/baseline_external_files.txt
+ A artifacts/SONAR-PACK-15/commands.jsonl
+ A artifacts/SONAR-PACK-15/outputs/20260614T170315_lint.log
+ A artifacts/SONAR-PACK-15/outputs/20260614T170337_test-red-committed-pack.log
+ A artifacts/SONAR-PACK-15/outputs/20260614T170407_acquire-sonarcloud-snapshot.log
+ A artifacts/SONAR-PACK-15/outputs/20260614T170418_inspect-acquired-snapshot.log
+ A artifacts/SONAR-PACK-15/outputs/20260614T170423_import-public-default-pack.log
+ A artifacts/SONAR-PACK-15/outputs/20260614T170457_test-red-no-offline-marker.log
+ A artifacts/SONAR-PACK-15/outputs/20260614T170505_update-snapshot-provenance-wording.log
+ A artifacts/SONAR-PACK-15/outputs/20260614T170513_reimport-public-default-pack.log
+ A artifacts/SONAR-PACK-15/outputs/20260614T170523_test-green-committed-pack.log
+ A artifacts/SONAR-PACK-15/outputs/20260614T170524_inspect-final-pack-metadata.log
+ A artifacts/SONAR-PACK-15/outputs/20260614T170554_assert-no-offline-marker.log
+ A artifacts/SONAR-PACK-15/outputs/20260614T170554_test-green-committed-pack-retry.log
+ A artifacts/SONAR-PACK-15/outputs/20260614T170601_test.log
+ A artifacts/SONAR-PACK-15/outputs/20260614T170606_export-public-pack.log
+ A artifacts/SONAR-PACK-15/outputs/20260614T170610_validate-public-pack-export.log
+ A artifacts/SONAR-PACK-15/results.jsonl
+ A artifacts/SONAR-PACK-15/summary.md
+ A artifacts/SONAR-PACK-15/task.json
+ A tests/test_sonar_export_rules.py
+?? .agents/
+?? .ai-governance/sonar/config.example.json
+?? .ai-governance/sonar/evidence/
+?? .ai-governance/sonar/rules/
+?? .github/
+?? .skills/
+?? AGENTS.md
+?? SonarSkillgoal.md
+?? artifacts/PROCESS-GOV-001/
+?? artifacts/SONAR-GOV-001/
+?? artifacts/SONAR-PACK-12/
+?? artifacts/SONAR-PACK-13/
+?? artifacts/SONAR-PACK-14/
+?? artifacts/SONAR-REPAIR-00/
+?? artifacts/SONAR-REPAIR-01/
+?? artifacts/SONAR-REPAIR-02/
+?? artifacts/SONAR-REPAIR-03/
+?? artifacts/SONAR-REPAIR-04/
+?? artifacts/SONAR-REPAIR-05/
+?? artifacts/SONAR-REPAIR-06/
+?? artifacts/SONAR-REPAIR-07/
+?? artifacts/SONAR-REPAIR-08/
+?? artifacts/SONAR-REPAIR-09/
+?? artifacts/SONAR-REPAIR-10/
+?? artifacts/SONAR-REPAIR-11/
+?? artifacts/SONAR-REVIEW-001/
+?? docs/
+?? review.md
+?? scripts/
+?? tasks/
+?? tests/__pycache__/
+?? tests/fixtures/

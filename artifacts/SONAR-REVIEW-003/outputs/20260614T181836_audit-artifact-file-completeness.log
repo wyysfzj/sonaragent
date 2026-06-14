@@ -1,0 +1,4 @@
+  File "<string>", line 14
+    print(f"{art.name}: missing={missing} empty={empty} logs={len(outputs)} diff_bytes={(art/"git"/"diff.patch").stat().st_size if (art/"git"/"diff.patch").exists() else -1}")
+                                                                                              ^^^
+SyntaxError: f-string: unmatched '('

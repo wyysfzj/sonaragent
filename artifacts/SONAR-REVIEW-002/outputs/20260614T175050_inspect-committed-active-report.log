@@ -1,0 +1,18 @@
+{
+  "source_type": "public-default",
+  "rule_counts_by_language": {
+    "groovy": 1,
+    "java": 1,
+    "kotlin": 1,
+    "scala": 1
+  },
+  "rule_counts_by_severity": {
+    "CRITICAL": 1,
+    "MAJOR": 2,
+    "MINOR": 1
+  },
+  "timestamp": "2026-06-14T04:18:43Z",
+  "commands_run": [
+    "python scripts/sonar_export_rules.py export --source public --languages java,kotlin,groovy,scala --out-dir .ai-governance/sonar/rules --default-rules-dir .ai-governance/sonar/default-rules"
+  ]
+}

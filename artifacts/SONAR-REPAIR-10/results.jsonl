@@ -1,0 +1,7 @@
+{"log": "artifacts/SONAR-REPAIR-10/outputs/20260614T160317_lint.log", "rc": 0, "step": "lint", "ts": "20260614T160317"}
+{"log": "artifacts/SONAR-REPAIR-10/outputs/20260614T160323_import-json.log", "rc": 0, "step": "import-json", "ts": "20260614T160323"}
+{"log": "artifacts/SONAR-REPAIR-10/outputs/20260614T160327_import-xml.log", "rc": 0, "step": "import-xml", "ts": "20260614T160327"}
+{"log": "artifacts/SONAR-REPAIR-10/outputs/20260614T160332_import-csv.log", "rc": 0, "step": "import-csv", "ts": "20260614T160332"}
+{"log": "artifacts/SONAR-REPAIR-10/outputs/20260614T160337_test.log", "rc": 0, "step": "test", "ts": "20260614T160337"}
+{"log": "artifacts/SONAR-REPAIR-10/outputs/20260614T160344_acceptance-text.log", "rc": 0, "step": "acceptance-text", "ts": "20260614T160344"}
+{"log": "artifacts/SONAR-REPAIR-10/outputs/20260614T160407_diagnose-status-granularity.log", "rc": 0, "step": "diagnose-status-granularity", "ts": "20260614T160407"}

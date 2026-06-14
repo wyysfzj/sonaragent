@@ -1,0 +1,14 @@
+{
+  "task_id": "SONAR-REPAIR-02",
+  "task_file": "tasks/sonar-repair/SONAR-REPAIR-02-internal.md",
+  "allowlist": [
+    "scripts/sonar_export_rules.py",
+    "tests/test_sonar_export_rules.py",
+    "tests/fixtures/sonar/internal_languages.json",
+    "MEMORY.md",
+    "artifacts/SONAR-REPAIR-02/**"
+  ],
+  "init_ts": "20260614T115703",
+  "baseline_dirty": true,
+  "repo_root": "/Users/cfcc/Workshop/myprojects/sonaragent"
+}

@@ -1,0 +1,61 @@
+## No commits yet on master
+ A .ai-governance/sonar/evidence/final-review-report.md
+ A MEMORY.md
+ A artifacts/SONAR-PACK-17/baseline_allowlist.diff
+ A artifacts/SONAR-PACK-17/baseline_external_files.txt
+ A artifacts/SONAR-PACK-17/commands.jsonl
+ A artifacts/SONAR-PACK-17/outputs/20260614T171321_lint.log
+ A artifacts/SONAR-PACK-17/outputs/20260614T171326_test.log
+ A artifacts/SONAR-PACK-17/outputs/20260614T171331_export-public-final.log
+ A artifacts/SONAR-PACK-17/outputs/20260614T171337_summarize-public-final.log
+ A artifacts/SONAR-PACK-17/outputs/20260614T171337_validate-public-final.log
+ A artifacts/SONAR-PACK-17/outputs/20260614T171344_shell-lint.log
+ A artifacts/SONAR-PACK-17/outputs/20260614T171358_validate-gate-12.log
+ A artifacts/SONAR-PACK-17/outputs/20260614T171358_validate-gate-13.log
+ A artifacts/SONAR-PACK-17/outputs/20260614T171358_validate-gate-14.log
+ A artifacts/SONAR-PACK-17/outputs/20260614T171358_validate-gate-15.log
+ A artifacts/SONAR-PACK-17/outputs/20260614T171403_validate-gate-16.log
+ A artifacts/SONAR-PACK-17/outputs/20260614T171410_inspect-final-export-counts.log
+ A artifacts/SONAR-PACK-17/outputs/20260614T171525_assert-review-pass.log
+ A artifacts/SONAR-PACK-17/outputs/20260614T171526_inspect-final-metadata.log
+ A artifacts/SONAR-PACK-17/outputs/20260614T171532_test-final-after-review-edit.log
+ A artifacts/SONAR-PACK-17/results.jsonl
+ A artifacts/SONAR-PACK-17/summary.md
+ A artifacts/SONAR-PACK-17/task.json
+ A review.md
+?? .agents/
+?? .ai-governance/sonar/config.example.json
+?? .ai-governance/sonar/default-rules/
+?? .ai-governance/sonar/evidence/implementation-report.md
+?? .ai-governance/sonar/evidence/public-rules-source-decision.md
+?? .ai-governance/sonar/rules/
+?? .github/
+?? .skills/
+?? AGENTS.md
+?? SonarSkillgoal.md
+?? artifacts/PROCESS-GOV-001/
+?? artifacts/SONAR-GOV-001/
+?? artifacts/SONAR-PACK-12/
+?? artifacts/SONAR-PACK-13/
+?? artifacts/SONAR-PACK-14/
+?? artifacts/SONAR-PACK-15/
+?? artifacts/SONAR-PACK-16/
+?? artifacts/SONAR-PACK-17/git/
+?? artifacts/SONAR-PACK-17/outputs/20260614T171557_diagnose-status-granularity.log
+?? artifacts/SONAR-REPAIR-00/
+?? artifacts/SONAR-REPAIR-01/
+?? artifacts/SONAR-REPAIR-02/
+?? artifacts/SONAR-REPAIR-03/
+?? artifacts/SONAR-REPAIR-04/
+?? artifacts/SONAR-REPAIR-05/
+?? artifacts/SONAR-REPAIR-06/
+?? artifacts/SONAR-REPAIR-07/
+?? artifacts/SONAR-REPAIR-08/
+?? artifacts/SONAR-REPAIR-09/
+?? artifacts/SONAR-REPAIR-10/
+?? artifacts/SONAR-REPAIR-11/
+?? artifacts/SONAR-REVIEW-001/
+?? docs/
+?? scripts/
+?? tasks/
+?? tests/

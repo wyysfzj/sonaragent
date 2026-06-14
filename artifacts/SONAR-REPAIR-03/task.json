@@ -1,0 +1,20 @@
+{
+  "task_id": "SONAR-REPAIR-03",
+  "task_file": "tasks/sonar-repair/SONAR-REPAIR-03-snapshot.md",
+  "allowlist": [
+    "scripts/sonar_export_rules.py",
+    "ai-governance/sonar/default-rules/metadata.json",
+    "ai-governance/sonar/default-rules/public-jvm-rules.raw.json",
+    "ai-governance/sonar/default-rules/public-jvm-rules.normalized.json",
+    "ai-governance/sonar/default-rules/public-jvm-rules.summary.md",
+    "tests/test_sonar_export_rules.py",
+    "tests/fixtures/sonar/public_jvm_rules_snapshot.json",
+    "tests/fixtures/sonar/public_jvm_rules_snapshot.xml",
+    "tests/fixtures/sonar/public_jvm_rules_snapshot.csv",
+    "MEMORY.md",
+    "artifacts/SONAR-REPAIR-03/**"
+  ],
+  "init_ts": "20260614T120928",
+  "baseline_dirty": true,
+  "repo_root": "/Users/cfcc/Workshop/myprojects/sonaragent"
+}

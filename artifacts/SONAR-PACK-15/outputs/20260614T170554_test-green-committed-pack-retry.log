@@ -1,0 +1,6 @@
+test_committed_public_default_pack_is_upgraded_and_traceable (tests.test_sonar_export_rules.SonarExportRulesTests.test_committed_public_default_pack_is_upgraded_and_traceable) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+OK

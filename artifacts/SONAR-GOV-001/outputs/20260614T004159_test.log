@@ -1,0 +1,18 @@
+test_auto_mode_falls_back_to_public_default_when_internal_config_missing (test_sonar_export_rules.SonarExportRulesTests.test_auto_mode_falls_back_to_public_default_when_internal_config_missing) ... ok
+test_auto_mode_uses_internal_rules_when_config_complete (test_sonar_export_rules.SonarExportRulesTests.test_auto_mode_uses_internal_rules_when_config_complete) ... ok
+test_distilled_markdown_summaries_are_generated (test_sonar_export_rules.SonarExportRulesTests.test_distilled_markdown_summaries_are_generated) ... ok
+test_internal_api_fixture_rules_normalize_correctly (test_sonar_export_rules.SonarExportRulesTests.test_internal_api_fixture_rules_normalize_correctly) ... ok
+test_language_filtering_works_for_jvm_languages (test_sonar_export_rules.SonarExportRulesTests.test_language_filtering_works_for_jvm_languages) ... ok
+test_language_key_overrides_work (test_sonar_export_rules.SonarExportRulesTests.test_language_key_overrides_work) ... ok
+test_pagination_is_handled (test_sonar_export_rules.SonarExportRulesTests.test_pagination_is_handled) ... ok
+test_public_default_rules_load_successfully (test_sonar_export_rules.SonarExportRulesTests.test_public_default_rules_load_successfully) ... ok
+test_pull_issues_from_fixture_filters_and_writes_markdown (test_sonar_export_rules.SonarExportRulesTests.test_pull_issues_from_fixture_filters_and_writes_markdown) ... ok
+test_token_redaction_works (test_sonar_export_rules.SonarExportRulesTests.test_token_redaction_works) ... ok
+test_validation_fails_clearly_when_no_usable_rules_exist (test_sonar_export_rules.SonarExportRulesTests.test_validation_fails_clearly_when_no_usable_rules_exist) ... No usable rules found.
+ok
+test_verify_no_new_issues_passes_when_latest_adds_no_blocking_severity (test_sonar_export_rules.SonarExportRulesTests.test_verify_no_new_issues_passes_when_latest_adds_no_blocking_severity) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.109s
+
+OK

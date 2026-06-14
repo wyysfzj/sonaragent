@@ -1,0 +1,14 @@
+test_committed_public_default_pack_is_upgraded_and_traceable (tests.test_sonar_export_rules.SonarExportRulesTests.test_committed_public_default_pack_is_upgraded_and_traceable) ... FAIL
+
+======================================================================
+FAIL: test_committed_public_default_pack_is_upgraded_and_traceable (tests.test_sonar_export_rules.SonarExportRulesTests.test_committed_public_default_pack_is_upgraded_and_traceable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 100, in test_committed_public_default_pack_is_upgraded_and_traceable
+    self.assertGreater(metadata["rule_count"], 100)
+AssertionError: 4 not greater than 100
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

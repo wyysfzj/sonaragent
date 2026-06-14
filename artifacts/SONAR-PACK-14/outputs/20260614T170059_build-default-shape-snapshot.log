@@ -1,0 +1,42 @@
+{
+  "out": "/tmp/sonar-pack-14-default-shape-snapshot.json",
+  "source_total": 1041,
+  "rule_count": 1,
+  "rule_fields": [
+    "cleanCodeAttribute",
+    "cleanCodeAttributeCategory",
+    "createdAt",
+    "debtOverloaded",
+    "debtRemFnOffset",
+    "debtRemFnType",
+    "defaultDebtRemFnOffset",
+    "defaultDebtRemFnType",
+    "defaultRemFnBaseEffort",
+    "defaultRemFnType",
+    "deprecatedKeys",
+    "impacts",
+    "isExternal",
+    "isTemplate",
+    "key",
+    "lang",
+    "langName",
+    "name",
+    "params",
+    "remFnBaseEffort",
+    "remFnOverloaded",
+    "remFnType",
+    "repo",
+    "requiredEntitlements",
+    "scope",
+    "securityStandards",
+    "severity",
+    "status",
+    "sysTags",
+    "type"
+  ],
+  "rule_key": "java:S1451",
+  "lang": "java",
+  "sysTags": [
+    "convention"
+  ]
+}

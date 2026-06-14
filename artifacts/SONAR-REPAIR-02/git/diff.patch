@@ -1,0 +1,1389 @@
+diff --git a/scripts/sonar_export_rules.py b/scripts/sonar_export_rules.py
+new file mode 100644
+index 0000000..ec604e3
+--- /dev/null
++++ b/scripts/sonar_export_rules.py
+@@ -0,0 +1,794 @@
++#!/usr/bin/env python3
++"""Export, normalize, summarize, and validate local Sonar JVM rules.
++
++This script is intentionally stdlib-only so the governance package can run in
++new repositories before a Python dependency manager exists.
++"""
++
++from __future__ import annotations
++
++import argparse
++import base64
++from collections import Counter, defaultdict
++from datetime import datetime, timezone
++import json
++import logging
++import os
++from pathlib import Path
++import shutil
++import ssl
++import sys
++from typing import Any
++from urllib import error, parse, request
++
++
++DEFAULT_LANGUAGES = ["java", "kotlin", "groovy", "scala"]
++DEFAULT_LANGUAGE_KEYS = {
++    "java": "java",
++    "kotlin": "kotlin",
++    "groovy": "grvy",
++    "scala": "scala",
++}
++DEFAULT_RULES_DIR = Path(".ai-governance/sonar/default-rules")
++DEFAULT_OUTPUT_DIR = Path(".ai-governance/sonar/rules")
++PAGE_SIZE = 500
++
++
++class ExportConfig:
++    def __init__(
++        self,
++        source: str = "auto",
++        languages: list[str] | None = None,
++        output_dir: str | Path = DEFAULT_OUTPUT_DIR,
++        default_rules_dir: str | Path = DEFAULT_RULES_DIR,
++        sonar_url: str | None = None,
++        token: str | None = None,
++        project_key: str | None = None,
++        profile_keys: list[str] | None = None,
++        allow_fallback: bool = True,
++        language_key_by_name: dict[str, str] | None = None,
++        commands_run: list[str] | None = None,
++    ) -> None:
++        self.source = source
++        self.languages = parse_languages(languages) if languages is not None else list(DEFAULT_LANGUAGES)
++        self.output_dir = Path(output_dir)
++        self.default_rules_dir = Path(default_rules_dir)
++        self.sonar_url = sonar_url
++        self.token = token
++        self.project_key = project_key
++        self.profile_keys = profile_keys or []
++        self.allow_fallback = allow_fallback
++        self.language_key_by_name = dict(DEFAULT_LANGUAGE_KEYS)
++        self.explicit_language_key_by_name: dict[str, str] = {}
++        if language_key_by_name:
++            self.explicit_language_key_by_name = {
++                str(key).lower(): str(value).lower() for key, value in language_key_by_name.items()
++            }
++            self.language_key_by_name.update(self.explicit_language_key_by_name)
++        self.commands_run = commands_run or []
++
++
++class SonarApiClient:
++    def __init__(self, sonar_url: str, token: str, timeout: int = 30) -> None:
++        self.sonar_url = sonar_url.rstrip("/")
++        self.timeout = timeout
++        token_bytes = f"{token}:".encode("utf-8")
++        self.authorization = "Basic " + base64.b64encode(token_bytes).decode("ascii")
++
++    def get_json(self, path: str, params: dict[str, Any]) -> dict[str, Any]:
++        query = parse.urlencode({key: value for key, value in params.items() if value not in (None, "")})
++        url = f"{self.sonar_url}{path}"
++        if query:
++            url = f"{url}?{query}"
++        req = request.Request(url, headers={"Authorization": self.authorization, "Accept": "application/json"})
++        try:
++            with request.urlopen(req, timeout=self.timeout) as response:
++                body = response.read().decode("utf-8")
++        except error.HTTPError as exc:
++            raise RuntimeError(f"SonarQube API returned HTTP {exc.code} for {path}") from exc
++        except error.URLError as exc:
++            reason = getattr(exc, "reason", exc)
++            raise RuntimeError(f"SonarQube API connection failed for {path}: {reason}") from exc
++        except ssl.SSLError as exc:
++            raise RuntimeError(f"SonarQube API TLS failure for {path}: {exc}") from exc
++        return json.loads(body)
++
++
++def now_iso() -> str:
++    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
++
++
++def read_json(path: str | Path) -> Any:
++    return json.loads(Path(path).read_text(encoding="utf-8"))
++
++
++def write_json(path: str | Path, value: Any) -> None:
++    target = Path(path)
++    target.parent.mkdir(parents=True, exist_ok=True)
++    target.write_text(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
++
++
++def write_text(path: str | Path, value: str) -> None:
++    target = Path(path)
++    target.parent.mkdir(parents=True, exist_ok=True)
++    target.write_text(value, encoding="utf-8")
++
++
++def parse_languages(value: str | list[str] | None) -> list[str]:
++    if value is None:
++        return list(DEFAULT_LANGUAGES)
++    if isinstance(value, list):
++        parts = value
++    else:
++        parts = value.split(",")
++    result = [part.strip().lower() for part in parts if part and part.strip()]
++    return result or list(DEFAULT_LANGUAGES)
++
++
++def parse_profile_keys(values: list[str] | None) -> list[str]:
++    keys: list[str] = []
++    for value in values or []:
++        keys.extend(part.strip() for part in value.split(",") if part.strip())
++    return keys
++
++
++def redact_text(text: str, secrets: list[str] | tuple[str, ...]) -> str:
++    redacted = text
++    for secret in secrets:
++        if secret:
++            redacted = redacted.replace(secret, "[REDACTED]")
++    return redacted
++
++
++def redact_internal_url(url: str | None) -> str:
++    if not url:
++        return ""
++    parsed = parse.urlparse(url)
++    host = parsed.hostname or ""
++    if "sonarsource.com" in host or "sonarcloud.io" in host:
++        return "public"
++    return "redacted-internal"
++
++
++def language_key_reverse(language_key_by_name: dict[str, str]) -> dict[str, str]:
++    reverse = {value: key for key, value in language_key_by_name.items()}
++    for language in language_key_by_name:
++        reverse.setdefault(language, language)
++    return reverse
++
++
++def canonical_language(raw_rule: dict[str, Any], language_key_by_name: dict[str, str]) -> str:
++    raw_language = raw_rule.get("language") or raw_rule.get("lang")
++    if not raw_language and ":" in str(raw_rule.get("key", "")):
++        raw_language = str(raw_rule["key"]).split(":", 1)[0]
++    raw_language = str(raw_language or "").lower()
++    reverse = language_key_reverse(language_key_by_name)
++    return reverse.get(raw_language, raw_language)
++
++
++def canonical_language_name_from_api(item: dict[str, Any]) -> str:
++    key = str(item.get("key") or item.get("language") or "").strip().lower()
++    name = str(item.get("name") or "").strip().lower()
++    aliases = {
++        "java": "java",
++        "kotlin": "kotlin",
++        "groovy": "groovy",
++        "grvy": "groovy",
++        "scala": "scala",
++    }
++    return aliases.get(name) or aliases.get(key) or ""
++
++
++def resolve_internal_language_keys(client: Any, config: ExportConfig) -> list[str]:
++    warnings: list[str] = []
++    try:
++        payload = client.get_json("/api/languages/list", {})
++    except Exception:
++        return warnings
++
++    for item in payload.get("languages", []):
++        if not isinstance(item, dict):
++            continue
++        canonical = canonical_language_name_from_api(item)
++        detected_key = str(item.get("key") or item.get("language") or "").strip().lower()
++        if not canonical or canonical not in config.languages or not detected_key:
++            continue
++        if canonical in config.explicit_language_key_by_name:
++            continue
++        config.language_key_by_name[canonical] = detected_key
++    return warnings
++
++
++def normalize_params(raw: Any) -> dict[str, Any]:
++    if isinstance(raw, dict):
++        return raw
++    if isinstance(raw, list):
++        result: dict[str, Any] = {}
++        for item in raw:
++            if isinstance(item, dict) and item.get("key"):
++                result[str(item["key"])] = item.get("value", item.get("defaultValue"))
++        return result
++    return {}
++
++
++def description_for(raw_rule: dict[str, Any]) -> str:
++    for key in ("agent_summary", "mdDesc", "htmlDesc", "description"):
++        value = raw_rule.get(key)
++        if isinstance(value, str) and value.strip():
++            return " ".join(value.replace("\n", " ").split())
++    return f"Follow Sonar rule {raw_rule.get('key', '')}: {raw_rule.get('name', '')}."
++
++
++def normalize_rules(
++    raw_rules: list[dict[str, Any]],
++    source_type: str,
++    languages: list[str],
++    language_key_by_name: dict[str, str] | None = None,
++    sonar_url: str | None = None,
++    project_key: str | None = None,
++    profile_key: str | None = None,
++) -> dict[str, Any]:
++    keys = dict(DEFAULT_LANGUAGE_KEYS)
++    if language_key_by_name:
++        keys.update(language_key_by_name)
++    requested = set(parse_languages(languages))
++    normalized_rules: list[dict[str, Any]] = []
++
++    for raw_rule in raw_rules:
++        language = canonical_language(raw_rule, keys)
++        if requested and language not in requested:
++            continue
++        severity = str(raw_rule.get("severity") or "INFO").upper()
++        rule_key = str(raw_rule.get("key") or "")
++        name = str(raw_rule.get("name") or rule_key)
++        summary = description_for(raw_rule)
++        normalized_rules.append(
++            {
++                "key": rule_key,
++                "language": language,
++                "name": name,
++                "severity": severity,
++                "type": str(raw_rule.get("type") or "CODE_SMELL").upper(),
++                "tags": list(raw_rule.get("tags") or []),
++                "params": normalize_params(raw_rule.get("params")),
++                "active": bool(raw_rule.get("active", True)),
++                "agent_summary": str(raw_rule.get("agent_summary") or summary[:280]),
++                "bad_pattern": str(raw_rule.get("bad_pattern") or f"Code that violates {rule_key}: {name}."),
++                "good_pattern": str(raw_rule.get("good_pattern") or f"Code that satisfies {rule_key} while preserving behavior."),
++                "fix_strategy": str(
++                    raw_rule.get("fix_strategy")
++                    or "Make the smallest semantic-preserving change and run relevant verification."
++                ),
++                "false_positive_note": str(
++                    raw_rule.get("false_positive_note")
++                    or "Do not fix blindly when the rule conflicts with verified business behavior."
++                ),
++                "must_fix_for_new_code": bool(raw_rule.get("must_fix_for_new_code", severity in {"BLOCKER", "CRITICAL", "MAJOR"})),
++            }
++        )
++
++    normalized_rules.sort(key=lambda item: (item["language"], item["key"]))
++    return {
++        "source": {
++            "source_type": source_type,
++            "sonar_url": "public" if source_type == "public-default" else redact_internal_url(sonar_url),
++            "project_key": project_key,
++            "profile_key": profile_key,
++            "language": ",".join(parse_languages(languages)),
++            "synced_at": now_iso(),
++        },
++        "rules": normalized_rules,
++    }
++
++
++def grouped_rules(normalized: dict[str, Any], field: str) -> dict[str, list[dict[str, Any]]]:
++    groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
++    for rule in normalized.get("rules", []):
++        groups[str(rule.get(field, "unknown"))].append(rule)
++    return {key: values for key, values in sorted(groups.items())}
++
++
++def counts_by_field(normalized: dict[str, Any], field: str) -> dict[str, int]:
++    return dict(sorted(Counter(str(rule.get(field, "unknown")) for rule in normalized.get("rules", [])).items()))
++
++
++def render_rules_summary(normalized: dict[str, Any]) -> str:
++    lines = [
++        "# Sonar Rules Summary",
++        "",
++        f"Source: `{normalized.get('source', {}).get('source_type', 'unknown')}`",
++        "",
++    ]
++    for language, rules in grouped_rules(normalized, "language").items():
++        lines.extend([f"## {language.title()}", ""])
++        for rule in rules:
++            lines.extend(
++                [
++                    f"### {rule['key']} - {rule['name']}",
++                    "",
++                    f"- Severity: `{rule['severity']}`",
++                    f"- Type: `{rule['type']}`",
++                    f"- Summary: {rule['agent_summary']}",
++                    f"- Avoid: {rule['bad_pattern']}",
++                    f"- Prefer: {rule['good_pattern']}",
++                    f"- Fix strategy: {rule['fix_strategy']}",
++                    f"- False positive note: {rule['false_positive_note']}",
++                    "",
++                ]
++            )
++    return "\n".join(lines).rstrip() + "\n"
++
++
++def render_high_risk_rules(normalized: dict[str, Any]) -> str:
++    high = [rule for rule in normalized.get("rules", []) if rule.get("severity") in {"BLOCKER", "CRITICAL", "MAJOR"}]
++    lines = ["# High-Risk Sonar Rules", ""]
++    for rule in high:
++        lines.append(f"- `{rule['key']}` [{rule['language']}/{rule['severity']}]: {rule['agent_summary']}")
++    if not high:
++        lines.append("No high-risk rules are present in this rule pack.")
++    return "\n".join(lines) + "\n"
++
++
++def render_fix_patterns(normalized: dict[str, Any]) -> str:
++    lines = ["# Sonar Fix Patterns", ""]
++    for language, rules in grouped_rules(normalized, "language").items():
++        lines.extend([f"## {language.title()}", ""])
++        for rule in rules:
++            lines.append(f"- `{rule['key']}`: {rule['fix_strategy']}")
++        lines.append("")
++    return "\n".join(lines).rstrip() + "\n"
++
++
++def write_rule_outputs(
++    normalized: dict[str, Any],
++    raw_payload: dict[str, Any],
++    out_dir: Path,
++    source_type: str,
++    sync_mode: str,
++    warnings: list[str] | None = None,
++    fallback_used: bool = False,
++    fallback_reason: str = "",
++    commands_run: list[str] | None = None,
++    profile_keys_used: list[str] | None = None,
++) -> dict[str, Any]:
++    raw_name = "internal.raw.json" if source_type == "internal" else "public-default.raw.json"
++    write_json(out_dir / "raw" / raw_name, raw_payload)
++    write_json(out_dir / "normalized" / "active-rules.json", normalized)
++    write_json(out_dir / "normalized" / "active-rules.by-language.json", grouped_rules(normalized, "language"))
++    write_json(out_dir / "normalized" / "active-rules.by-severity.json", grouped_rules(normalized, "severity"))
++    write_text(out_dir / "distilled" / "sonar-rules-summary.md", render_rules_summary(normalized))
++    write_text(out_dir / "distilled" / "high-risk-rules.md", render_high_risk_rules(normalized))
++    write_text(out_dir / "distilled" / "sonar-fix-patterns.md", render_fix_patterns(normalized))
++
++    report = {
++        "source_type": source_type,
++        "sync_mode": sync_mode,
++        "languages_requested": parse_languages(normalized.get("source", {}).get("language", "")),
++        "languages_resolved": sorted(counts_by_field(normalized, "language")),
++        "rule_counts_by_language": counts_by_field(normalized, "language"),
++        "rule_counts_by_severity": counts_by_field(normalized, "severity"),
++        "profile_keys_used": profile_keys_used or [],
++        "fallback": {"used": fallback_used, "reason": fallback_reason},
++        "warnings": warnings or [],
++        "timestamp": now_iso(),
++        "commands_run": commands_run or [],
++        "secrets_redacted": True,
++    }
++    write_json(out_dir / "evidence" / "sync-report.json", report)
++    write_text(out_dir / "evidence" / "sync-report.md", render_sync_report(report))
++    return report
++
++
++def render_sync_report(report: dict[str, Any]) -> str:
++    lines = [
++        "# Sonar Rules Sync Report",
++        "",
++        f"- Source type: `{report['source_type']}`",
++        f"- Sync mode: `{report['sync_mode']}`",
++        f"- Languages requested: `{', '.join(report['languages_requested'])}`",
++        f"- Languages resolved: `{', '.join(report['languages_resolved'])}`",
++        f"- Profile keys used: `{', '.join(report['profile_keys_used']) or 'None'}`",
++        f"- Fallback used: `{report['fallback']['used']}`",
++        f"- Fallback reason: {report['fallback']['reason'] or 'None'}",
++        f"- Timestamp: `{report['timestamp']}`",
++        "",
++        "## Rule Counts By Language",
++        "",
++    ]
++    for key, value in report["rule_counts_by_language"].items():
++        lines.append(f"- `{key}`: {value}")
++    lines.extend(["", "## Rule Counts By Severity", ""])
++    for key, value in report["rule_counts_by_severity"].items():
++        lines.append(f"- `{key}`: {value}")
++    lines.extend(["", "## Warnings", ""])
++    for warning in report.get("warnings", []):
++        lines.append(f"- {warning}")
++    if not report.get("warnings"):
++        lines.append("- None")
++    lines.extend(["", "## Commands Run", ""])
++    for command in report.get("commands_run", []):
++        lines.append(f"- `{command}`")
++    if not report.get("commands_run"):
++        lines.append("- None recorded")
++    lines.append("")
++    return "\n".join(lines)
++
++
++def load_default_rules(default_rules_dir: Path, languages: list[str]) -> tuple[dict[str, Any], dict[str, Any]]:
++    normalized_path = default_rules_dir / "public-jvm-rules.normalized.json"
++    raw_path = default_rules_dir / "public-jvm-rules.raw.json"
++    if normalized_path.exists():
++        normalized = read_json(normalized_path)
++        raw_payload = read_json(raw_path) if raw_path.exists() else {"rules": normalized.get("rules", [])}
++    elif raw_path.exists():
++        raw_payload = read_json(raw_path)
++        normalized = normalize_rules(raw_payload.get("rules", []), "public-default", languages)
++    else:
++        raise RuntimeError(f"No public default rules found in {default_rules_dir}")
++    if languages:
++        normalized = normalize_rules(normalized.get("rules", []), "public-default", languages)
++    return normalized, raw_payload
++
++
++def import_public_snapshot(input_path: Path, out_dir: Path, languages: list[str] | None = None) -> dict[str, Any]:
++    snapshot = read_json(input_path)
++    selected_languages = parse_languages(languages or snapshot.get("languages") or DEFAULT_LANGUAGES)
++    normalized = normalize_rules(snapshot.get("rules", []), "public-default", selected_languages)
++    out_dir.mkdir(parents=True, exist_ok=True)
++    write_json(out_dir / "public-jvm-rules.raw.json", snapshot)
++    write_json(out_dir / "public-jvm-rules.normalized.json", normalized)
++    write_text(out_dir / "public-jvm-rules.summary.md", render_rules_summary(normalized))
++    metadata = {
++        "source": snapshot.get("source", "prepared-public-sonar-jvm-snapshot"),
++        "generated_at": now_iso(),
++        "languages": sorted(counts_by_field(normalized, "language")),
++        "rule_count": len(normalized["rules"]),
++        "counts_by_language": counts_by_field(normalized, "language"),
++        "counts_by_severity": counts_by_field(normalized, "severity"),
++        "normal_development_requires_public_internet": False,
++    }
++    write_json(out_dir / "metadata.json", metadata)
++    return metadata
++
++
++def fetch_paginated(fetch_page: Any, item_key: str, page_size: int = PAGE_SIZE) -> list[dict[str, Any]]:
++    page = 1
++    items: list[dict[str, Any]] = []
++    while True:
++        payload = fetch_page(page, page_size)
++        page_items = list(payload.get(item_key, []))
++        items.extend(page_items)
++        paging = payload.get("paging") or {}
++        total = int(paging.get("total", len(items)))
++        current_page_size = int(paging.get("pageSize", page_size))
++        if len(items) >= total or not page_items:
++            break
++        page += 1
++        if current_page_size <= 0:
++            break
++    return items
++
++
++def resolve_profile_keys(client: Any, config: ExportConfig) -> tuple[list[str], dict[str, str], list[str]]:
++    warnings: list[str] = []
++    profile_by_language: dict[str, str] = {}
++    if not config.project_key:
++        if config.profile_keys:
++            return config.profile_keys, profile_by_language, warnings
++        warnings.append("No project key provided; internal export will query language rules without project profile activation.")
++        return [], profile_by_language, warnings
++
++    try:
++        payload = client.get_json("/api/qualityprofiles/search", {"project": config.project_key})
++    except Exception:
++        if config.profile_keys:
++            warnings.append("Project quality profile lookup failed; explicit profile keys were used.")
++            return config.profile_keys, profile_by_language, warnings
++        raise
++    for profile in payload.get("profiles", []):
++        language = canonical_language(profile, config.language_key_by_name)
++        if language in config.languages and profile.get("key"):
++            profile_by_language[language] = str(profile["key"])
++    if profile_by_language:
++        return list(profile_by_language.values()), profile_by_language, warnings
++    if config.profile_keys:
++        warnings.append("No project quality profiles were resolved; explicit profile keys were used.")
++        return config.profile_keys, profile_by_language, warnings
++    warnings.append("No project quality profiles were resolved; internal export will query language rules without profile activation.")
++    return list(profile_by_language.values()), profile_by_language, warnings
++
++
++def export_internal_rules(config: ExportConfig, client: Any | None = None) -> dict[str, Any]:
++    if not config.sonar_url or not config.token:
++        raise RuntimeError("Internal SonarQube export requires sonar URL and token environment variable.")
++    client = client or SonarApiClient(config.sonar_url, config.token)
++    warnings = resolve_internal_language_keys(client, config)
++    _profile_keys_available, profile_by_language, profile_warnings = resolve_profile_keys(client, config)
++    warnings.extend(profile_warnings)
++    raw_rules: list[dict[str, Any]] = []
++    profile_keys_used: list[str] = []
++
++    for language in config.languages:
++        language_key = config.language_key_by_name.get(language, language)
++        profile_keys = [profile_by_language[language]] if language in profile_by_language else config.profile_keys
++        if not profile_keys:
++            profile_keys = [None]
++        for profile_key in profile_keys:
++            if profile_key and profile_key not in profile_keys_used:
++                profile_keys_used.append(profile_key)
++
++            def fetch_page(page: int, page_size: int, lang_key: str = language_key, qprofile: str | None = profile_key) -> dict[str, Any]:
++                params = {
++                    "languages": lang_key,
++                    "activation": "true" if qprofile else None,
++                    "qprofile": qprofile,
++                    "p": page,
++                    "ps": page_size,
++                }
++                return client.get_json("/api/rules/search", params)
++
++            raw_rules.extend(fetch_paginated(fetch_page, "rules", PAGE_SIZE))
++
++    normalized = normalize_rules(
++        raw_rules,
++        "internal",
++        config.languages,
++        config.language_key_by_name,
++        sonar_url=config.sonar_url,
++        project_key=config.project_key,
++        profile_key=",".join(profile_keys_used) if profile_keys_used else None,
++    )
++    if not normalized["rules"]:
++        raise RuntimeError("Internal SonarQube export returned no usable rules.")
++    return write_rule_outputs(
++        normalized,
++        {"rules": raw_rules},
++        config.output_dir,
++        "internal",
++        config.source,
++        warnings=warnings,
++        profile_keys_used=profile_keys_used,
++        commands_run=config.commands_run,
++    )
++
++
++def export_public_rules(
++    config: ExportConfig,
++    fallback_used: bool = False,
++    fallback_reason: str = "",
++    warnings: list[str] | None = None,
++) -> dict[str, Any]:
++    normalized, raw_payload = load_default_rules(config.default_rules_dir, config.languages)
++    if not normalized["rules"]:
++        raise RuntimeError("Public default rule pack contains no usable rules.")
++    return write_rule_outputs(
++        normalized,
++        raw_payload,
++        config.output_dir,
++        "public-default",
++        config.source,
++        warnings=warnings,
++        fallback_used=fallback_used,
++        fallback_reason=fallback_reason,
++        commands_run=config.commands_run,
++    )
++
++
++def internal_config_complete(config: ExportConfig) -> bool:
++    return bool(config.sonar_url and config.token and (config.project_key or config.profile_keys))
++
++
++def export_rules(config: ExportConfig, client: Any | None = None) -> dict[str, Any]:
++    if config.source == "public":
++        return export_public_rules(config)
++    if config.source == "internal":
++        return export_internal_rules(config, client=client)
++    if config.source != "auto":
++        raise RuntimeError(f"Unsupported source: {config.source}")
++
++    if internal_config_complete(config):
++        try:
++            return export_internal_rules(config, client=client)
++        except Exception as exc:
++            if not config.allow_fallback:
++                raise
++            return export_public_rules(
++                config,
++                fallback_used=True,
++                fallback_reason=f"Internal sync unavailable: {exc}",
++                warnings=["Internal sync failed; public default fallback was used."],
++            )
++    if config.allow_fallback:
++        return export_public_rules(
++            config,
++            fallback_used=True,
++            fallback_reason="Internal SonarQube configuration is incomplete.",
++            warnings=["Internal configuration is incomplete; public default fallback was used."],
++        )
++    raise RuntimeError("Auto mode requires complete internal configuration when fallback is disabled.")
++
++
++def validate_rules_dir(rules_dir: Path) -> list[str]:
++    errors: list[str] = []
++    active_path = rules_dir / "normalized" / "active-rules.json"
++    if not active_path.exists():
++        return [f"Missing {active_path}"]
++    try:
++        active = read_json(active_path)
++    except json.JSONDecodeError as exc:
++        return [f"Invalid JSON in {active_path}: {exc}"]
++    rules = active.get("rules", [])
++    if not rules:
++        errors.append("No usable rules found.")
++    for index, rule in enumerate(rules):
++        for field in ("key", "language", "name", "severity"):
++            if not rule.get(field):
++                errors.append(f"Rule at index {index} is missing `{field}`.")
++    return errors
++
++
++def summarize_rules_dir(rules_dir: Path) -> None:
++    active = read_json(rules_dir / "normalized" / "active-rules.json")
++    write_text(rules_dir / "distilled" / "sonar-rules-summary.md", render_rules_summary(active))
++    write_text(rules_dir / "distilled" / "high-risk-rules.md", render_high_risk_rules(active))
++    write_text(rules_dir / "distilled" / "sonar-fix-patterns.md", render_fix_patterns(active))
++
++
++def load_config(path: Path | None) -> dict[str, Any]:
++    if not path:
++        return {}
++    return read_json(path)
++
++
++def config_from_args(args: argparse.Namespace) -> ExportConfig:
++    file_config = load_config(Path(args.config)) if getattr(args, "config", None) else {}
++    internal = file_config.get("internal", {})
++    source = args.source or file_config.get("mode", "auto")
++    languages = parse_languages(args.languages or file_config.get("languages"))
++    output_dir = args.out_dir or file_config.get("output_dir") or DEFAULT_OUTPUT_DIR
++    default_rules_dir = args.default_rules_dir or file_config.get("public_default_rules_dir") or DEFAULT_RULES_DIR
++
++    sonar_url = args.sonar_url
++    if not sonar_url and internal.get("sonar_url_env"):
++        sonar_url = os.environ.get(str(internal["sonar_url_env"]))
++    token_env = args.token_env or internal.get("token_env")
++    token = os.environ.get(str(token_env)) if token_env else None
++    project_key = args.project_key
++    if not project_key and internal.get("project_key_env"):
++        project_key = os.environ.get(str(internal["project_key_env"]))
++    profile_keys = parse_profile_keys(args.profile_key) or list(internal.get("profile_keys") or [])
++
++    if args.allow_fallback:
++        allow_fallback = True
++    elif args.no_fallback:
++        allow_fallback = False
++    else:
++        allow_fallback = bool(internal.get("allow_fallback_to_public_default", True))
++
++    language_key_by_name = dict(file_config.get("language_key_overrides") or {})
++    return ExportConfig(
++        source=source,
++        languages=languages,
++        output_dir=output_dir,
++        default_rules_dir=default_rules_dir,
++        sonar_url=sonar_url,
++        token=token,
++        project_key=project_key,
++        profile_keys=profile_keys,
++        allow_fallback=allow_fallback,
++        language_key_by_name=language_key_by_name,
++    )
++
++
++def add_common_args(parser: argparse.ArgumentParser) -> None:
++    parser.add_argument("--source", choices=("public", "internal", "auto"))
++    parser.add_argument("--sonar-url")
++    parser.add_argument("--token-env")
++    parser.add_argument("--project-key")
++    parser.add_argument("--profile-key", action="append")
++    parser.add_argument("--languages")
++    parser.add_argument("--config")
++    parser.add_argument("--out-dir")
++    parser.add_argument("--default-rules-dir")
++    parser.add_argument("--allow-fallback", action="store_true")
++    parser.add_argument("--no-fallback", action="store_true")
++    parser.add_argument("--log-level", default="WARNING")
++
++
++def cmd_export(args: argparse.Namespace) -> int:
++    config = config_from_args(args)
++    invocation = "python scripts/sonar_export_rules.py " + " ".join(sys.argv[1:])
++    invocation = redact_text(invocation, [config.token or "", config.sonar_url or ""])
++    config.commands_run = [invocation]
++    try:
++        export_rules(config)
++    except Exception as exc:
++        logging.error("%s", redact_text(str(exc), [config.token or ""]))
++        return 1
++    return 0
++
++
++def cmd_import_public_snapshot(args: argparse.Namespace) -> int:
++    try:
++        import_public_snapshot(Path(args.input), Path(args.out_dir), parse_languages(args.languages))
++    except Exception as exc:
++        logging.error("%s", exc)
++        return 1
++    return 0
++
++
++def cmd_refresh_public(args: argparse.Namespace) -> int:
++    out_dir = Path(args.out_dir or DEFAULT_RULES_DIR)
++    input_path = Path(args.input) if args.input else out_dir / "public-jvm-rules.raw.json"
++    if not input_path.exists():
++        logging.error(
++            "Live public rule download is not implemented; provide --input or run import-public-snapshot with a prepared snapshot."
++        )
++        return 1
++    return cmd_import_public_snapshot(
++        argparse.Namespace(input=str(input_path), out_dir=str(out_dir), languages=args.languages)
++    )
++
++
++def cmd_summarize(args: argparse.Namespace) -> int:
++    try:
++        summarize_rules_dir(Path(args.rules_dir))
++    except Exception as exc:
++        logging.error("%s", exc)
++        return 1
++    return 0
++
++
++def cmd_validate(args: argparse.Namespace) -> int:
++    errors = validate_rules_dir(Path(args.rules_dir))
++    if errors:
++        for item in errors:
++            print(item, file=sys.stderr)
++        return 1
++    print("Sonar rules validation PASS")
++    return 0
++
++
++def build_parser() -> argparse.ArgumentParser:
++    parser = argparse.ArgumentParser(description="Export and normalize local Sonar JVM rules")
++    sub = parser.add_subparsers(dest="command", required=True)
++
++    export = sub.add_parser("export", help="export public, internal, or auto-selected rules")
++    add_common_args(export)
++    export.set_defaults(func=cmd_export)
++
++    refresh = sub.add_parser("refresh-public", help="refresh public default rules from a prepared snapshot")
++    refresh.add_argument("--input")
++    refresh.add_argument("--out-dir", default=str(DEFAULT_RULES_DIR))
++    refresh.add_argument("--languages")
++    refresh.add_argument("--log-level", default="WARNING")
++    refresh.set_defaults(func=cmd_refresh_public)
++
++    importer = sub.add_parser("import-public-snapshot", help="import a prepared public Sonar rules snapshot")
++    importer.add_argument("--input", required=True)
++    importer.add_argument("--out-dir", required=True)
++    importer.add_argument("--languages")
++    importer.add_argument("--log-level", default="WARNING")
++    importer.set_defaults(func=cmd_import_public_snapshot)
++
++    summarize = sub.add_parser("summarize", help="regenerate distilled Markdown summaries")
++    summarize.add_argument("--rules-dir", required=True)
++    summarize.add_argument("--log-level", default="WARNING")
++    summarize.set_defaults(func=cmd_summarize)
++
++    validate = sub.add_parser("validate", help="validate generated normalized rules")
++    validate.add_argument("--rules-dir", required=True)
++    validate.add_argument("--log-level", default="WARNING")
++    validate.set_defaults(func=cmd_validate)
++    return parser
++
++
++def main(argv: list[str] | None = None) -> int:
++    parser = build_parser()
++    args = parser.parse_args(argv)
++    logging.basicConfig(level=getattr(logging, str(getattr(args, "log_level", "WARNING")).upper(), logging.WARNING))
++    return int(args.func(args))
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/tests/test_sonar_export_rules.py b/tests/test_sonar_export_rules.py
+new file mode 100644
+index 0000000..f355d81
+--- /dev/null
++++ b/tests/test_sonar_export_rules.py
+@@ -0,0 +1,429 @@
++import importlib.util
++import json
++import os
++import subprocess
++import tempfile
++import unittest
++from pathlib import Path
++
++
++ROOT = Path(__file__).resolve().parents[1]
++FIXTURES = ROOT / "tests" / "fixtures" / "sonar"
++
++
++def load_module():
++    module_path = ROOT / "scripts" / "sonar_export_rules.py"
++    spec = importlib.util.spec_from_file_location("sonar_export_rules", module_path)
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    return module
++
++
++class FakeSonarClient:
++    def __init__(self, pages):
++        self.pages = pages
++        self.calls = []
++
++    def get_json(self, path, params):
++        self.calls.append((path, dict(params)))
++        key = (path, params.get("p", 1))
++        if path == "/api/qualityprofiles/search":
++            return json.loads((FIXTURES / "internal_qualityprofiles_search.json").read_text())
++        return self.pages[key]
++
++
++class RoutingSonarClient:
++    def __init__(self, routes):
++        self.routes = routes
++        self.calls = []
++
++    def get_json(self, path, params):
++        self.calls.append((path, dict(params)))
++        route = self.routes.get(path)
++        if route is None:
++            raise RuntimeError(f"unexpected route: {path}")
++        if callable(route):
++            return route(params)
++        return route
++
++
++class SonarExportRulesTests(unittest.TestCase):
++    def test_public_default_rules_load_successfully(self):
++        module = load_module()
++        with tempfile.TemporaryDirectory() as tmp:
++            tmp_path = Path(tmp)
++            default_dir = tmp_path / "default"
++            out_dir = tmp_path / "rules"
++
++            import_rc = module.main([
++                "import-public-snapshot",
++                "--input",
++                str(FIXTURES / "public_jvm_rules_snapshot.json"),
++                "--out-dir",
++                str(default_dir),
++            ])
++            self.assertEqual(import_rc, 0)
++
++            export_rc = module.main([
++                "export",
++                "--source",
++                "public",
++                "--languages",
++                "java,kotlin,groovy,scala",
++                "--default-rules-dir",
++                str(default_dir),
++                "--out-dir",
++                str(out_dir),
++            ])
++            self.assertEqual(export_rc, 0)
++
++            active = json.loads((out_dir / "normalized" / "active-rules.json").read_text())
++            languages = {rule["language"] for rule in active["rules"]}
++            self.assertEqual(languages, {"java", "kotlin", "groovy", "scala"})
++            self.assertTrue((out_dir / "distilled" / "sonar-rules-summary.md").exists())
++
++    def test_internal_api_fixture_rules_normalize_correctly(self):
++        module = load_module()
++        fixture = json.loads((FIXTURES / "internal_rules_search_java.json").read_text())
++        normalized = module.normalize_rules(
++            fixture["rules"],
++            source_type="internal",
++            languages=["java"],
++            language_key_by_name={"java": "java"},
++            sonar_url="https://sonarqube.internal.example",
++            project_key="demo",
++            profile_key="java-profile-internal",
++        )
++
++        self.assertEqual([rule["key"] for rule in normalized["rules"]], ["java:S112", "java:S2095"])
++        self.assertEqual(normalized["rules"][1]["severity"], "BLOCKER")
++        self.assertEqual(normalized["source"]["sonar_url"], "redacted-internal")
++
++    def test_auto_mode_falls_back_to_public_default_when_internal_config_missing(self):
++        module = load_module()
++        with tempfile.TemporaryDirectory() as tmp:
++            tmp_path = Path(tmp)
++            default_dir = tmp_path / "default"
++            out_dir = tmp_path / "rules"
++            module.main([
++                "import-public-snapshot",
++                "--input",
++                str(FIXTURES / "public_jvm_rules_snapshot.json"),
++                "--out-dir",
++                str(default_dir),
++            ])
++            config = {
++                "mode": "auto",
++                "languages": ["java", "kotlin"],
++                "public_default_rules_dir": str(default_dir),
++                "output_dir": str(out_dir),
++                "internal": {
++                    "sonar_url_env": "MISSING_SONAR_HOST_URL",
++                    "token_env": "MISSING_SONAR_TOKEN",
++                    "project_key_env": "MISSING_SONAR_PROJECT_KEY",
++                    "profile_keys": [],
++                    "allow_fallback_to_public_default": True,
++                },
++            }
++            config_path = tmp_path / "config.json"
++            config_path.write_text(json.dumps(config))
++
++            rc = module.main(["export", "--source", "auto", "--config", str(config_path)])
++            self.assertEqual(rc, 0)
++            report = json.loads((out_dir / "evidence" / "sync-report.json").read_text())
++            self.assertEqual(report["source_type"], "public-default")
++            self.assertTrue(report["fallback"]["used"])
++
++    def test_auto_mode_uses_internal_rules_when_config_complete(self):
++        module = load_module()
++        with tempfile.TemporaryDirectory() as tmp:
++            out_dir = Path(tmp) / "rules"
++            pages = {
++                ("/api/rules/search", 1): json.loads((FIXTURES / "internal_rules_search_java.json").read_text())
++            }
++            client = FakeSonarClient(pages)
++            config = module.ExportConfig(
++                source="auto",
++                languages=["java"],
++                output_dir=out_dir,
++                sonar_url="https://sonarqube.internal.example",
++                token="redaction-target",
++                project_key="demo",
++                profile_keys=[],
++                allow_fallback=True,
++            )
++
++            result = module.export_rules(config, client=client)
++
++            self.assertEqual(result["source_type"], "internal")
++            active = json.loads((out_dir / "normalized" / "active-rules.json").read_text())
++            self.assertEqual(len(active["rules"]), 2)
++            self.assertIn("/api/qualityprofiles/search", [call[0] for call in client.calls])
++
++    def test_project_profile_precedence_wins_over_explicit_profiles(self):
++        module = load_module()
++        with tempfile.TemporaryDirectory() as tmp:
++            out_dir = Path(tmp) / "rules"
++            routes = {
++                "/api/languages/list": {"languages": []},
++                "/api/qualityprofiles/search": {
++                    "profiles": [
++                        {"key": "project-java-profile", "language": "java", "name": "Project Java"}
++                    ]
++                },
++                "/api/rules/search": lambda params: {
++                    "paging": {"pageIndex": 1, "pageSize": 500, "total": 1},
++                    "rules": [
++                        {
++                            "key": "java:S112",
++                            "lang": "java",
++                            "name": str(params.get("qprofile")),
++                            "severity": "MAJOR",
++                        }
++                    ],
++                },
++            }
++            client = RoutingSonarClient(routes)
++            config = module.ExportConfig(
++                source="internal",
++                languages=["java"],
++                output_dir=out_dir,
++                sonar_url="https://sonarqube.internal.example",
++                token="redaction-target",
++                project_key="demo",
++                profile_keys=["explicit-java-profile"],
++            )
++
++            module.export_rules(config, client=client)
++
++            rule_calls = [params for path, params in client.calls if path == "/api/rules/search"]
++            self.assertEqual([call["qprofile"] for call in rule_calls], ["project-java-profile"])
++
++    def test_explicit_profiles_used_when_project_profiles_missing(self):
++        module = load_module()
++        with tempfile.TemporaryDirectory() as tmp:
++            out_dir = Path(tmp) / "rules"
++            routes = {
++                "/api/languages/list": {"languages": []},
++                "/api/qualityprofiles/search": {"profiles": []},
++                "/api/rules/search": lambda params: {
++                    "paging": {"pageIndex": 1, "pageSize": 500, "total": 1},
++                    "rules": [
++                        {
++                            "key": "java:S112",
++                            "lang": "java",
++                            "name": str(params.get("qprofile")),
++                            "severity": "MAJOR",
++                        }
++                    ],
++                },
++            }
++            client = RoutingSonarClient(routes)
++            config = module.ExportConfig(
++                source="internal",
++                languages=["java"],
++                output_dir=out_dir,
++                sonar_url="https://sonarqube.internal.example",
++                token="redaction-target",
++                project_key="demo",
++                profile_keys=["explicit-java-profile"],
++            )
++
++            module.export_rules(config, client=client)
++
++            rule_calls = [params for path, params in client.calls if path == "/api/rules/search"]
++            self.assertEqual([call["qprofile"] for call in rule_calls], ["explicit-java-profile"])
++
++    def test_internal_language_keys_are_detected_from_api(self):
++        module = load_module()
++        with tempfile.TemporaryDirectory() as tmp:
++            out_dir = Path(tmp) / "rules"
++            routes = {
++                "/api/languages/list": json.loads((FIXTURES / "internal_languages.json").read_text()),
++                "/api/rules/search": lambda params: {
++                    "paging": {"pageIndex": 1, "pageSize": 500, "total": 1},
++                    "rules": [
++                        {
++                            "key": "kotlin:S100",
++                            "lang": params["languages"],
++                            "name": "Detected language rule",
++                            "severity": "MAJOR",
++                        }
++                    ],
++                },
++            }
++            client = RoutingSonarClient(routes)
++            config = module.ExportConfig(
++                source="internal",
++                languages=["kotlin"],
++                output_dir=out_dir,
++                sonar_url="https://sonarqube.internal.example",
++                token="redaction-target",
++                profile_keys=["kotlin-profile"],
++            )
++
++            module.export_rules(config, client=client)
++
++            rule_calls = [params for path, params in client.calls if path == "/api/rules/search"]
++            self.assertEqual([call["languages"] for call in rule_calls], ["kotlin-internal"])
++
++    def test_language_key_overrides_beat_detected_keys(self):
++        module = load_module()
++        with tempfile.TemporaryDirectory() as tmp:
++            out_dir = Path(tmp) / "rules"
++            routes = {
++                "/api/languages/list": json.loads((FIXTURES / "internal_languages.json").read_text()),
++                "/api/rules/search": lambda params: {
++                    "paging": {"pageIndex": 1, "pageSize": 500, "total": 1},
++                    "rules": [
++                        {
++                            "key": "kotlin:S100",
++                            "lang": params["languages"],
++                            "name": "Override language rule",
++                            "severity": "MAJOR",
++                        }
++                    ],
++                },
++            }
++            client = RoutingSonarClient(routes)
++            config = module.ExportConfig(
++                source="internal",
++                languages=["kotlin"],
++                output_dir=out_dir,
++                sonar_url="https://sonarqube.internal.example",
++                token="redaction-target",
++                profile_keys=["kotlin-profile"],
++                language_key_by_name={"kotlin": "override-kotlin"},
++            )
++
++            module.export_rules(config, client=client)
++
++            rule_calls = [params for path, params in client.calls if path == "/api/rules/search"]
++            self.assertEqual([call["languages"] for call in rule_calls], ["override-kotlin"])
++
++    def test_language_filtering_works_for_jvm_languages(self):
++        module = load_module()
++        snapshot = json.loads((FIXTURES / "public_jvm_rules_snapshot.json").read_text())
++        normalized = module.normalize_rules(
++            snapshot["rules"],
++            source_type="public-default",
++            languages=["java", "scala"],
++            language_key_by_name={"java": "java", "scala": "scala"},
++        )
++        self.assertEqual({rule["language"] for rule in normalized["rules"]}, {"java", "scala"})
++
++    def test_language_key_overrides_work(self):
++        module = load_module()
++        raw_rules = [
++            {
++                "key": "groovy:S1192",
++                "lang": "grvy",
++                "name": "String literals should not be duplicated",
++                "severity": "MINOR",
++                "type": "CODE_SMELL",
++            }
++        ]
++        normalized = module.normalize_rules(
++            raw_rules,
++            source_type="internal",
++            languages=["groovy"],
++            language_key_by_name={"groovy": "grvy"},
++        )
++        self.assertEqual(normalized["rules"][0]["language"], "groovy")
++
++    def test_token_redaction_works(self):
++        module = load_module()
++        text = module.redact_text("token=redaction-target url=https://sonarqube.internal.example", ["redaction-target"])
++        self.assertNotIn("redaction-target", text)
++        self.assertIn("[REDACTED]", text)
++
++    def test_pagination_is_handled(self):
++        module = load_module()
++        calls = []
++
++        def fetch_page(page, page_size):
++            calls.append((page, page_size))
++            rules = [{"key": f"java:S{page}", "lang": "java", "name": str(page), "severity": "MAJOR"}]
++            return {"paging": {"pageIndex": page, "pageSize": 1, "total": 3}, "rules": rules}
++
++        items = module.fetch_paginated(fetch_page, item_key="rules", page_size=1)
++
++        self.assertEqual([item["key"] for item in items], ["java:S1", "java:S2", "java:S3"])
++        self.assertEqual(calls, [(1, 1), (2, 1), (3, 1)])
++
++    def test_distilled_markdown_summaries_are_generated(self):
++        module = load_module()
++        snapshot = json.loads((FIXTURES / "public_jvm_rules_snapshot.json").read_text())
++        normalized = module.normalize_rules(
++            snapshot["rules"],
++            source_type="public-default",
++            languages=["java"],
++            language_key_by_name={"java": "java"},
++        )
++        markdown = module.render_rules_summary(normalized)
++        self.assertIn("## Java", markdown)
++        self.assertIn("java:S112", markdown)
++
++    def test_validation_fails_clearly_when_no_usable_rules_exist(self):
++        module = load_module()
++        with tempfile.TemporaryDirectory() as tmp:
++            rules_dir = Path(tmp) / "rules"
++            (rules_dir / "normalized").mkdir(parents=True)
++            (rules_dir / "normalized" / "active-rules.json").write_text(
++                json.dumps({"source": {}, "rules": []})
++            )
++            rc = module.main(["validate", "--rules-dir", str(rules_dir)])
++            self.assertEqual(rc, 1)
++
++    def test_pull_issues_from_fixture_filters_and_writes_markdown(self):
++        with tempfile.TemporaryDirectory() as tmp:
++            out = Path(tmp) / "issues.json"
++            markdown = Path(tmp) / "issues.md"
++            proc = subprocess.run(
++                [
++                    "python3",
++                    str(ROOT / "scripts" / "sonar_pull_issues.py"),
++                    "--from-file",
++                    str(FIXTURES / "internal_issues_search.json"),
++                    "--out",
++                    str(out),
++                    "--markdown-out",
++                    str(markdown),
++                    "--languages",
++                    "java",
++                ],
++                cwd=ROOT,
++                text=True,
++                stdout=subprocess.PIPE,
++                stderr=subprocess.PIPE,
++                check=False,
++            )
++            self.assertEqual(proc.returncode, 0, proc.stderr)
++            issues = json.loads(out.read_text())["issues"]
++            self.assertEqual([issue["language"] for issue in issues], ["java"])
++            self.assertIn("java:S112", markdown.read_text())
++
++    def test_verify_no_new_issues_passes_when_latest_adds_no_blocking_severity(self):
++        proc = subprocess.run(
++            [
++                "python3",
++                str(ROOT / "scripts" / "sonar_verify_no_new_issues.py"),
++                "--baseline",
++                str(FIXTURES / "baseline_issues.json"),
++                "--latest",
++                str(FIXTURES / "latest_issues.json"),
++                "--fail-on",
++                "BLOCKER,CRITICAL,MAJOR",
++            ],
++            cwd=ROOT,
++            text=True,
++            stdout=subprocess.PIPE,
++            stderr=subprocess.PIPE,
++            check=False,
++        )
++        self.assertEqual(proc.returncode, 0, proc.stderr)
++        self.assertIn("No new matching issues", proc.stdout)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tests/fixtures/sonar/internal_languages.json b/tests/fixtures/sonar/internal_languages.json
+new file mode 100644
+index 0000000..28dce5c
+--- /dev/null
++++ b/tests/fixtures/sonar/internal_languages.json
+@@ -0,0 +1,20 @@
++{
++  "languages": [
++    {
++      "key": "java",
++      "name": "Java"
++    },
++    {
++      "key": "kotlin-internal",
++      "name": "Kotlin"
++    },
++    {
++      "key": "grvy",
++      "name": "Groovy"
++    },
++    {
++      "key": "scala",
++      "name": "Scala"
++    }
++  ]
++}
+diff --git a/MEMORY.md b/MEMORY.md
+new file mode 100644
+index 0000000..94d4eb7
+--- /dev/null
++++ b/MEMORY.md
+@@ -0,0 +1,43 @@
++# Memory
++
++## 2026-06-14 - Global Agent Workflow Governance
++
++- Decision: future non-trivial work in this repository must follow the Superpowers Execution Loop: skill check, Brainstorming, Planning, atomic tasking, execution with verification, and memory update.
++- Decision: coding tasks are atomic by default and require task files under `tasks/` unless the prompt explicitly authorizes a trivial-work bypass.
++- Decision: coding changes require strict TDD RED-GREEN-REFACTOR and Atomic Evidence Gates before PASS claims.
++- Decision: large tasks must be split into waves before coding starts, with explicit closure, non-closure, allowed files, verification commands, evidence path, and dependency ordering.
++- Decision: mattpocock `grill-me` style questioning is required for important plans and ambiguous decisions; `diagnose` is required for bugs, regressions, evidence gaps, and suspicious behavior.
++- Decision: YAGNI and surgical changes are mandatory for every task.
++- Reason: the previous Sonar governance implementation showed that a broad task can pass shallow checks while still leaving Spec and evidence gaps. The repository now treats process discipline as a default guardrail against vibe coding.
++- Affected scope: `AGENTS.md`, future `tasks/**`, future `artifacts/<TASK-ID>/`, and future major-task/session memory updates.
++- Evidence path: `artifacts/PROCESS-GOV-001/`
++- Follow-up tasks: None
++
++## 2026-06-14 - Sonar Review Repair Planning
++
++- Decision: repair `review.md` findings through serialized atomic waves instead of one broad implementation pass.
++- Decision: coding waves will follow strict RED-GREEN-REFACTOR and Atomic Evidence Gates before any PASS claim.
++- Decision: public Sonar rule content must be traceable or imported from a prepared snapshot source; invented public rule content is out of scope.
++- Decision: language-key precedence is explicit config override, then internal API detection, then defaults; rule-source precedence is internal project active rules, then internal explicit profile rules, then public defaults.
++- Reason: `review.md` found critical evidence and precedence gaps plus major importer, validation, public-pack, and test coverage gaps. The repair needs wave ownership to keep changes surgical and auditable.
++- Affected scope: `tasks/sonar-repair/**`, `docs/superpowers/plans/2026-06-14-sonar-review-repair.md`, future `artifacts/SONAR-REPAIR-*/`, and the Sonar governance implementation files named in those task files.
++- Evidence path: `artifacts/SONAR-REPAIR-00/`
++- Follow-up tasks: `SONAR-REPAIR-01-EVIDENCE`, `SONAR-REPAIR-02-INTERNAL`, `SONAR-REPAIR-03-SNAPSHOT`, `SONAR-REPAIR-04-VALIDATE`, `SONAR-REPAIR-05-HELPERS`, `SONAR-REPAIR-06-FINAL`
++
++## 2026-06-14 - SONAR-REPAIR-01 Evidence Repair
++
++- Decision: repaired `artifacts/SONAR-GOV-001/git/diff.patch` by generating add-file diffs for the original Sonar governance deliverables.
++- Reason: the repository has no baseline commit, so the original `git diff` captured no untracked implementation files and produced a zero-byte patch.
++- Affected scope: `artifacts/SONAR-GOV-001/git/diff.patch`, `artifacts/SONAR-GOV-001/summary.md`, `artifacts/SONAR-REPAIR-01/`
++- Evidence path: `artifacts/SONAR-REPAIR-01/`
++- Follow-up tasks: `SONAR-REPAIR-02-INTERNAL`, `SONAR-REPAIR-03-SNAPSHOT`, `SONAR-REPAIR-04-VALIDATE`, `SONAR-REPAIR-05-HELPERS`, `SONAR-REPAIR-06-FINAL`
++
++## 2026-06-14 - SONAR-REPAIR-02 Internal Precedence And Language Keys
++
++- Decision: internal export now queries project quality profiles before using explicit profile keys when a project key is configured.
++- Decision: explicit profile keys remain fallback when no project profile is resolved or project lookup fails.
++- Decision: internal language-key detection uses `/api/languages/list` when available, while explicit `language_key_overrides` remain highest priority.
++- Reason: `review.md` identified reversed source precedence and missing internal language-key detection against `SonarSkillgoal.md`.
++- Affected scope: `scripts/sonar_export_rules.py`, `tests/test_sonar_export_rules.py`, `tests/fixtures/sonar/internal_languages.json`
++- Evidence path: `artifacts/SONAR-REPAIR-02/`
++- Follow-up tasks: `SONAR-REPAIR-03-SNAPSHOT`, `SONAR-REPAIR-04-VALIDATE`, `SONAR-REPAIR-05-HELPERS`, `SONAR-REPAIR-06-FINAL`
+diff --git a/artifacts/SONAR-REPAIR-02/summary.md b/artifacts/SONAR-REPAIR-02/summary.md
+new file mode 100644
+index 0000000..f0da401
+--- /dev/null
++++ b/artifacts/SONAR-REPAIR-02/summary.md
+@@ -0,0 +1,32 @@
++# SONAR-REPAIR-02 Summary
++
++## Status
++- Final status: PASS
++
++## Task
++- Role: TDD implementation executor
++- Runbook: TDD-single-script-core
++- Closure slice: internal SonarQube precedence and internal language-key detection
++- Non-closure boundary: no importer, validation, helper, public-pack, or docs changes beyond memory
++
++## Modified Files
++- `scripts/sonar_export_rules.py`
++- `tests/test_sonar_export_rules.py`
++- `tests/fixtures/sonar/internal_languages.json`
++- `MEMORY.md`
++- `artifacts/SONAR-REPAIR-02/**`
++
++## Verification
++- `lint`: task shape check passed.
++- `red-precedence-detection`: failed as expected before implementation for project profile precedence and detected language keys.
++- `test`: targeted precedence and language-key tests passed after implementation.
++- `full-tests`: full unittest suite passed.
++
++## Scope Compliance
++- Changes are inside the `SONAR-REPAIR-02` allowlist.
++- Rule-source precedence now checks project quality profiles before explicit profiles.
++- Explicit language-key config remains higher priority than detected keys.
++- No public rule pack, importer, validation, or helper behavior was changed in this wave.
++
++## Notes
++- TDD repaired internal project/profile precedence and internal language-key detection.
+diff --git a/artifacts/SONAR-REPAIR-02/task.json b/artifacts/SONAR-REPAIR-02/task.json
+new file mode 100644
+index 0000000..da65e4d
+--- /dev/null
++++ b/artifacts/SONAR-REPAIR-02/task.json
+@@ -0,0 +1,14 @@
++{
++  "task_id": "SONAR-REPAIR-02",
++  "task_file": "tasks/sonar-repair/SONAR-REPAIR-02-internal.md",
++  "allowlist": [
++    "scripts/sonar_export_rules.py",
++    "tests/test_sonar_export_rules.py",
++    "tests/fixtures/sonar/internal_languages.json",
++    "MEMORY.md",
++    "artifacts/SONAR-REPAIR-02/**"
++  ],
++  "init_ts": "20260614T115703",
++  "baseline_dirty": true,
++  "repo_root": "/Users/cfcc/Workshop/myprojects/sonaragent"
++}
+diff --git a/artifacts/SONAR-REPAIR-02/results.jsonl b/artifacts/SONAR-REPAIR-02/results.jsonl
+new file mode 100644
+index 0000000..ddd2ba1
+--- /dev/null
++++ b/artifacts/SONAR-REPAIR-02/results.jsonl
+@@ -0,0 +1,4 @@
++{"log": "artifacts/SONAR-REPAIR-02/outputs/20260614T115707_lint.log", "rc": 0, "step": "lint", "ts": "20260614T115707"}
++{"log": "artifacts/SONAR-REPAIR-02/outputs/20260614T115753_red-precedence-detection.log", "rc": 1, "step": "red-precedence-detection", "ts": "20260614T115753"}
++{"log": "artifacts/SONAR-REPAIR-02/outputs/20260614T115854_test.log", "rc": 0, "step": "test", "ts": "20260614T115854"}
++{"log": "artifacts/SONAR-REPAIR-02/outputs/20260614T115858_full-tests.log", "rc": 0, "step": "full-tests", "ts": "20260614T115858"}
+diff --git a/artifacts/SONAR-REPAIR-02/commands.jsonl b/artifacts/SONAR-REPAIR-02/commands.jsonl
+new file mode 100644
+index 0000000..8620857
+--- /dev/null
++++ b/artifacts/SONAR-REPAIR-02/commands.jsonl
+@@ -0,0 +1,5 @@
++{"cmd": "python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/sonar-repair/SONAR-REPAIR-02-internal.md", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "lint", "ts": "20260614T115707"}
++{"cmd": "python3 -m unittest tests.test_sonar_export_rules.SonarExportRulesTests.test_project_profile_precedence_wins_over_explicit_profiles tests.test_sonar_export_rules.SonarExportRulesTests.test_explicit_profiles_used_when_project_profiles_missing tests.test_sonar_export_rules.SonarExportRulesTests.test_internal_language_keys_are_detected_from_api tests.test_sonar_export_rules.SonarExportRulesTests.test_language_key_overrides_beat_detected_keys -v", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "red-precedence-detection", "ts": "20260614T115753"}
++{"cmd": "python3 -m unittest tests.test_sonar_export_rules.SonarExportRulesTests.test_project_profile_precedence_wins_over_explicit_profiles tests.test_sonar_export_rules.SonarExportRulesTests.test_explicit_profiles_used_when_project_profiles_missing tests.test_sonar_export_rules.SonarExportRulesTests.test_internal_language_keys_are_detected_from_api tests.test_sonar_export_rules.SonarExportRulesTests.test_language_key_overrides_beat_detected_keys -v", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "test", "ts": "20260614T115854"}
++{"cmd": "python3 -m unittest discover -s tests -v", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "full-tests", "ts": "20260614T115858"}
++{"cmd": "/bin/zsh -lc 'patch=artifacts/SONAR-REPAIR-02/git/diff.patch; : > \"$patch\"; files=(scripts/sonar_export_rules.py tests/test_sonar_export_rules.py tests/fixtures/sonar/internal_languages.json MEMORY.md artifacts/SONAR-REPAIR-02/summary.md artifacts/SONAR-REPAIR-02/task.json artifacts/SONAR-REPAIR-02/results.jsonl artifacts/SONAR-REPAIR-02/commands.jsonl); for f in $files; do if [ -f \"$f\" ]; then git diff --no-index -- /dev/null \"$f\" >> \"$patch\" || true; fi; done; test -s \"$patch\"'", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "patch", "ts": "20260614T115934"}

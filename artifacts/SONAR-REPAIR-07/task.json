@@ -1,0 +1,16 @@
+{
+  "task_id": "SONAR-REPAIR-07",
+  "task_file": "tasks/sonar-repair/SONAR-REPAIR-07-current-review-planning.md",
+  "allowlist": [
+    "docs/superpowers/plans/2026-06-14-sonar-current-review-repair.md",
+    "tasks/sonar-repair/SONAR-REPAIR-07-current-review-planning.md",
+    "tasks/sonar-repair/SONAR-REPAIR-08-final-evidence-atomicity.md",
+    "tasks/sonar-repair/SONAR-REPAIR-09-language-warning-docs.md",
+    "tasks/sonar-repair/SONAR-REPAIR-10-public-pack-acceptance.md",
+    "tasks/sonar-repair/SONAR-REPAIR-11-final-current-review.md",
+    "MEMORY.md"
+  ],
+  "init_ts": "20260614T154959",
+  "baseline_dirty": true,
+  "repo_root": "/Users/cfcc/Workshop/myprojects/sonaragent"
+}

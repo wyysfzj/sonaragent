@@ -1,0 +1,4008 @@
+diff --git a/artifacts/SONAR-GOV-001/git/diff.patch b/artifacts/SONAR-GOV-001/git/diff.patch
+new file mode 100644
+index 0000000..3d0879b
+--- /dev/null
++++ b/artifacts/SONAR-GOV-001/git/diff.patch
+@@ -0,0 +1,3803 @@
++diff --git a/AGENTS.md b/AGENTS.md
++new file mode 100644
++index 0000000..fa622a1
++--- /dev/null
+++++ b/AGENTS.md
++@@ -0,0 +1,109 @@
+++# Agent Instructions
+++
+++## Core Iron Laws
+++
+++These rules are mandatory for every agent working in this repository:
+++
+++1. Always apply Karpathy Guidelines.
+++   - Think before changing files: state assumptions, surface ambiguity, and choose the simplest workable approach.
+++   - Make surgical changes only. Every changed line must trace to the user's request or a verified prerequisite.
+++   - Avoid speculative abstractions, broad rewrites, and unrelated cleanup.
+++   - Define success criteria and verify them before claiming completion.
+++
+++2. Always apply Superpowers.
+++   - Check for relevant skills before acting, including before clarifying questions.
+++   - If a skill applies, read and follow its current instructions.
+++   - Use the Superpowers workflow for brainstorming, planning, TDD, debugging, verification, review, and other matching work.
+++   - Do not bypass a required skill because a task looks small.
+++
+++3. Always apply Atomic Evidence Gates for implementation work.
+++   - Keep work constrained to one explicit atomic task or a declared planning-only scope.
+++   - Establish the closure slice before edits: behavior, non-closure boundaries, allowed files, verification commands, and follow-up IDs.
+++   - Produce and validate evidence artifacts when executing an atomic task with a task file.
+++   - Do not claim PASS until verification has run, evidence exists where required, and scope compliance has been checked.
+++
+++If these laws conflict with each other, follow the stricter workflow. If they conflict with direct user instructions, system/developer instructions, or safety constraints, surface the conflict before proceeding.
+++
+++## Superpowers Execution Loop
+++
+++Every non-trivial task must start from the Superpowers loop before implementation:
+++
+++1. Skill check: read and apply every relevant Superpowers, Karpathy, mattpocock, and Atomic Evidence skill before acting.
+++2. Brainstorming: clarify intent, constraints, success criteria, risks, and alternatives before design or behavior changes.
+++3. Planning: write a concrete plan before implementation. For large work, split the plan into waves.
+++4. Atomic tasking: create one clear atomic task file before coding execution, preferably under `tasks/<area>/<TASK-ID>.md` or `tasks/<TASK-ID>.md`.
+++5. Execution and verification: execute only the current atomic task, verify with evidence, then update memory.
+++
+++Large tasks must be decomposed into waves before coding starts. Each wave must have explicit closure, non-closure, allowed files, verification commands, evidence path, and dependency ordering. Shared files require serialized ownership across waves.
+++
+++## Atomic Task Default
+++
+++Coding tasks are strictly atomic by default:
+++
+++- A coding task starts only from one exact task file path or a batch manifest that maps one task file path to one execution agent.
+++- Each atomic task must define Exact Closure Slice, Explicit Non-Closure, Remaining Follow-Up Task IDs, Allowed Files, Verification Commands, and Evidence Path.
+++- YAGNI is mandatory: do not implement behavior outside the active atomic task.
+++- Surgical changes are mandatory: every changed line must trace to the active task or a verified prerequisite.
+++- The only allowed bypass is an explicit prompt-level instruction for clearly trivial work. Even then, record the bypass reason in the final response or evidence.
+++
+++## TDD And Evidence
+++
+++All coding changes must follow strict TDD RED-GREEN-REFACTOR:
+++
+++1. RED: write or identify a failing test for the intended behavior.
+++2. GREEN: make the smallest implementation that passes.
+++3. REFACTOR: clean only after tests pass, without changing behavior.
+++
+++All coding tasks and substantial executable work must run through Atomic Evidence Gates:
+++
+++- Initialize evidence before edits.
+++- Run required checks through the evidence wrapper.
+++- Finalize and validate evidence before claiming PASS.
+++- Evidence must include `artifacts/<TASK-ID>/results.jsonl`, `summary.md`, `git/diff.patch`, command logs, and dirty-baseline files when the task starts dirty.
+++- If untracked files are part of the task, ensure the evidence captures their contents or a reviewable patch, not only `git status`.
+++
+++## mattpocock Precision Tools
+++
+++Use mattpocock skills as the precision toolbox:
+++
+++- Use `grill-me` style questioning for important plans, architecture choices, workflow changes, and ambiguous requirements. Resolve decision branches before coding.
+++- Use `diagnose` for bugs, regressions, failing checks, evidence gaps, and suspicious behavior. Build a deterministic feedback loop before fixing.
+++- Use review-oriented workflows for major changes and report findings by severity with file and line references.
+++
+++## Memory Discipline
+++
+++`MEMORY.md` is the repository memory for agent process decisions.
+++
+++Update `MEMORY.md` after every major task, wave, session-ending decision, architecture change, workflow change, or evidence-significant event. Each update must include:
+++
+++- date
+++- decision or change
+++- reason
+++- affected files or scope
+++- evidence path
+++- follow-up tasks or `None`
+++
+++## Project State
+++
+++This repository contains a local Sonar JVM rules governance package for AI-assisted coding. It uses Python 3.11 standard-library scripts, Markdown skills/agents, JSON rule packs, and `unittest` tests.
+++
+++## Working Guidelines
+++
+++- Do not assume a language, framework, package manager, or test runner until project files establish one.
+++- Prefer `rg` or `rg --files` for searching once files exist.
+++- Keep new files scoped to the user's explicit request.
+++- Preserve user changes in the working tree; do not reset, clean, or overwrite unrelated work.
+++- Before JVM code generation or remediation, use `.skills/sonar-quality-guard/SKILL.md` and the local distilled Sonar rules.
+++- Never commit real Sonar tokens, internal URLs, project keys, or private rule content unless repository policy explicitly allows the internal rule pack.
+++- For process-sensitive work, update `MEMORY.md` before ending the session.
+++
+++## Verification
+++
+++- `python3 -m unittest discover -s tests -v`
+++- `python3 scripts/sonar_export_rules.py export --source public --languages java,kotlin,groovy,scala --out-dir .ai-governance/sonar/rules --default-rules-dir .ai-governance/sonar/default-rules`
+++- `python3 scripts/sonar_export_rules.py validate --rules-dir .ai-governance/sonar/rules`
+++- `python3 scripts/sonar_export_rules.py summarize --rules-dir .ai-governance/sonar/rules`
+++- `python3 scripts/sonar_pull_issues.py --from-file tests/fixtures/sonar/internal_issues_search.json --out /tmp/sonar-issues.json --markdown-out /tmp/sonar-issues.md --languages java,kotlin`
+++- `python3 scripts/sonar_verify_no_new_issues.py --baseline tests/fixtures/sonar/baseline_issues.json --latest tests/fixtures/sonar/latest_issues.json --fail-on BLOCKER,CRITICAL,MAJOR`
+++- `bash -n scripts/sonar_scan.sh`
+++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate <TASK-ID>`
++diff --git a/SonarSkillgoal.md b/SonarSkillgoal.md
++new file mode 100644
++index 0000000..7d8c8c2
++--- /dev/null
+++++ b/SonarSkillgoal.md
++@@ -0,0 +1,849 @@
+++# Codex Development Prompt: Sonar Rules Skill & Agents for JVM Vibe Coding Governance
+++
+++You are a senior platform engineer and AI coding-governance architect.
+++
+++Build a production-ready local Sonar rules governance package for this repository. The package must allow Codex / VS Code Copilot to use Sonar rules during vibe coding, and must also support scanning existing code and safely fixing Sonar issues through an agent workflow.
+++
+++## Primary Goal
+++
+++Implement a local Sonar Rules Governance system with:
+++
+++1. A rule export/sync script.
+++
+++2. A local normalized rules knowledge base.
+++
+++3. A Sonar Quality Guard skill.
+++
+++4. A Sonar Rules Sync Agent.
+++
+++5. A Sonar Remediation Agent.
+++
+++6. A full VS Code Copilot usage guide.
+++
+++7. Tests, examples, and evidence commands.
+++
+++The solution must work for both:
+++
+++- Public internet Sonar rules.
+++
+++- Internal enterprise SonarQube rules.
+++
+++The internal SonarQube URL, token, project key, and profile keys must all be parameterized. No internal URL, token, project key, or private rule content may be hardcoded.
+++
+++## Additional Targets
+++
+++### Target 1 — `sonar_export_rules.py` must support public and internal rules
+++
+++Implement `scripts/sonar_export_rules.py`.
+++
+++It must support two rule sources:
+++
+++#### A. Public default rules
+++
+++Public Sonar rules for JVM languages must be pre-downloaded and committed as the default local rule pack.
+++
+++Required location:
+++
+++```text
+++.ai-governance/sonar/default-rules/
+++  metadata.json
+++  public-jvm-rules.raw.json
+++  public-jvm-rules.normalized.json
+++  public-jvm-rules.summary.md
+++```
+++
+++The default public rules pack must cover:
+++
+++- Java
+++
+++- Kotlin
+++
+++- Groovy
+++
+++- Scala
+++
+++The public rules pack is the offline fallback. The script must be able to run without internal SonarQube access and still produce usable local rule summaries from this default pack.
+++
+++Do not make normal development dependent on live public internet access.
+++
+++Add a `refresh-public` command only as an optional operation, for example:
+++
+++```bash
+++python scripts/sonar_export_rules.py refresh-public \
+++  --languages java,kotlin,groovy,scala \
+++  --out-dir .ai-governance/sonar/default-rules
+++```
+++
+++If reliable public rule download is not possible from a stable machine-readable source, implement a documented importer that accepts a prepared JSON/XML/CSV snapshot and converts it into the normalized schema. In that case, provide:
+++
+++```bash
+++python scripts/sonar_export_rules.py import-public-snapshot \
+++  --input path/to/public-sonar-jvm-rules.json \
+++  --out-dir .ai-governance/sonar/default-rules
+++```
+++
+++#### B. Internal SonarQube rules
+++
+++The script must support internal SonarQube via parameterized config and CLI arguments.
+++
+++Example usage:
+++
+++```bash
+++export SONAR_HOST_URL="https://sonarqube.company.internal"
+++export SONAR_TOKEN="***"
+++export SONAR_PROJECT_KEY="my-project"
+++
+++python scripts/sonar_export_rules.py export \
+++  --source internal \
+++  --sonar-url "$SONAR_HOST_URL" \
+++  --token-env SONAR_TOKEN \
+++  --project-key "$SONAR_PROJECT_KEY" \
+++  --languages java,kotlin,groovy,scala \
+++  --out-dir .ai-governance/sonar/rules
+++```
+++
+++Also support config file mode:
+++
+++```bash
+++python scripts/sonar_export_rules.py export \
+++  --config .ai-governance/sonar/config.json
+++```
+++
+++Create example config:
+++
+++```text
+++.ai-governance/sonar/config.example.json
+++```
+++
+++Example schema:
+++
+++```json
+++{
+++  "mode": "auto",
+++  "languages": ["java", "kotlin", "groovy", "scala"],
+++  "public_default_rules_dir": ".ai-governance/sonar/default-rules",
+++  "output_dir": ".ai-governance/sonar/rules",
+++  "internal": {
+++    "sonar_url_env": "SONAR_HOST_URL",
+++    "token_env": "SONAR_TOKEN",
+++    "project_key_env": "SONAR_PROJECT_KEY",
+++    "profile_keys": [],
+++    "allow_fallback_to_public_default": true
+++  },
+++  "language_key_overrides": {
+++    "java": "java",
+++    "kotlin": "kotlin",
+++    "groovy": "grvy",
+++    "scala": "scala"
+++  }
+++}
+++```
+++
+++Implementation requirements:
+++
+++- Use Python 3.11+.
+++
+++- Prefer Python standard library unless a dependency is clearly justified.
+++
+++- Use `argparse`.
+++
+++- Use safe logging.
+++
+++- Never print tokens.
+++
+++- Never persist tokens.
+++
+++- Implement pagination for Sonar Web API calls.
+++
+++- Handle SSL/proxy/network errors clearly.
+++
+++- Support `--source public`, `--source internal`, and `--source auto`.
+++
+++- In `auto` mode:
+++  
+++  - use internal rules if internal config is complete and reachable;
+++  
+++  - otherwise fallback to public default rules if fallback is allowed.
+++
+++- Write structured output:
+++  
+++  - raw rules
+++  
+++  - normalized rules
+++  
+++  - language-specific rules
+++  
+++  - severity-specific rules
+++  
+++  - distilled Markdown summaries
+++  
+++  - sync evidence metadata
+++
+++Expected output structure:
+++
+++```text
+++.ai-governance/sonar/rules/
+++  raw/
+++    internal.raw.json
+++    public-default.raw.json
+++  normalized/
+++    active-rules.json
+++    active-rules.by-language.json
+++    active-rules.by-severity.json
+++  distilled/
+++    sonar-rules-summary.md
+++    high-risk-rules.md
+++    sonar-fix-patterns.md
+++  evidence/
+++    sync-report.json
+++    sync-report.md
+++```
+++
+++Normalized rule schema:
+++
+++```json
+++{
+++  "source": {
+++    "source_type": "public-default|internal",
+++    "sonar_url": "redacted or public",
+++    "project_key": "optional",
+++    "profile_key": "optional",
+++    "language": "java",
+++    "synced_at": "ISO-8601 timestamp"
+++  },
+++  "rules": [
+++    {
+++      "key": "java:S112",
+++      "language": "java",
+++      "name": "Generic exceptions should never be thrown",
+++      "severity": "MAJOR",
+++      "type": "CODE_SMELL",
+++      "tags": [],
+++      "params": {},
+++      "active": true,
+++      "agent_summary": "Short, implementation-focused rule summary.",
+++      "bad_pattern": "What the agent should avoid.",
+++      "good_pattern": "What the agent should prefer.",
+++      "fix_strategy": "Safe minimal remediation strategy.",
+++      "false_positive_note": "When not to fix blindly.",
+++      "must_fix_for_new_code": true
+++    }
+++  ]
+++}
+++```
+++
+++### Target 2 — Sonar Rules Sync Agent must support public and internal rules
+++
+++Create:
+++
+++```text
+++.agents/sonar-rules-sync-agent.md
+++```
+++
+++The agent must support:
+++
+++- public default rules
+++
+++- internal SonarQube rules
+++
+++- parameterized internal URL
+++
+++- parameterized token
+++
+++- parameterized project key
+++
+++- optional profile keys
+++
+++- JVM languages
+++
+++- offline fallback
+++
+++The agent must never assume that public rules are the source of truth when an internal SonarQube project profile is available.
+++
+++The sync precedence must be:
+++
+++```text
+++Internal project active rules > internal explicit profile rules > public default rules
+++```
+++
+++The agent must generate an evidence report after sync:
+++
+++```text
+++.ai-governance/sonar/rules/evidence/sync-report.md
+++```
+++
+++Evidence must include:
+++
+++- source type
+++
+++- sync mode
+++
+++- languages requested
+++
+++- languages resolved
+++
+++- rule counts by language
+++
+++- rule counts by severity
+++
+++- profile keys used if available
+++
+++- fallback decision
+++
+++- warnings
+++
+++- timestamp
+++
+++- commands run
+++
+++The evidence must redact secrets.
+++
+++### Target 3 — Support JVM languages: Java, Kotlin, Groovy, Scala
+++
+++The whole solution must support JVM-family languages:
+++
+++- Java
+++
+++- Kotlin
+++
+++- Groovy
+++
+++- Scala
+++
+++Implement language filtering across:
+++
+++- export script
+++
+++- normalized rule files
+++
+++- distilled summaries
+++
+++- skill
+++
+++- sync agent
+++
+++- remediation agent
+++
+++- VS Code Copilot guide
+++
+++- tests
+++
+++Do not hardcode language keys in a way that cannot be overridden. Provide sensible defaults, but allow overrides in config because different SonarQube/plugin versions may expose language identifiers differently.
+++
+++Required default language names:
+++
+++```text
+++java
+++kotlin
+++groovy
+++scala
+++```
+++
+++Required configurable Sonar language key mapping:
+++
+++```json
+++{
+++  "java": "java",
+++  "kotlin": "kotlin",
+++  "groovy": "grvy",
+++  "scala": "scala"
+++}
+++```
+++
+++If internal SonarQube API provides available languages, the script should prefer detected internal language keys over defaults, unless explicitly overridden.
+++
+++### Target 4 — Skill and agents must support VS Code Copilot usage
+++
+++Create a full VS Code Copilot guide:
+++
+++```text
+++docs/vscode-copilot-sonar-guide.md
+++```
+++
+++Also create or update:
+++
+++```text
+++.github/copilot-instructions.md
+++```
+++
+++The Copilot instructions must tell VS Code Copilot to:
+++
+++1. Read the local Sonar Quality Guard skill before generating or modifying JVM code.
+++
+++2. Read local Sonar distilled rules for the target language.
+++
+++3. Prefer minimal, safe, semantic-preserving changes.
+++
+++4. Avoid suppressing issues with `NOSONAR` unless explicitly approved.
+++
+++5. Run or request verification commands after code generation.
+++
+++6. Produce small patches instead of broad refactors.
+++
+++7. Respect internal rule confidentiality.
+++
+++The guide must include:
+++
+++- Initial setup.
+++
+++- How to refresh public default rules.
+++
+++- How to sync internal SonarQube rules.
+++
+++- How to configure environment variables.
+++
+++- How to use with VS Code Copilot Chat.
+++
+++- How to use with Agent mode.
+++
+++- How to use with Codex CLI.
+++
+++- How to scan existing code.
+++
+++- How to ask Copilot to fix one Sonar rule group at a time.
+++
+++- How to verify no new Sonar issues.
+++
+++- How to handle internal rules safely.
+++
+++- Example prompts for Java, Kotlin, Groovy, and Scala.
+++
+++- Troubleshooting.
+++
+++Include example VS Code Copilot prompts such as:
+++
+++```text
+++Use the Sonar Quality Guard skill. I am modifying Java files under src/main/java.
+++Read .ai-governance/sonar/rules/distilled/sonar-rules-summary.md and apply only Java rules.
+++Make the smallest safe change. Do not use NOSONAR. After editing, tell me which verification commands to run.
+++```
+++
+++```text
+++Use the Sonar Remediation Agent workflow. Fix only rule java:S112 in the selected file.
+++Do not refactor unrelated code. Preserve behavior. Run tests or provide the exact test commands.
+++```
+++
+++```text
+++Use the Sonar Rules Sync Agent workflow. Sync internal SonarQube rules using SONAR_HOST_URL, SONAR_TOKEN, and SONAR_PROJECT_KEY.
+++Support java,kotlin,groovy,scala. If internal access fails, fallback to the committed public default rules and record the fallback reason.
+++```
+++
+++## Required Files to Create
+++
+++Create or update the following files:
+++
+++```text
+++scripts/sonar_export_rules.py
+++scripts/sonar_scan.sh
+++scripts/sonar_pull_issues.py
+++scripts/sonar_verify_no_new_issues.py
+++
+++.ai-governance/sonar/config.example.json
+++.ai-governance/sonar/default-rules/metadata.json
+++.ai-governance/sonar/default-rules/public-jvm-rules.raw.json
+++.ai-governance/sonar/default-rules/public-jvm-rules.normalized.json
+++.ai-governance/sonar/default-rules/public-jvm-rules.summary.md
+++
+++.skills/sonar-quality-guard/SKILL.md
+++
+++.agents/sonar-rules-sync-agent.md
+++.agents/sonar-remediation-agent.md
+++.agents/sonar-vibe-coding-agent.md
+++
+++.github/copilot-instructions.md
+++docs/vscode-copilot-sonar-guide.md
+++docs/sonar-agent-governance.md
+++
+++tests/test_sonar_export_rules.py
+++tests/fixtures/sonar/internal_qualityprofiles_search.json
+++tests/fixtures/sonar/internal_rules_search_java.json
+++tests/fixtures/sonar/public_jvm_rules_snapshot.json
+++```
+++
+++If this repository uses a different tests folder convention, adapt to the existing structure but keep the same test coverage.
+++
+++## Sonar Quality Guard Skill Requirements
+++
+++Create:
+++
+++```text
+++.skills/sonar-quality-guard/SKILL.md
+++```
+++
+++The skill must include:
+++
+++1. Purpose.
+++
+++2. When to use.
+++
+++3. Source of truth.
+++
+++4. Public vs internal rules precedence.
+++
+++5. JVM language scope.
+++
+++6. Mandatory workflow.
+++
+++7. Pre-generation checklist.
+++
+++8. Post-generation checklist.
+++
+++9. Rules for scanning existing code.
+++
+++10. Rules for safe remediation.
+++
+++11. Anti-patterns.
+++
+++12. Completion criteria.
+++
+++Mandatory skill behavior:
+++
+++- Always identify target language before coding.
+++
+++- Load only relevant language rules.
+++
+++- Prefer internal rules if available.
+++
+++- Fallback to public default rules only when internal rules are missing or unavailable.
+++
+++- Do not overfit to rule text while breaking business behavior.
+++
+++- Do not use `NOSONAR` by default.
+++
+++- Do not make broad unrelated refactors.
+++
+++- Always recommend verification commands.
+++
+++- For existing code remediation, fix one rule group or one small file group per iteration.
+++
+++## Sonar Remediation Agent Requirements
+++
+++Create:
+++
+++```text
+++.agents/sonar-remediation-agent.md
+++```
+++
+++The remediation agent must follow this workflow:
+++
+++1. Establish baseline:
+++   
+++   - build
+++   
+++   - tests
+++   
+++   - current Sonar issues if available
+++
+++2. Group issues by:
+++   
+++   - language
+++   
+++   - severity
+++   
+++   - rule key
+++   
+++   - file
+++   
+++   - fix risk
+++
+++3. Select a small remediation batch.
+++
+++4. Read the exact local rule summary.
+++
+++5. Apply the smallest semantic-preserving patch.
+++
+++6. Run formatter/build/tests.
+++
+++7. Re-run Sonar verification or issue pull.
+++
+++8. Produce before/after evidence.
+++
+++9. Stop if behavior, tests, or build regress.
+++
+++10. Never hide issues with broad suppressions.
+++
+++The agent must explicitly separate:
+++
+++- safe automatic fixes
+++
+++- risky fixes requiring human review
+++
+++- likely false positives
+++
+++- issues requiring design refactoring
+++
+++## Script Requirements
+++
+++### `scripts/sonar_export_rules.py`
+++
+++Required subcommands:
+++
+++```bash
+++python scripts/sonar_export_rules.py export
+++python scripts/sonar_export_rules.py refresh-public
+++python scripts/sonar_export_rules.py import-public-snapshot
+++python scripts/sonar_export_rules.py summarize
+++python scripts/sonar_export_rules.py validate
+++```
+++
+++Required flags:
+++
+++```text
+++--source public|internal|auto
+++--sonar-url
+++--token-env
+++--project-key
+++--profile-key
+++--languages
+++--config
+++--out-dir
+++--default-rules-dir
+++--allow-fallback
+++--no-fallback
+++--log-level
+++```
+++
+++### `scripts/sonar_scan.sh`
+++
+++Implement a portable wrapper that runs local Sonar analysis when scanner configuration is available.
+++
+++It should support common JVM build tools:
+++
+++- Maven
+++
+++- Gradle
+++
+++- plain `sonar-scanner`
+++
+++It must not require a specific build tool to exist.
+++
+++### `scripts/sonar_pull_issues.py`
+++
+++Pull issues from internal SonarQube when configured.
+++
+++Support:
+++
+++- project key
+++
+++- severity filtering
+++
+++- language filtering
+++
+++- issue status filtering
+++
+++- output JSON
+++
+++- output Markdown summary
+++
+++### `scripts/sonar_verify_no_new_issues.py`
+++
+++Compare baseline and latest issues.
+++
+++Support:
+++
+++- no new blocker issues
+++
+++- no new critical issues
+++
+++- no new major issues
+++
+++- optional language filter
+++
+++- optional new-code-only mode if Sonar data supports it
+++
+++## Security Requirements
+++
+++- Never commit tokens.
+++
+++- Never print tokens.
+++
+++- Never write internal URLs into public example files except placeholders.
+++
+++- Redact secrets in logs and evidence.
+++
+++- Internal rules may be confidential; treat them as repo-local governance data.
+++
+++- Do not send internal rules to external services.
+++
+++- The public default rule pack may be committed.
+++
+++- Internal synced rule packs should be controlled by repository policy. Add a note explaining when to commit or not commit them.
+++
+++## Testing Requirements
+++
+++Add unit tests for:
+++
+++1. Public default rules load successfully.
+++
+++2. Internal API fixture rules normalize correctly.
+++
+++3. Auto mode falls back to public default when internal config is missing.
+++
+++4. Auto mode uses internal rules when internal config is complete.
+++
+++5. Language filtering works for Java, Kotlin, Groovy, Scala.
+++
+++6. Language key overrides work.
+++
+++7. Token redaction works.
+++
+++8. Pagination is handled.
+++
+++9. Distilled Markdown summaries are generated.
+++
+++10. Validation fails clearly when no usable rules exist.
+++
+++Tests must not require live SonarQube access.
+++
+++Use fixtures under:
+++
+++```text
+++tests/fixtures/sonar/
+++```
+++
+++## Documentation Requirements
+++
+++Create:
+++
+++```text
+++docs/sonar-agent-governance.md
+++docs/vscode-copilot-sonar-guide.md
+++```
+++
+++The governance document must explain:
+++
+++- architecture
+++
+++- public vs internal rules
+++
+++- precedence model
+++
+++- local rule pack format
+++
+++- skill usage
+++
+++- agent usage
+++
+++- CI integration
+++
+++- security considerations
+++
+++- evidence model
+++
+++- known limitations
+++
+++The VS Code Copilot guide must be practical and step-by-step.
+++
+++It must include command examples for:
+++
+++```bash
+++# Use committed public default rules
+++python scripts/sonar_export_rules.py export \
+++  --source public \
+++  --languages java,kotlin,groovy,scala
+++
+++# Use internal SonarQube rules
+++export SONAR_HOST_URL="https://sonarqube.company.internal"
+++export SONAR_TOKEN="***"
+++export SONAR_PROJECT_KEY="my-project"
+++
+++python scripts/sonar_export_rules.py export \
+++  --source internal \
+++  --sonar-url "$SONAR_HOST_URL" \
+++  --token-env SONAR_TOKEN \
+++  --project-key "$SONAR_PROJECT_KEY" \
+++  --languages java,kotlin,groovy,scala
+++
+++# Auto mode
+++python scripts/sonar_export_rules.py export \
+++  --source auto \
+++  --config .ai-governance/sonar/config.json
+++
+++# Validate local rules
+++python scripts/sonar_export_rules.py validate \
+++  --rules-dir .ai-governance/sonar/rules
+++
+++# Pull issues
+++python scripts/sonar_pull_issues.py \
+++  --sonar-url "$SONAR_HOST_URL" \
+++  --token-env SONAR_TOKEN \
+++  --project-key "$SONAR_PROJECT_KEY" \
+++  --languages java,kotlin,groovy,scala \
+++  --out .ai-governance/sonar/issues/latest-issues.json
+++```
+++
+++## Completion Criteria
+++
+++The task is complete only when:
+++
+++1. All required files are created or updated.
+++
+++2. `sonar_export_rules.py` works in public default mode without internal SonarQube.
+++
+++3. `sonar_export_rules.py` works in internal mode using parameterized URL/token/project key.
+++
+++4. Auto mode works with fallback.
+++
+++5. JVM language filtering works for Java, Kotlin, Groovy, Scala.
+++
+++6. The Sonar Rules Sync Agent supports public and internal rules.
+++
+++7. The Sonar Quality Guard skill is complete.
+++
+++8. The Sonar Remediation Agent is complete.
+++
+++9. VS Code Copilot instructions and guide are complete.
+++
+++10. Tests pass.
+++
+++11. No secrets are hardcoded.
+++
+++12. Evidence is produced.
+++
+++## Evidence to Produce
+++
+++Create:
+++
+++```text
+++.ai-governance/sonar/evidence/implementation-report.md
+++```
+++
+++Include:
+++
+++- files created
+++
+++- commands run
+++
+++- tests run
+++
+++- sample public export output
+++
+++- sample internal fixture normalization output
+++
+++- rule counts by language
+++
+++- rule counts by severity
+++
+++- known limitations
+++
+++- next recommended CI integration steps
+++
+++## Development Discipline
+++
+++Use an atomic implementation approach:
+++
+++1. Inspect repository structure first.
+++
+++2. Do not overwrite existing governance files blindly.
+++
+++3. Create minimal cohesive patches.
+++
+++4. Keep scripts deterministic.
+++
+++5. Keep docs actionable.
+++
+++6. Run tests.
+++
+++7. Provide final evidence.
+++
+++Do not stop at documentation. Implement the scripts, skill, agents, Copilot guide, tests, and evidence.
++diff --git a/tasks/SONAR-GOV-001.md b/tasks/SONAR-GOV-001.md
++new file mode 100644
++index 0000000..a5dc633
++--- /dev/null
+++++ b/tasks/SONAR-GOV-001.md
++@@ -0,0 +1,81 @@
+++# SONAR-GOV-001: Local Sonar Rules Governance Package
+++
+++## Source Prompt
+++
+++- `SonarSkillgoal.md`
+++
+++## Story Shape
+++
+++- shared_file_density: low
+++- prereq_dependency_density: low
+++- be_fe_coupling: none
+++- evidence_cost: medium
+++- chosen_runbook: P0-single-lane-story
+++
+++## Exact Closure Slice
+++
+++Build the local Sonar JVM rules governance package requested in `SonarSkillgoal.md`: scripts, default public rules pack, normalized rule generation, internal SonarQube sync support, skill, agents, VS Code Copilot guide, governance documentation, tests, and implementation evidence.
+++
+++The closed behavior is:
+++
+++- Public default export works offline for Java, Kotlin, Groovy, and Scala from committed local rule data.
+++- Internal export works from parameterized SonarQube URL, token environment variable, project key, profile keys, language filters, and language key overrides.
+++- Auto mode uses internal rules when internal config is complete and reachable, otherwise falls back to public default rules when fallback is allowed.
+++- Rule normalization, language filtering, severity grouping, Markdown summaries, sync reports, and validation are deterministic and token-safe.
+++- Scan, issue pull, and no-new-issue verification helpers exist and are documented.
+++- Sonar Quality Guard, Sonar Rules Sync Agent, Sonar Remediation Agent, Sonar Vibe Coding Agent, Copilot instructions, VS Code guide, governance docs, tests, and evidence report exist.
+++
+++## Explicit Non-Closure
+++
+++- Do not add a real internal SonarQube URL, token, project key, profile key, or private rule content.
+++- Do not require live public internet access for normal development or tests.
+++- Do not add non-standard Python runtime dependencies.
+++- Do not integrate this package into a CI provider pipeline.
+++- Do not run a live internal SonarQube scan.
+++
+++## Remaining Follow-Up Task IDs
+++
+++None
+++
+++## Allowed Files
+++
+++- `AGENTS.md`
+++- `SonarSkillgoal.md`
+++- `tasks/SONAR-GOV-001.md`
+++- `docs/superpowers/plans/2026-06-14-sonar-governance.md`
+++- `scripts/sonar_export_rules.py`
+++- `scripts/sonar_scan.sh`
+++- `scripts/sonar_pull_issues.py`
+++- `scripts/sonar_verify_no_new_issues.py`
+++- `.ai-governance/`
+++- `.ai-governance/sonar/**`
+++- `.skills/`
+++- `.skills/sonar-quality-guard/SKILL.md`
+++- `.agents/`
+++- `.agents/sonar-rules-sync-agent.md`
+++- `.agents/sonar-remediation-agent.md`
+++- `.agents/sonar-vibe-coding-agent.md`
+++- `.github/`
+++- `.github/copilot-instructions.md`
+++- `docs/vscode-copilot-sonar-guide.md`
+++- `docs/sonar-agent-governance.md`
+++- `tests/test_sonar_export_rules.py`
+++- `tests/fixtures/sonar/**`
+++- `artifacts/SONAR-GOV-001/**`
+++
+++## Verification Commands
+++
+++- `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/SONAR-GOV-001.md`
+++- `python3 -m unittest discover -s tests -v`
+++- `python3 scripts/sonar_export_rules.py export --source public --languages java,kotlin,groovy,scala --out-dir .ai-governance/sonar/rules --default-rules-dir .ai-governance/sonar/default-rules`
+++- `python3 scripts/sonar_export_rules.py validate --rules-dir .ai-governance/sonar/rules`
+++- `python3 scripts/sonar_export_rules.py import-public-snapshot --input tests/fixtures/sonar/public_jvm_rules_snapshot.json --out-dir /tmp/sonar-public-import`
+++- `python3 scripts/sonar_export_rules.py summarize --rules-dir .ai-governance/sonar/rules`
+++- `python3 scripts/sonar_pull_issues.py --from-file tests/fixtures/sonar/internal_issues_search.json --out /tmp/sonar-issues.json --markdown-out /tmp/sonar-issues.md --languages java,kotlin`
+++- `python3 scripts/sonar_verify_no_new_issues.py --baseline tests/fixtures/sonar/baseline_issues.json --latest tests/fixtures/sonar/latest_issues.json --fail-on BLOCKER,CRITICAL,MAJOR`
+++- `bash -n scripts/sonar_scan.sh`
+++
+++## Evidence Path
+++
+++- `artifacts/SONAR-GOV-001/`
+++- `.ai-governance/sonar/evidence/implementation-report.md`
++diff --git a/docs/superpowers/plans/2026-06-14-sonar-governance.md b/docs/superpowers/plans/2026-06-14-sonar-governance.md
++new file mode 100644
++index 0000000..e8e0656
++--- /dev/null
+++++ b/docs/superpowers/plans/2026-06-14-sonar-governance.md
++@@ -0,0 +1,181 @@
+++# Sonar Governance Implementation Plan
+++
+++> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+++
+++**Goal:** Build a local Sonar JVM rules governance package that works offline from committed public defaults and can sync internal SonarQube rules with parameterized secrets.
+++
+++**Architecture:** Use Python 3.11 standard-library scripts with JSON inputs and deterministic Markdown outputs. Keep rule export and normalization in `scripts/sonar_export_rules.py`; keep scanning, issue pulling, and no-new-issue verification as small helper scripts. Store committed public fallback data under `.ai-governance/sonar/default-rules/` and generated active rules under `.ai-governance/sonar/rules/`.
+++
+++**Tech Stack:** Python 3.11 standard library, shell, Markdown, JSON, `unittest`.
+++
+++---
+++
+++## Story Shape
+++
+++- shared_file_density: low
+++- prereq_dependency_density: low
+++- be_fe_coupling: none
+++- evidence_cost: medium
+++- chosen_runbook: P0-single-lane-story
+++
+++## File Structure
+++
+++- `scripts/sonar_export_rules.py`: CLI for public export, internal export, auto fallback, snapshot import, summarization, validation, normalization, pagination, redaction, and sync evidence.
+++- `scripts/sonar_scan.sh`: portable Sonar scanner wrapper for Maven, Gradle, or `sonar-scanner`.
+++- `scripts/sonar_pull_issues.py`: internal SonarQube issue export helper with fixture mode for tests and examples.
+++- `scripts/sonar_verify_no_new_issues.py`: compares baseline and latest issue snapshots.
+++- `.ai-governance/sonar/default-rules/*`: committed offline public JVM rule pack.
+++- `.ai-governance/sonar/config.example.json`: placeholder-only internal config template.
+++- `.skills/sonar-quality-guard/SKILL.md`: local skill workflow for Sonar-aware JVM coding.
+++- `.agents/*.md`: sync, remediation, and vibe coding agent workflows.
+++- `.github/copilot-instructions.md`: VS Code Copilot repository instructions.
+++- `docs/*.md`: user guide and governance architecture.
+++- `tests/test_sonar_export_rules.py`: stdlib tests for export, normalization, fallback, redaction, pagination, summaries, and validation.
+++- `tests/fixtures/sonar/*`: public, internal, and issue fixtures.
+++
+++## Task 1: Atomic Gate Setup
+++
+++**Files:**
+++- Create: `tasks/SONAR-GOV-001.md`
+++- Create: `docs/superpowers/plans/2026-06-14-sonar-governance.md`
+++
+++- [ ] **Step 1: Write the atomic task wrapper**
+++
+++Include exact closure, explicit non-closure, follow-up IDs, allowed files, verification commands, and evidence path.
+++
+++- [ ] **Step 2: Verify the task wrapper**
+++
+++Run: `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/SONAR-GOV-001.md`
+++
+++Expected: `Atomic task check PASS`.
+++
+++- [ ] **Step 3: Initialize evidence**
+++
+++Run: `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py init SONAR-GOV-001 --task-file tasks/SONAR-GOV-001.md --allowlist AGENTS.md --allowlist SonarSkillgoal.md --allowlist tasks/SONAR-GOV-001.md --allowlist docs/superpowers/plans/2026-06-14-sonar-governance.md --allowlist scripts/** --allowlist .ai-governance/sonar/** --allowlist .skills/sonar-quality-guard/SKILL.md --allowlist .agents/** --allowlist .github/copilot-instructions.md --allowlist docs/vscode-copilot-sonar-guide.md --allowlist docs/sonar-agent-governance.md --allowlist tests/**`
+++
+++Expected: evidence initialized under `artifacts/SONAR-GOV-001/`.
+++
+++## Task 2: Tests and Fixtures First
+++
+++**Files:**
+++- Create: `tests/test_sonar_export_rules.py`
+++- Create: `tests/fixtures/sonar/internal_qualityprofiles_search.json`
+++- Create: `tests/fixtures/sonar/internal_rules_search_java.json`
+++- Create: `tests/fixtures/sonar/public_jvm_rules_snapshot.json`
+++- Create: `tests/fixtures/sonar/internal_issues_search.json`
+++- Create: `tests/fixtures/sonar/baseline_issues.json`
+++- Create: `tests/fixtures/sonar/latest_issues.json`
+++
+++- [ ] **Step 1: Write tests before implementation**
+++
+++Cover public default load, internal fixture normalization, auto fallback, auto internal selection, JVM language filtering, language key overrides, token redaction, pagination, Markdown generation, and validation failure.
+++
+++- [ ] **Step 2: Verify RED**
+++
+++Run: `python3 -m unittest discover -s tests -v`
+++
+++Expected: failure because scripts do not exist yet.
+++
+++## Task 3: Export Script
+++
+++**Files:**
+++- Create: `scripts/sonar_export_rules.py`
+++
+++- [ ] **Step 1: Implement minimal production code to satisfy tests**
+++
+++Implement argparse subcommands: `export`, `refresh-public`, `import-public-snapshot`, `summarize`, and `validate`.
+++
+++- [ ] **Step 2: Run tests**
+++
+++Run: `python3 -m unittest discover -s tests -v`
+++
+++Expected: pass.
+++
+++- [ ] **Step 3: Run public export smoke**
+++
+++Run: `python3 scripts/sonar_export_rules.py export --source public --languages java,kotlin,groovy,scala --out-dir .ai-governance/sonar/rules --default-rules-dir .ai-governance/sonar/default-rules`
+++
+++Expected: writes raw, normalized, distilled, and evidence files.
+++
+++- [ ] **Step 4: Validate generated rules**
+++
+++Run: `python3 scripts/sonar_export_rules.py validate --rules-dir .ai-governance/sonar/rules`
+++
+++Expected: success.
+++
+++## Task 4: Helper Scripts
+++
+++**Files:**
+++- Create: `scripts/sonar_scan.sh`
+++- Create: `scripts/sonar_pull_issues.py`
+++- Create: `scripts/sonar_verify_no_new_issues.py`
+++
+++- [ ] **Step 1: Implement issue pull fixture and live modes**
+++
+++Support project key, severity, language, status filters, JSON output, Markdown output, pagination, and redaction.
+++
+++- [ ] **Step 2: Implement no-new-issues comparison**
+++
+++Fail on configured new severities with optional language filter and new-code-only mode.
+++
+++- [ ] **Step 3: Implement portable scan wrapper**
+++
+++Detect Maven, Gradle, or `sonar-scanner`; do not require a single build tool.
+++
+++- [ ] **Step 4: Run script checks**
+++
+++Run issue pull and no-new-issue commands from `tasks/SONAR-GOV-001.md`, plus `bash -n scripts/sonar_scan.sh`.
+++
+++Expected: commands pass with fixtures.
+++
+++## Task 5: Rules Pack, Skill, Agents, and Docs
+++
+++**Files:**
+++- Create: `.ai-governance/sonar/config.example.json`
+++- Create: `.ai-governance/sonar/default-rules/*`
+++- Create: `.skills/sonar-quality-guard/SKILL.md`
+++- Create: `.agents/sonar-rules-sync-agent.md`
+++- Create: `.agents/sonar-remediation-agent.md`
+++- Create: `.agents/sonar-vibe-coding-agent.md`
+++- Create: `.github/copilot-instructions.md`
+++- Create: `docs/vscode-copilot-sonar-guide.md`
+++- Create: `docs/sonar-agent-governance.md`
+++- Modify: `AGENTS.md`
+++
+++- [ ] **Step 1: Generate committed public default rules**
+++
+++Use fixture snapshot import or direct public export to create default raw, normalized, metadata, and summary files covering Java, Kotlin, Groovy, and Scala.
+++
+++- [ ] **Step 2: Write skill and agent workflows**
+++
+++Include public versus internal precedence, JVM scope, confidentiality, safe remediation, and verification commands.
+++
+++- [ ] **Step 3: Write Copilot and governance docs**
+++
+++Include setup, internal sync, public refresh/import, Copilot Chat, Agent mode, Codex CLI, scan, remediation, verification, security, troubleshooting, and language-specific prompts.
+++
+++- [ ] **Step 4: Update repo instructions**
+++
+++Record Python verification commands and Sonar governance workflow in `AGENTS.md`.
+++
+++## Task 6: Evidence and Final Gate
+++
+++**Files:**
+++- Create: `.ai-governance/sonar/evidence/implementation-report.md`
+++- Modify: `artifacts/SONAR-GOV-001/**`
+++
+++- [ ] **Step 1: Run evidence-wrapped checks**
+++
+++Run lint/smoke checks and tests through `evidence_gate.py run`.
+++
+++- [ ] **Step 2: Write implementation report**
+++
+++Include files created, commands run, tests run, sample public export output, sample internal fixture normalization output, counts by language and severity, limitations, and CI next steps.
+++
+++- [ ] **Step 3: Finalize and validate evidence**
+++
+++Run: `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py finalize SONAR-GOV-001 --status PASS`
+++
+++Then run: `python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-GOV-001`
+++
+++Expected: `Task Gate PASS`.
++diff --git a/scripts/sonar_export_rules.py b/scripts/sonar_export_rules.py
++new file mode 100644
++index 0000000..9911fa8
++--- /dev/null
+++++ b/scripts/sonar_export_rules.py
++@@ -0,0 +1,739 @@
+++#!/usr/bin/env python3
+++"""Export, normalize, summarize, and validate local Sonar JVM rules.
+++
+++This script is intentionally stdlib-only so the governance package can run in
+++new repositories before a Python dependency manager exists.
+++"""
+++
+++from __future__ import annotations
+++
+++import argparse
+++import base64
+++from collections import Counter, defaultdict
+++from datetime import datetime, timezone
+++import json
+++import logging
+++import os
+++from pathlib import Path
+++import shutil
+++import ssl
+++import sys
+++from typing import Any
+++from urllib import error, parse, request
+++
+++
+++DEFAULT_LANGUAGES = ["java", "kotlin", "groovy", "scala"]
+++DEFAULT_LANGUAGE_KEYS = {
+++    "java": "java",
+++    "kotlin": "kotlin",
+++    "groovy": "grvy",
+++    "scala": "scala",
+++}
+++DEFAULT_RULES_DIR = Path(".ai-governance/sonar/default-rules")
+++DEFAULT_OUTPUT_DIR = Path(".ai-governance/sonar/rules")
+++PAGE_SIZE = 500
+++
+++
+++class ExportConfig:
+++    def __init__(
+++        self,
+++        source: str = "auto",
+++        languages: list[str] | None = None,
+++        output_dir: str | Path = DEFAULT_OUTPUT_DIR,
+++        default_rules_dir: str | Path = DEFAULT_RULES_DIR,
+++        sonar_url: str | None = None,
+++        token: str | None = None,
+++        project_key: str | None = None,
+++        profile_keys: list[str] | None = None,
+++        allow_fallback: bool = True,
+++        language_key_by_name: dict[str, str] | None = None,
+++        commands_run: list[str] | None = None,
+++    ) -> None:
+++        self.source = source
+++        self.languages = languages or list(DEFAULT_LANGUAGES)
+++        self.output_dir = Path(output_dir)
+++        self.default_rules_dir = Path(default_rules_dir)
+++        self.sonar_url = sonar_url
+++        self.token = token
+++        self.project_key = project_key
+++        self.profile_keys = profile_keys or []
+++        self.allow_fallback = allow_fallback
+++        self.language_key_by_name = dict(DEFAULT_LANGUAGE_KEYS)
+++        if language_key_by_name:
+++            self.language_key_by_name.update(language_key_by_name)
+++        self.commands_run = commands_run or []
+++
+++
+++class SonarApiClient:
+++    def __init__(self, sonar_url: str, token: str, timeout: int = 30) -> None:
+++        self.sonar_url = sonar_url.rstrip("/")
+++        self.timeout = timeout
+++        token_bytes = f"{token}:".encode("utf-8")
+++        self.authorization = "Basic " + base64.b64encode(token_bytes).decode("ascii")
+++
+++    def get_json(self, path: str, params: dict[str, Any]) -> dict[str, Any]:
+++        query = parse.urlencode({key: value for key, value in params.items() if value not in (None, "")})
+++        url = f"{self.sonar_url}{path}"
+++        if query:
+++            url = f"{url}?{query}"
+++        req = request.Request(url, headers={"Authorization": self.authorization, "Accept": "application/json"})
+++        try:
+++            with request.urlopen(req, timeout=self.timeout) as response:
+++                body = response.read().decode("utf-8")
+++        except error.HTTPError as exc:
+++            raise RuntimeError(f"SonarQube API returned HTTP {exc.code} for {path}") from exc
+++        except error.URLError as exc:
+++            reason = getattr(exc, "reason", exc)
+++            raise RuntimeError(f"SonarQube API connection failed for {path}: {reason}") from exc
+++        except ssl.SSLError as exc:
+++            raise RuntimeError(f"SonarQube API TLS failure for {path}: {exc}") from exc
+++        return json.loads(body)
+++
+++
+++def now_iso() -> str:
+++    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+++
+++
+++def read_json(path: str | Path) -> Any:
+++    return json.loads(Path(path).read_text(encoding="utf-8"))
+++
+++
+++def write_json(path: str | Path, value: Any) -> None:
+++    target = Path(path)
+++    target.parent.mkdir(parents=True, exist_ok=True)
+++    target.write_text(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+++
+++
+++def write_text(path: str | Path, value: str) -> None:
+++    target = Path(path)
+++    target.parent.mkdir(parents=True, exist_ok=True)
+++    target.write_text(value, encoding="utf-8")
+++
+++
+++def parse_languages(value: str | list[str] | None) -> list[str]:
+++    if value is None:
+++        return list(DEFAULT_LANGUAGES)
+++    if isinstance(value, list):
+++        parts = value
+++    else:
+++        parts = value.split(",")
+++    result = [part.strip().lower() for part in parts if part and part.strip()]
+++    return result or list(DEFAULT_LANGUAGES)
+++
+++
+++def parse_profile_keys(values: list[str] | None) -> list[str]:
+++    keys: list[str] = []
+++    for value in values or []:
+++        keys.extend(part.strip() for part in value.split(",") if part.strip())
+++    return keys
+++
+++
+++def redact_text(text: str, secrets: list[str] | tuple[str, ...]) -> str:
+++    redacted = text
+++    for secret in secrets:
+++        if secret:
+++            redacted = redacted.replace(secret, "[REDACTED]")
+++    return redacted
+++
+++
+++def redact_internal_url(url: str | None) -> str:
+++    if not url:
+++        return ""
+++    parsed = parse.urlparse(url)
+++    host = parsed.hostname or ""
+++    if "sonarsource.com" in host or "sonarcloud.io" in host:
+++        return "public"
+++    return "redacted-internal"
+++
+++
+++def language_key_reverse(language_key_by_name: dict[str, str]) -> dict[str, str]:
+++    reverse = {value: key for key, value in language_key_by_name.items()}
+++    for language in language_key_by_name:
+++        reverse.setdefault(language, language)
+++    return reverse
+++
+++
+++def canonical_language(raw_rule: dict[str, Any], language_key_by_name: dict[str, str]) -> str:
+++    raw_language = raw_rule.get("language") or raw_rule.get("lang")
+++    if not raw_language and ":" in str(raw_rule.get("key", "")):
+++        raw_language = str(raw_rule["key"]).split(":", 1)[0]
+++    raw_language = str(raw_language or "").lower()
+++    reverse = language_key_reverse(language_key_by_name)
+++    return reverse.get(raw_language, raw_language)
+++
+++
+++def normalize_params(raw: Any) -> dict[str, Any]:
+++    if isinstance(raw, dict):
+++        return raw
+++    if isinstance(raw, list):
+++        result: dict[str, Any] = {}
+++        for item in raw:
+++            if isinstance(item, dict) and item.get("key"):
+++                result[str(item["key"])] = item.get("value", item.get("defaultValue"))
+++        return result
+++    return {}
+++
+++
+++def description_for(raw_rule: dict[str, Any]) -> str:
+++    for key in ("agent_summary", "mdDesc", "htmlDesc", "description"):
+++        value = raw_rule.get(key)
+++        if isinstance(value, str) and value.strip():
+++            return " ".join(value.replace("\n", " ").split())
+++    return f"Follow Sonar rule {raw_rule.get('key', '')}: {raw_rule.get('name', '')}."
+++
+++
+++def normalize_rules(
+++    raw_rules: list[dict[str, Any]],
+++    source_type: str,
+++    languages: list[str],
+++    language_key_by_name: dict[str, str] | None = None,
+++    sonar_url: str | None = None,
+++    project_key: str | None = None,
+++    profile_key: str | None = None,
+++) -> dict[str, Any]:
+++    keys = dict(DEFAULT_LANGUAGE_KEYS)
+++    if language_key_by_name:
+++        keys.update(language_key_by_name)
+++    requested = set(parse_languages(languages))
+++    normalized_rules: list[dict[str, Any]] = []
+++
+++    for raw_rule in raw_rules:
+++        language = canonical_language(raw_rule, keys)
+++        if requested and language not in requested:
+++            continue
+++        severity = str(raw_rule.get("severity") or "INFO").upper()
+++        rule_key = str(raw_rule.get("key") or "")
+++        name = str(raw_rule.get("name") or rule_key)
+++        summary = description_for(raw_rule)
+++        normalized_rules.append(
+++            {
+++                "key": rule_key,
+++                "language": language,
+++                "name": name,
+++                "severity": severity,
+++                "type": str(raw_rule.get("type") or "CODE_SMELL").upper(),
+++                "tags": list(raw_rule.get("tags") or []),
+++                "params": normalize_params(raw_rule.get("params")),
+++                "active": bool(raw_rule.get("active", True)),
+++                "agent_summary": str(raw_rule.get("agent_summary") or summary[:280]),
+++                "bad_pattern": str(raw_rule.get("bad_pattern") or f"Code that violates {rule_key}: {name}."),
+++                "good_pattern": str(raw_rule.get("good_pattern") or f"Code that satisfies {rule_key} while preserving behavior."),
+++                "fix_strategy": str(
+++                    raw_rule.get("fix_strategy")
+++                    or "Make the smallest semantic-preserving change and run relevant verification."
+++                ),
+++                "false_positive_note": str(
+++                    raw_rule.get("false_positive_note")
+++                    or "Do not fix blindly when the rule conflicts with verified business behavior."
+++                ),
+++                "must_fix_for_new_code": bool(raw_rule.get("must_fix_for_new_code", severity in {"BLOCKER", "CRITICAL", "MAJOR"})),
+++            }
+++        )
+++
+++    normalized_rules.sort(key=lambda item: (item["language"], item["key"]))
+++    return {
+++        "source": {
+++            "source_type": source_type,
+++            "sonar_url": "public" if source_type == "public-default" else redact_internal_url(sonar_url),
+++            "project_key": project_key,
+++            "profile_key": profile_key,
+++            "language": ",".join(parse_languages(languages)),
+++            "synced_at": now_iso(),
+++        },
+++        "rules": normalized_rules,
+++    }
+++
+++
+++def grouped_rules(normalized: dict[str, Any], field: str) -> dict[str, list[dict[str, Any]]]:
+++    groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+++    for rule in normalized.get("rules", []):
+++        groups[str(rule.get(field, "unknown"))].append(rule)
+++    return {key: values for key, values in sorted(groups.items())}
+++
+++
+++def counts_by_field(normalized: dict[str, Any], field: str) -> dict[str, int]:
+++    return dict(sorted(Counter(str(rule.get(field, "unknown")) for rule in normalized.get("rules", [])).items()))
+++
+++
+++def render_rules_summary(normalized: dict[str, Any]) -> str:
+++    lines = [
+++        "# Sonar Rules Summary",
+++        "",
+++        f"Source: `{normalized.get('source', {}).get('source_type', 'unknown')}`",
+++        "",
+++    ]
+++    for language, rules in grouped_rules(normalized, "language").items():
+++        lines.extend([f"## {language.title()}", ""])
+++        for rule in rules:
+++            lines.extend(
+++                [
+++                    f"### {rule['key']} - {rule['name']}",
+++                    "",
+++                    f"- Severity: `{rule['severity']}`",
+++                    f"- Type: `{rule['type']}`",
+++                    f"- Summary: {rule['agent_summary']}",
+++                    f"- Avoid: {rule['bad_pattern']}",
+++                    f"- Prefer: {rule['good_pattern']}",
+++                    f"- Fix strategy: {rule['fix_strategy']}",
+++                    f"- False positive note: {rule['false_positive_note']}",
+++                    "",
+++                ]
+++            )
+++    return "\n".join(lines).rstrip() + "\n"
+++
+++
+++def render_high_risk_rules(normalized: dict[str, Any]) -> str:
+++    high = [rule for rule in normalized.get("rules", []) if rule.get("severity") in {"BLOCKER", "CRITICAL", "MAJOR"}]
+++    lines = ["# High-Risk Sonar Rules", ""]
+++    for rule in high:
+++        lines.append(f"- `{rule['key']}` [{rule['language']}/{rule['severity']}]: {rule['agent_summary']}")
+++    if not high:
+++        lines.append("No high-risk rules are present in this rule pack.")
+++    return "\n".join(lines) + "\n"
+++
+++
+++def render_fix_patterns(normalized: dict[str, Any]) -> str:
+++    lines = ["# Sonar Fix Patterns", ""]
+++    for language, rules in grouped_rules(normalized, "language").items():
+++        lines.extend([f"## {language.title()}", ""])
+++        for rule in rules:
+++            lines.append(f"- `{rule['key']}`: {rule['fix_strategy']}")
+++        lines.append("")
+++    return "\n".join(lines).rstrip() + "\n"
+++
+++
+++def write_rule_outputs(
+++    normalized: dict[str, Any],
+++    raw_payload: dict[str, Any],
+++    out_dir: Path,
+++    source_type: str,
+++    sync_mode: str,
+++    warnings: list[str] | None = None,
+++    fallback_used: bool = False,
+++    fallback_reason: str = "",
+++    commands_run: list[str] | None = None,
+++    profile_keys_used: list[str] | None = None,
+++) -> dict[str, Any]:
+++    raw_name = "internal.raw.json" if source_type == "internal" else "public-default.raw.json"
+++    write_json(out_dir / "raw" / raw_name, raw_payload)
+++    write_json(out_dir / "normalized" / "active-rules.json", normalized)
+++    write_json(out_dir / "normalized" / "active-rules.by-language.json", grouped_rules(normalized, "language"))
+++    write_json(out_dir / "normalized" / "active-rules.by-severity.json", grouped_rules(normalized, "severity"))
+++    write_text(out_dir / "distilled" / "sonar-rules-summary.md", render_rules_summary(normalized))
+++    write_text(out_dir / "distilled" / "high-risk-rules.md", render_high_risk_rules(normalized))
+++    write_text(out_dir / "distilled" / "sonar-fix-patterns.md", render_fix_patterns(normalized))
+++
+++    report = {
+++        "source_type": source_type,
+++        "sync_mode": sync_mode,
+++        "languages_requested": parse_languages(normalized.get("source", {}).get("language", "")),
+++        "languages_resolved": sorted(counts_by_field(normalized, "language")),
+++        "rule_counts_by_language": counts_by_field(normalized, "language"),
+++        "rule_counts_by_severity": counts_by_field(normalized, "severity"),
+++        "profile_keys_used": profile_keys_used or [],
+++        "fallback": {"used": fallback_used, "reason": fallback_reason},
+++        "warnings": warnings or [],
+++        "timestamp": now_iso(),
+++        "commands_run": commands_run or [],
+++        "secrets_redacted": True,
+++    }
+++    write_json(out_dir / "evidence" / "sync-report.json", report)
+++    write_text(out_dir / "evidence" / "sync-report.md", render_sync_report(report))
+++    return report
+++
+++
+++def render_sync_report(report: dict[str, Any]) -> str:
+++    lines = [
+++        "# Sonar Rules Sync Report",
+++        "",
+++        f"- Source type: `{report['source_type']}`",
+++        f"- Sync mode: `{report['sync_mode']}`",
+++        f"- Languages requested: `{', '.join(report['languages_requested'])}`",
+++        f"- Languages resolved: `{', '.join(report['languages_resolved'])}`",
+++        f"- Profile keys used: `{', '.join(report['profile_keys_used']) or 'None'}`",
+++        f"- Fallback used: `{report['fallback']['used']}`",
+++        f"- Fallback reason: {report['fallback']['reason'] or 'None'}",
+++        f"- Timestamp: `{report['timestamp']}`",
+++        "",
+++        "## Rule Counts By Language",
+++        "",
+++    ]
+++    for key, value in report["rule_counts_by_language"].items():
+++        lines.append(f"- `{key}`: {value}")
+++    lines.extend(["", "## Rule Counts By Severity", ""])
+++    for key, value in report["rule_counts_by_severity"].items():
+++        lines.append(f"- `{key}`: {value}")
+++    lines.extend(["", "## Warnings", ""])
+++    for warning in report.get("warnings", []):
+++        lines.append(f"- {warning}")
+++    if not report.get("warnings"):
+++        lines.append("- None")
+++    lines.extend(["", "## Commands Run", ""])
+++    for command in report.get("commands_run", []):
+++        lines.append(f"- `{command}`")
+++    if not report.get("commands_run"):
+++        lines.append("- None recorded")
+++    lines.append("")
+++    return "\n".join(lines)
+++
+++
+++def load_default_rules(default_rules_dir: Path, languages: list[str]) -> tuple[dict[str, Any], dict[str, Any]]:
+++    normalized_path = default_rules_dir / "public-jvm-rules.normalized.json"
+++    raw_path = default_rules_dir / "public-jvm-rules.raw.json"
+++    if normalized_path.exists():
+++        normalized = read_json(normalized_path)
+++        raw_payload = read_json(raw_path) if raw_path.exists() else {"rules": normalized.get("rules", [])}
+++    elif raw_path.exists():
+++        raw_payload = read_json(raw_path)
+++        normalized = normalize_rules(raw_payload.get("rules", []), "public-default", languages)
+++    else:
+++        raise RuntimeError(f"No public default rules found in {default_rules_dir}")
+++    if languages:
+++        normalized = normalize_rules(normalized.get("rules", []), "public-default", languages)
+++    return normalized, raw_payload
+++
+++
+++def import_public_snapshot(input_path: Path, out_dir: Path, languages: list[str] | None = None) -> dict[str, Any]:
+++    snapshot = read_json(input_path)
+++    selected_languages = parse_languages(languages or snapshot.get("languages") or DEFAULT_LANGUAGES)
+++    normalized = normalize_rules(snapshot.get("rules", []), "public-default", selected_languages)
+++    out_dir.mkdir(parents=True, exist_ok=True)
+++    write_json(out_dir / "public-jvm-rules.raw.json", snapshot)
+++    write_json(out_dir / "public-jvm-rules.normalized.json", normalized)
+++    write_text(out_dir / "public-jvm-rules.summary.md", render_rules_summary(normalized))
+++    metadata = {
+++        "source": snapshot.get("source", "prepared-public-sonar-jvm-snapshot"),
+++        "generated_at": now_iso(),
+++        "languages": sorted(counts_by_field(normalized, "language")),
+++        "rule_count": len(normalized["rules"]),
+++        "counts_by_language": counts_by_field(normalized, "language"),
+++        "counts_by_severity": counts_by_field(normalized, "severity"),
+++        "normal_development_requires_public_internet": False,
+++    }
+++    write_json(out_dir / "metadata.json", metadata)
+++    return metadata
+++
+++
+++def fetch_paginated(fetch_page: Any, item_key: str, page_size: int = PAGE_SIZE) -> list[dict[str, Any]]:
+++    page = 1
+++    items: list[dict[str, Any]] = []
+++    while True:
+++        payload = fetch_page(page, page_size)
+++        page_items = list(payload.get(item_key, []))
+++        items.extend(page_items)
+++        paging = payload.get("paging") or {}
+++        total = int(paging.get("total", len(items)))
+++        current_page_size = int(paging.get("pageSize", page_size))
+++        if len(items) >= total or not page_items:
+++            break
+++        page += 1
+++        if current_page_size <= 0:
+++            break
+++    return items
+++
+++
+++def resolve_profile_keys(client: Any, config: ExportConfig) -> tuple[list[str], dict[str, str], list[str]]:
+++    warnings: list[str] = []
+++    profile_by_language: dict[str, str] = {}
+++    if config.profile_keys:
+++        return config.profile_keys, profile_by_language, warnings
+++    if not config.project_key:
+++        warnings.append("No project key provided; internal export will query language rules without project profile activation.")
+++        return [], profile_by_language, warnings
+++
+++    payload = client.get_json("/api/qualityprofiles/search", {"project": config.project_key})
+++    for profile in payload.get("profiles", []):
+++        language = canonical_language(profile, config.language_key_by_name)
+++        if language in config.languages and profile.get("key"):
+++            profile_by_language[language] = str(profile["key"])
+++    return list(profile_by_language.values()), profile_by_language, warnings
+++
+++
+++def export_internal_rules(config: ExportConfig, client: Any | None = None) -> dict[str, Any]:
+++    if not config.sonar_url or not config.token:
+++        raise RuntimeError("Internal SonarQube export requires sonar URL and token environment variable.")
+++    client = client or SonarApiClient(config.sonar_url, config.token)
+++    profile_keys_used, profile_by_language, warnings = resolve_profile_keys(client, config)
+++    raw_rules: list[dict[str, Any]] = []
+++
+++    for language in config.languages:
+++        language_key = config.language_key_by_name.get(language, language)
+++        profile_keys = [profile_by_language[language]] if language in profile_by_language else config.profile_keys
+++        if not profile_keys:
+++            profile_keys = [None]
+++        for profile_key in profile_keys:
+++            def fetch_page(page: int, page_size: int, lang_key: str = language_key, qprofile: str | None = profile_key) -> dict[str, Any]:
+++                params = {
+++                    "languages": lang_key,
+++                    "activation": "true" if qprofile else None,
+++                    "qprofile": qprofile,
+++                    "p": page,
+++                    "ps": page_size,
+++                }
+++                return client.get_json("/api/rules/search", params)
+++
+++            raw_rules.extend(fetch_paginated(fetch_page, "rules", PAGE_SIZE))
+++
+++    normalized = normalize_rules(
+++        raw_rules,
+++        "internal",
+++        config.languages,
+++        config.language_key_by_name,
+++        sonar_url=config.sonar_url,
+++        project_key=config.project_key,
+++        profile_key=",".join(profile_keys_used) if profile_keys_used else None,
+++    )
+++    if not normalized["rules"]:
+++        raise RuntimeError("Internal SonarQube export returned no usable rules.")
+++    return write_rule_outputs(
+++        normalized,
+++        {"rules": raw_rules},
+++        config.output_dir,
+++        "internal",
+++        config.source,
+++        warnings=warnings,
+++        profile_keys_used=profile_keys_used,
+++        commands_run=config.commands_run,
+++    )
+++
+++
+++def export_public_rules(
+++    config: ExportConfig,
+++    fallback_used: bool = False,
+++    fallback_reason: str = "",
+++    warnings: list[str] | None = None,
+++) -> dict[str, Any]:
+++    normalized, raw_payload = load_default_rules(config.default_rules_dir, config.languages)
+++    if not normalized["rules"]:
+++        raise RuntimeError("Public default rule pack contains no usable rules.")
+++    return write_rule_outputs(
+++        normalized,
+++        raw_payload,
+++        config.output_dir,
+++        "public-default",
+++        config.source,
+++        warnings=warnings,
+++        fallback_used=fallback_used,
+++        fallback_reason=fallback_reason,
+++        commands_run=config.commands_run,
+++    )
+++
+++
+++def internal_config_complete(config: ExportConfig) -> bool:
+++    return bool(config.sonar_url and config.token and (config.project_key or config.profile_keys))
+++
+++
+++def export_rules(config: ExportConfig, client: Any | None = None) -> dict[str, Any]:
+++    if config.source == "public":
+++        return export_public_rules(config)
+++    if config.source == "internal":
+++        return export_internal_rules(config, client=client)
+++    if config.source != "auto":
+++        raise RuntimeError(f"Unsupported source: {config.source}")
+++
+++    if internal_config_complete(config):
+++        try:
+++            return export_internal_rules(config, client=client)
+++        except Exception as exc:
+++            if not config.allow_fallback:
+++                raise
+++            return export_public_rules(
+++                config,
+++                fallback_used=True,
+++                fallback_reason=f"Internal sync unavailable: {exc}",
+++                warnings=["Internal sync failed; public default fallback was used."],
+++            )
+++    if config.allow_fallback:
+++        return export_public_rules(
+++            config,
+++            fallback_used=True,
+++            fallback_reason="Internal SonarQube configuration is incomplete.",
+++            warnings=["Internal configuration is incomplete; public default fallback was used."],
+++        )
+++    raise RuntimeError("Auto mode requires complete internal configuration when fallback is disabled.")
+++
+++
+++def validate_rules_dir(rules_dir: Path) -> list[str]:
+++    errors: list[str] = []
+++    active_path = rules_dir / "normalized" / "active-rules.json"
+++    if not active_path.exists():
+++        return [f"Missing {active_path}"]
+++    try:
+++        active = read_json(active_path)
+++    except json.JSONDecodeError as exc:
+++        return [f"Invalid JSON in {active_path}: {exc}"]
+++    rules = active.get("rules", [])
+++    if not rules:
+++        errors.append("No usable rules found.")
+++    for index, rule in enumerate(rules):
+++        for field in ("key", "language", "name", "severity"):
+++            if not rule.get(field):
+++                errors.append(f"Rule at index {index} is missing `{field}`.")
+++    return errors
+++
+++
+++def summarize_rules_dir(rules_dir: Path) -> None:
+++    active = read_json(rules_dir / "normalized" / "active-rules.json")
+++    write_text(rules_dir / "distilled" / "sonar-rules-summary.md", render_rules_summary(active))
+++    write_text(rules_dir / "distilled" / "high-risk-rules.md", render_high_risk_rules(active))
+++    write_text(rules_dir / "distilled" / "sonar-fix-patterns.md", render_fix_patterns(active))
+++
+++
+++def load_config(path: Path | None) -> dict[str, Any]:
+++    if not path:
+++        return {}
+++    return read_json(path)
+++
+++
+++def config_from_args(args: argparse.Namespace) -> ExportConfig:
+++    file_config = load_config(Path(args.config)) if getattr(args, "config", None) else {}
+++    internal = file_config.get("internal", {})
+++    source = args.source or file_config.get("mode", "auto")
+++    languages = parse_languages(args.languages or file_config.get("languages"))
+++    output_dir = args.out_dir or file_config.get("output_dir") or DEFAULT_OUTPUT_DIR
+++    default_rules_dir = args.default_rules_dir or file_config.get("public_default_rules_dir") or DEFAULT_RULES_DIR
+++
+++    sonar_url = args.sonar_url
+++    if not sonar_url and internal.get("sonar_url_env"):
+++        sonar_url = os.environ.get(str(internal["sonar_url_env"]))
+++    token_env = args.token_env or internal.get("token_env")
+++    token = os.environ.get(str(token_env)) if token_env else None
+++    project_key = args.project_key
+++    if not project_key and internal.get("project_key_env"):
+++        project_key = os.environ.get(str(internal["project_key_env"]))
+++    profile_keys = parse_profile_keys(args.profile_key) or list(internal.get("profile_keys") or [])
+++
+++    if args.allow_fallback:
+++        allow_fallback = True
+++    elif args.no_fallback:
+++        allow_fallback = False
+++    else:
+++        allow_fallback = bool(internal.get("allow_fallback_to_public_default", True))
+++
+++    language_key_by_name = dict(file_config.get("language_key_overrides") or DEFAULT_LANGUAGE_KEYS)
+++    return ExportConfig(
+++        source=source,
+++        languages=languages,
+++        output_dir=output_dir,
+++        default_rules_dir=default_rules_dir,
+++        sonar_url=sonar_url,
+++        token=token,
+++        project_key=project_key,
+++        profile_keys=profile_keys,
+++        allow_fallback=allow_fallback,
+++        language_key_by_name=language_key_by_name,
+++    )
+++
+++
+++def add_common_args(parser: argparse.ArgumentParser) -> None:
+++    parser.add_argument("--source", choices=("public", "internal", "auto"))
+++    parser.add_argument("--sonar-url")
+++    parser.add_argument("--token-env")
+++    parser.add_argument("--project-key")
+++    parser.add_argument("--profile-key", action="append")
+++    parser.add_argument("--languages")
+++    parser.add_argument("--config")
+++    parser.add_argument("--out-dir")
+++    parser.add_argument("--default-rules-dir")
+++    parser.add_argument("--allow-fallback", action="store_true")
+++    parser.add_argument("--no-fallback", action="store_true")
+++    parser.add_argument("--log-level", default="WARNING")
+++
+++
+++def cmd_export(args: argparse.Namespace) -> int:
+++    config = config_from_args(args)
+++    invocation = "python scripts/sonar_export_rules.py " + " ".join(sys.argv[1:])
+++    invocation = redact_text(invocation, [config.token or "", config.sonar_url or ""])
+++    config.commands_run = [invocation]
+++    try:
+++        export_rules(config)
+++    except Exception as exc:
+++        logging.error("%s", redact_text(str(exc), [config.token or ""]))
+++        return 1
+++    return 0
+++
+++
+++def cmd_import_public_snapshot(args: argparse.Namespace) -> int:
+++    try:
+++        import_public_snapshot(Path(args.input), Path(args.out_dir), parse_languages(args.languages))
+++    except Exception as exc:
+++        logging.error("%s", exc)
+++        return 1
+++    return 0
+++
+++
+++def cmd_refresh_public(args: argparse.Namespace) -> int:
+++    out_dir = Path(args.out_dir or DEFAULT_RULES_DIR)
+++    input_path = Path(args.input) if args.input else out_dir / "public-jvm-rules.raw.json"
+++    if not input_path.exists():
+++        logging.error(
+++            "Live public rule download is not implemented; provide --input or run import-public-snapshot with a prepared snapshot."
+++        )
+++        return 1
+++    return cmd_import_public_snapshot(
+++        argparse.Namespace(input=str(input_path), out_dir=str(out_dir), languages=args.languages)
+++    )
+++
+++
+++def cmd_summarize(args: argparse.Namespace) -> int:
+++    try:
+++        summarize_rules_dir(Path(args.rules_dir))
+++    except Exception as exc:
+++        logging.error("%s", exc)
+++        return 1
+++    return 0
+++
+++
+++def cmd_validate(args: argparse.Namespace) -> int:
+++    errors = validate_rules_dir(Path(args.rules_dir))
+++    if errors:
+++        for item in errors:
+++            print(item, file=sys.stderr)
+++        return 1
+++    print("Sonar rules validation PASS")
+++    return 0
+++
+++
+++def build_parser() -> argparse.ArgumentParser:
+++    parser = argparse.ArgumentParser(description="Export and normalize local Sonar JVM rules")
+++    sub = parser.add_subparsers(dest="command", required=True)
+++
+++    export = sub.add_parser("export", help="export public, internal, or auto-selected rules")
+++    add_common_args(export)
+++    export.set_defaults(func=cmd_export)
+++
+++    refresh = sub.add_parser("refresh-public", help="refresh public default rules from a prepared snapshot")
+++    refresh.add_argument("--input")
+++    refresh.add_argument("--out-dir", default=str(DEFAULT_RULES_DIR))
+++    refresh.add_argument("--languages")
+++    refresh.add_argument("--log-level", default="WARNING")
+++    refresh.set_defaults(func=cmd_refresh_public)
+++
+++    importer = sub.add_parser("import-public-snapshot", help="import a prepared public Sonar rules snapshot")
+++    importer.add_argument("--input", required=True)
+++    importer.add_argument("--out-dir", required=True)
+++    importer.add_argument("--languages")
+++    importer.add_argument("--log-level", default="WARNING")
+++    importer.set_defaults(func=cmd_import_public_snapshot)
+++
+++    summarize = sub.add_parser("summarize", help="regenerate distilled Markdown summaries")
+++    summarize.add_argument("--rules-dir", required=True)
+++    summarize.add_argument("--log-level", default="WARNING")
+++    summarize.set_defaults(func=cmd_summarize)
+++
+++    validate = sub.add_parser("validate", help="validate generated normalized rules")
+++    validate.add_argument("--rules-dir", required=True)
+++    validate.add_argument("--log-level", default="WARNING")
+++    validate.set_defaults(func=cmd_validate)
+++    return parser
+++
+++
+++def main(argv: list[str] | None = None) -> int:
+++    parser = build_parser()
+++    args = parser.parse_args(argv)
+++    logging.basicConfig(level=getattr(logging, str(getattr(args, "log_level", "WARNING")).upper(), logging.WARNING))
+++    return int(args.func(args))
+++
+++
+++if __name__ == "__main__":
+++    raise SystemExit(main())
++diff --git a/scripts/sonar_scan.sh b/scripts/sonar_scan.sh
++new file mode 100644
++index 0000000..b74e6d7
++--- /dev/null
+++++ b/scripts/sonar_scan.sh
++@@ -0,0 +1,53 @@
+++#!/usr/bin/env bash
+++set -euo pipefail
+++
+++usage() {
+++  cat <<'USAGE'
+++Usage: scripts/sonar_scan.sh [scanner args...]
+++
+++Runs local Sonar analysis when scanner configuration is available.
+++
+++Detection order:
+++  1. Maven wrapper or Maven project
+++  2. Gradle wrapper or Gradle project
+++  3. plain sonar-scanner
+++
+++Environment variables such as SONAR_HOST_URL, SONAR_TOKEN, and SONAR_PROJECT_KEY
+++are passed through to the selected scanner by the underlying tool.
+++USAGE
+++}
+++
+++if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+++  usage
+++  exit 0
+++fi
+++
+++if [[ -x ./mvnw ]]; then
+++  exec ./mvnw sonar:sonar "$@"
+++fi
+++
+++if [[ -f pom.xml ]] && command -v mvn >/dev/null 2>&1; then
+++  exec mvn sonar:sonar "$@"
+++fi
+++
+++if [[ -x ./gradlew ]]; then
+++  exec ./gradlew sonar "$@"
+++fi
+++
+++if [[ -f build.gradle || -f build.gradle.kts || -f settings.gradle || -f settings.gradle.kts ]] && command -v gradle >/dev/null 2>&1; then
+++  exec gradle sonar "$@"
+++fi
+++
+++if command -v sonar-scanner >/dev/null 2>&1; then
+++  exec sonar-scanner "$@"
+++fi
+++
+++cat >&2 <<'ERROR'
+++No supported Sonar scanner was found.
+++
+++Install or configure one of:
+++- Maven with sonar:sonar
+++- Gradle with the Sonar task
+++- sonar-scanner
+++ERROR
+++exit 127
++diff --git a/scripts/sonar_pull_issues.py b/scripts/sonar_pull_issues.py
++new file mode 100644
++index 0000000..26ce564
++--- /dev/null
+++++ b/scripts/sonar_pull_issues.py
++@@ -0,0 +1,159 @@
+++#!/usr/bin/env python3
+++"""Pull SonarQube issues to JSON and Markdown.
+++
+++Supports a fixture mode for local tests and a live mode for parameterized
+++internal SonarQube instances. Tokens are read from environment variables only.
+++"""
+++
+++from __future__ import annotations
+++
+++import argparse
+++from collections import Counter
+++import json
+++import os
+++from pathlib import Path
+++import sys
+++from typing import Any
+++
+++sys.path.insert(0, str(Path(__file__).resolve().parent))
+++from sonar_export_rules import SonarApiClient, fetch_paginated, read_json, redact_text, write_json, write_text
+++
+++
+++def split_csv(value: str | None) -> list[str]:
+++    if not value:
+++        return []
+++    return [part.strip() for part in value.split(",") if part.strip()]
+++
+++
+++def issue_language(issue: dict[str, Any]) -> str:
+++    if issue.get("language"):
+++        return str(issue["language"]).lower()
+++    rule = str(issue.get("rule", ""))
+++    if ":" in rule:
+++        return rule.split(":", 1)[0].lower()
+++    component = str(issue.get("component", "")).lower()
+++    if component.endswith(".kt"):
+++        return "kotlin"
+++    if component.endswith(".groovy"):
+++        return "groovy"
+++    if component.endswith(".scala"):
+++        return "scala"
+++    if component.endswith(".java"):
+++        return "java"
+++    return "unknown"
+++
+++
+++def filter_issues(
+++    issues: list[dict[str, Any]],
+++    severities: list[str],
+++    languages: list[str],
+++    statuses: list[str],
+++) -> list[dict[str, Any]]:
+++    severity_set = {item.upper() for item in severities}
+++    language_set = {item.lower() for item in languages}
+++    status_set = {item.upper() for item in statuses}
+++    result: list[dict[str, Any]] = []
+++    for issue in issues:
+++        language = issue_language(issue)
+++        if severity_set and str(issue.get("severity", "")).upper() not in severity_set:
+++            continue
+++        if language_set and language not in language_set:
+++            continue
+++        if status_set and str(issue.get("status", "")).upper() not in status_set:
+++            continue
+++        item = dict(issue)
+++        item["language"] = language
+++        result.append(item)
+++    return result
+++
+++
+++def render_markdown(issues: list[dict[str, Any]]) -> str:
+++    lines = ["# Sonar Issues", ""]
+++    lines.append(f"Total issues: {len(issues)}")
+++    lines.append("")
+++    severity_counts = Counter(str(issue.get("severity", "UNKNOWN")).upper() for issue in issues)
+++    language_counts = Counter(issue_language(issue) for issue in issues)
+++    lines.extend(["## Counts By Severity", ""])
+++    for key, value in sorted(severity_counts.items()):
+++        lines.append(f"- `{key}`: {value}")
+++    if not severity_counts:
+++        lines.append("- None")
+++    lines.extend(["", "## Counts By Language", ""])
+++    for key, value in sorted(language_counts.items()):
+++        lines.append(f"- `{key}`: {value}")
+++    if not language_counts:
+++        lines.append("- None")
+++    lines.extend(["", "## Issues", ""])
+++    for issue in issues:
+++        component = issue.get("component", "")
+++        line = issue.get("line", "")
+++        location = f"{component}:{line}" if line else str(component)
+++        lines.append(
+++            f"- `{issue.get('rule')}` [{issue_language(issue)}/{issue.get('severity')}]: "
+++            f"{issue.get('message', '')} ({location})"
+++        )
+++    if not issues:
+++        lines.append("- None")
+++    return "\n".join(lines) + "\n"
+++
+++
+++def pull_live_issues(args: argparse.Namespace) -> list[dict[str, Any]]:
+++    token_env = args.token_env
+++    token = os.environ.get(token_env or "")
+++    if not args.sonar_url or not token or not args.project_key:
+++        raise RuntimeError("Live issue pull requires --sonar-url, --token-env, and --project-key.")
+++    client = SonarApiClient(args.sonar_url, token)
+++
+++    def fetch_page(page: int, page_size: int) -> dict[str, Any]:
+++        params = {
+++            "componentKeys": args.project_key,
+++            "severities": args.severities,
+++            "languages": args.languages,
+++            "statuses": args.statuses,
+++            "p": page,
+++            "ps": page_size,
+++        }
+++        return client.get_json("/api/issues/search", params)
+++
+++    return fetch_paginated(fetch_page, "issues", args.page_size)
+++
+++
+++def main(argv: list[str] | None = None) -> int:
+++    parser = argparse.ArgumentParser(description="Pull SonarQube issues")
+++    parser.add_argument("--sonar-url")
+++    parser.add_argument("--token-env")
+++    parser.add_argument("--project-key")
+++    parser.add_argument("--severities")
+++    parser.add_argument("--languages")
+++    parser.add_argument("--statuses")
+++    parser.add_argument("--out", required=True)
+++    parser.add_argument("--markdown-out")
+++    parser.add_argument("--from-file")
+++    parser.add_argument("--page-size", type=int, default=500)
+++    args = parser.parse_args(argv)
+++
+++    try:
+++        if args.from_file:
+++            payload = read_json(args.from_file)
+++            issues = list(payload.get("issues", []))
+++        else:
+++            issues = pull_live_issues(args)
+++        filtered = filter_issues(
+++            issues,
+++            split_csv(args.severities),
+++            split_csv(args.languages),
+++            split_csv(args.statuses),
+++        )
+++        write_json(args.out, {"issues": filtered})
+++        if args.markdown_out:
+++            write_text(args.markdown_out, render_markdown(filtered))
+++        print(f"Wrote {len(filtered)} issue(s) to {args.out}")
+++        return 0
+++    except Exception as exc:
+++        token = os.environ.get(args.token_env or "")
+++        print(redact_text(str(exc), [token]), file=sys.stderr)
+++        return 1
+++
+++
+++if __name__ == "__main__":
+++    raise SystemExit(main())
++diff --git a/scripts/sonar_verify_no_new_issues.py b/scripts/sonar_verify_no_new_issues.py
++new file mode 100644
++index 0000000..2b45cec
++--- /dev/null
+++++ b/scripts/sonar_verify_no_new_issues.py
++@@ -0,0 +1,108 @@
+++#!/usr/bin/env python3
+++"""Verify that a latest Sonar issue snapshot adds no blocking issues."""
+++
+++from __future__ import annotations
+++
+++import argparse
+++import json
+++from pathlib import Path
+++import sys
+++from typing import Any
+++
+++
+++def read_issues(path: str | Path) -> list[dict[str, Any]]:
+++    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+++    return list(payload.get("issues", []))
+++
+++
+++def split_csv(value: str | None) -> list[str]:
+++    if not value:
+++        return []
+++    return [part.strip() for part in value.split(",") if part.strip()]
+++
+++
+++def issue_language(issue: dict[str, Any]) -> str:
+++    if issue.get("language"):
+++        return str(issue["language"]).lower()
+++    rule = str(issue.get("rule", ""))
+++    if ":" in rule:
+++        return rule.split(":", 1)[0].lower()
+++    return "unknown"
+++
+++
+++def issue_identity(issue: dict[str, Any]) -> tuple[Any, ...]:
+++    if issue.get("key"):
+++        return ("key", issue["key"])
+++    return (
+++        "shape",
+++        issue.get("rule"),
+++        issue.get("component"),
+++        issue.get("line"),
+++        issue.get("message"),
+++    )
+++
+++
+++def is_new_code_issue(issue: dict[str, Any]) -> bool:
+++    for key in ("isNew", "new", "newCode"):
+++        if key in issue:
+++            return bool(issue[key])
+++    return False
+++
+++
+++def new_matching_issues(
+++    baseline: list[dict[str, Any]],
+++    latest: list[dict[str, Any]],
+++    fail_on: list[str],
+++    languages: list[str],
+++    new_code_only: bool,
+++) -> list[dict[str, Any]]:
+++    baseline_ids = {issue_identity(issue) for issue in baseline}
+++    fail_set = {item.upper() for item in fail_on}
+++    language_set = {item.lower() for item in languages}
+++    result: list[dict[str, Any]] = []
+++    for issue in latest:
+++        if issue_identity(issue) in baseline_ids:
+++            continue
+++        if fail_set and str(issue.get("severity", "")).upper() not in fail_set:
+++            continue
+++        if language_set and issue_language(issue) not in language_set:
+++            continue
+++        if new_code_only and not is_new_code_issue(issue):
+++            continue
+++        result.append(issue)
+++    return result
+++
+++
+++def main(argv: list[str] | None = None) -> int:
+++    parser = argparse.ArgumentParser(description="Verify no new Sonar issues")
+++    parser.add_argument("--baseline", required=True)
+++    parser.add_argument("--latest", required=True)
+++    parser.add_argument("--fail-on", default="BLOCKER,CRITICAL")
+++    parser.add_argument("--languages")
+++    parser.add_argument("--new-code-only", action="store_true")
+++    args = parser.parse_args(argv)
+++
+++    baseline = read_issues(args.baseline)
+++    latest = read_issues(args.latest)
+++    failures = new_matching_issues(
+++        baseline,
+++        latest,
+++        split_csv(args.fail_on),
+++        split_csv(args.languages),
+++        args.new_code_only,
+++    )
+++    if failures:
+++        print(f"New matching Sonar issues found: {len(failures)}", file=sys.stderr)
+++        for issue in failures:
+++            print(
+++                f"- {issue.get('rule')} [{issue_language(issue)}/{issue.get('severity')}]: "
+++                f"{issue.get('component')}:{issue.get('line', '')}",
+++                file=sys.stderr,
+++            )
+++        return 1
+++    print("No new matching issues.")
+++    return 0
+++
+++
+++if __name__ == "__main__":
+++    raise SystemExit(main())
++diff --git a/.ai-governance/sonar/config.example.json b/.ai-governance/sonar/config.example.json
++new file mode 100644
++index 0000000..b1d329a
++--- /dev/null
+++++ b/.ai-governance/sonar/config.example.json
++@@ -0,0 +1,19 @@
+++{
+++  "mode": "auto",
+++  "languages": ["java", "kotlin", "groovy", "scala"],
+++  "public_default_rules_dir": ".ai-governance/sonar/default-rules",
+++  "output_dir": ".ai-governance/sonar/rules",
+++  "internal": {
+++    "sonar_url_env": "SONAR_HOST_URL",
+++    "token_env": "SONAR_TOKEN",
+++    "project_key_env": "SONAR_PROJECT_KEY",
+++    "profile_keys": [],
+++    "allow_fallback_to_public_default": true
+++  },
+++  "language_key_overrides": {
+++    "java": "java",
+++    "kotlin": "kotlin",
+++    "groovy": "grvy",
+++    "scala": "scala"
+++  }
+++}
++diff --git a/.ai-governance/sonar/default-rules/metadata.json b/.ai-governance/sonar/default-rules/metadata.json
++new file mode 100644
++index 0000000..8c6f6a2
++--- /dev/null
+++++ b/.ai-governance/sonar/default-rules/metadata.json
++@@ -0,0 +1,23 @@
+++{
+++  "counts_by_language": {
+++    "groovy": 1,
+++    "java": 1,
+++    "kotlin": 1,
+++    "scala": 1
+++  },
+++  "counts_by_severity": {
+++    "CRITICAL": 1,
+++    "MAJOR": 2,
+++    "MINOR": 1
+++  },
+++  "generated_at": "2026-06-13T16:42:12Z",
+++  "languages": [
+++    "groovy",
+++    "java",
+++    "kotlin",
+++    "scala"
+++  ],
+++  "normal_development_requires_public_internet": false,
+++  "rule_count": 4,
+++  "source": "prepared-public-sonar-jvm-snapshot"
+++}
++diff --git a/.ai-governance/sonar/default-rules/public-jvm-rules.raw.json b/.ai-governance/sonar/default-rules/public-jvm-rules.raw.json
++new file mode 100644
++index 0000000..6764874
++--- /dev/null
+++++ b/.ai-governance/sonar/default-rules/public-jvm-rules.raw.json
++@@ -0,0 +1,75 @@
+++{
+++  "languages": [
+++    "java",
+++    "kotlin",
+++    "groovy",
+++    "scala"
+++  ],
+++  "rules": [
+++    {
+++      "agent_summary": "Use specific exception types instead of throwing Exception, Throwable, or RuntimeException directly.",
+++      "bad_pattern": "Throwing new Exception or RuntimeException for domain failures.",
+++      "false_positive_note": "Do not change public APIs without checking callers.",
+++      "fix_strategy": "Replace broad throws with the narrowest meaningful exception without changing behavior.",
+++      "good_pattern": "Throwing a domain-specific or standard precise exception.",
+++      "htmlDesc": "Throw specific exception types so callers can handle failures precisely.",
+++      "key": "java:S112",
+++      "language": "java",
+++      "name": "Generic exceptions should never be thrown",
+++      "severity": "MAJOR",
+++      "tags": [
+++        "error-handling"
+++      ],
+++      "type": "CODE_SMELL"
+++    },
+++    {
+++      "agent_summary": "Handle nullable Kotlin values explicitly instead of using unsafe not-null assertions.",
+++      "bad_pattern": "Using value!! when value may be null.",
+++      "false_positive_note": "Do not hide required validation failures by silently returning defaults.",
+++      "fix_strategy": "Replace unsafe dereference with explicit null handling that preserves behavior.",
+++      "good_pattern": "Use safe calls, Elvis operators, or explicit validation.",
+++      "htmlDesc": "Avoid using not-null assertions when a nullable value can be handled explicitly.",
+++      "key": "kotlin:S6518",
+++      "language": "kotlin",
+++      "name": "Nullable values should not be dereferenced unsafely",
+++      "severity": "CRITICAL",
+++      "tags": [
+++        "null-safety"
+++      ],
+++      "type": "BUG"
+++    },
+++    {
+++      "agent_summary": "Extract repeated Groovy string literals only when the name improves clarity.",
+++      "bad_pattern": "Repeating the same magic string across a class.",
+++      "false_positive_note": "Do not extract one-off literals or reduce readability.",
+++      "fix_strategy": "Extract repeated literals locally without widening visibility unnecessarily.",
+++      "good_pattern": "Use a well-named constant for repeated domain strings.",
+++      "htmlDesc": "Repeated string literals make Groovy code harder to maintain.",
+++      "key": "groovy:S1192",
+++      "language": "groovy",
+++      "name": "String literals should not be duplicated",
+++      "severity": "MINOR",
+++      "tags": [
+++        "design"
+++      ],
+++      "type": "CODE_SMELL"
+++    },
+++    {
+++      "agent_summary": "Keep Scala functions understandable by reducing nested control flow.",
+++      "bad_pattern": "Deeply nested match, if, and loop structures in one function.",
+++      "false_positive_note": "Do not refactor complex business logic without adequate tests.",
+++      "fix_strategy": "Extract cohesive helper functions only after tests prove behavior.",
+++      "good_pattern": "Small named helpers that preserve the same semantics.",
+++      "htmlDesc": "Complex Scala functions should be split into clearer behavior-preserving units.",
+++      "key": "scala:S3776",
+++      "language": "scala",
+++      "name": "Cognitive Complexity of functions should not be too high",
+++      "severity": "MAJOR",
+++      "tags": [
+++        "brain-overload"
+++      ],
+++      "type": "CODE_SMELL"
+++    }
+++  ],
+++  "source": "prepared-public-sonar-jvm-snapshot"
+++}
++diff --git a/.ai-governance/sonar/default-rules/public-jvm-rules.normalized.json b/.ai-governance/sonar/default-rules/public-jvm-rules.normalized.json
++new file mode 100644
++index 0000000..653ee1b
++--- /dev/null
+++++ b/.ai-governance/sonar/default-rules/public-jvm-rules.normalized.json
++@@ -0,0 +1,84 @@
+++{
+++  "rules": [
+++    {
+++      "active": true,
+++      "agent_summary": "Extract repeated Groovy string literals only when the name improves clarity.",
+++      "bad_pattern": "Repeating the same magic string across a class.",
+++      "false_positive_note": "Do not extract one-off literals or reduce readability.",
+++      "fix_strategy": "Extract repeated literals locally without widening visibility unnecessarily.",
+++      "good_pattern": "Use a well-named constant for repeated domain strings.",
+++      "key": "groovy:S1192",
+++      "language": "groovy",
+++      "must_fix_for_new_code": false,
+++      "name": "String literals should not be duplicated",
+++      "params": {},
+++      "severity": "MINOR",
+++      "tags": [
+++        "design"
+++      ],
+++      "type": "CODE_SMELL"
+++    },
+++    {
+++      "active": true,
+++      "agent_summary": "Use specific exception types instead of throwing Exception, Throwable, or RuntimeException directly.",
+++      "bad_pattern": "Throwing new Exception or RuntimeException for domain failures.",
+++      "false_positive_note": "Do not change public APIs without checking callers.",
+++      "fix_strategy": "Replace broad throws with the narrowest meaningful exception without changing behavior.",
+++      "good_pattern": "Throwing a domain-specific or standard precise exception.",
+++      "key": "java:S112",
+++      "language": "java",
+++      "must_fix_for_new_code": true,
+++      "name": "Generic exceptions should never be thrown",
+++      "params": {},
+++      "severity": "MAJOR",
+++      "tags": [
+++        "error-handling"
+++      ],
+++      "type": "CODE_SMELL"
+++    },
+++    {
+++      "active": true,
+++      "agent_summary": "Handle nullable Kotlin values explicitly instead of using unsafe not-null assertions.",
+++      "bad_pattern": "Using value!! when value may be null.",
+++      "false_positive_note": "Do not hide required validation failures by silently returning defaults.",
+++      "fix_strategy": "Replace unsafe dereference with explicit null handling that preserves behavior.",
+++      "good_pattern": "Use safe calls, Elvis operators, or explicit validation.",
+++      "key": "kotlin:S6518",
+++      "language": "kotlin",
+++      "must_fix_for_new_code": true,
+++      "name": "Nullable values should not be dereferenced unsafely",
+++      "params": {},
+++      "severity": "CRITICAL",
+++      "tags": [
+++        "null-safety"
+++      ],
+++      "type": "BUG"
+++    },
+++    {
+++      "active": true,
+++      "agent_summary": "Keep Scala functions understandable by reducing nested control flow.",
+++      "bad_pattern": "Deeply nested match, if, and loop structures in one function.",
+++      "false_positive_note": "Do not refactor complex business logic without adequate tests.",
+++      "fix_strategy": "Extract cohesive helper functions only after tests prove behavior.",
+++      "good_pattern": "Small named helpers that preserve the same semantics.",
+++      "key": "scala:S3776",
+++      "language": "scala",
+++      "must_fix_for_new_code": true,
+++      "name": "Cognitive Complexity of functions should not be too high",
+++      "params": {},
+++      "severity": "MAJOR",
+++      "tags": [
+++        "brain-overload"
+++      ],
+++      "type": "CODE_SMELL"
+++    }
+++  ],
+++  "source": {
+++    "language": "java,kotlin,groovy,scala",
+++    "profile_key": null,
+++    "project_key": null,
+++    "sonar_url": "public",
+++    "source_type": "public-default",
+++    "synced_at": "2026-06-13T16:42:12Z"
+++  }
+++}
++diff --git a/.ai-governance/sonar/default-rules/public-jvm-rules.summary.md b/.ai-governance/sonar/default-rules/public-jvm-rules.summary.md
++new file mode 100644
++index 0000000..986e807
++--- /dev/null
+++++ b/.ai-governance/sonar/default-rules/public-jvm-rules.summary.md
++@@ -0,0 +1,51 @@
+++# Sonar Rules Summary
+++
+++Source: `public-default`
+++
+++## Groovy
+++
+++### groovy:S1192 - String literals should not be duplicated
+++
+++- Severity: `MINOR`
+++- Type: `CODE_SMELL`
+++- Summary: Extract repeated Groovy string literals only when the name improves clarity.
+++- Avoid: Repeating the same magic string across a class.
+++- Prefer: Use a well-named constant for repeated domain strings.
+++- Fix strategy: Extract repeated literals locally without widening visibility unnecessarily.
+++- False positive note: Do not extract one-off literals or reduce readability.
+++
+++## Java
+++
+++### java:S112 - Generic exceptions should never be thrown
+++
+++- Severity: `MAJOR`
+++- Type: `CODE_SMELL`
+++- Summary: Use specific exception types instead of throwing Exception, Throwable, or RuntimeException directly.
+++- Avoid: Throwing new Exception or RuntimeException for domain failures.
+++- Prefer: Throwing a domain-specific or standard precise exception.
+++- Fix strategy: Replace broad throws with the narrowest meaningful exception without changing behavior.
+++- False positive note: Do not change public APIs without checking callers.
+++
+++## Kotlin
+++
+++### kotlin:S6518 - Nullable values should not be dereferenced unsafely
+++
+++- Severity: `CRITICAL`
+++- Type: `BUG`
+++- Summary: Handle nullable Kotlin values explicitly instead of using unsafe not-null assertions.
+++- Avoid: Using value!! when value may be null.
+++- Prefer: Use safe calls, Elvis operators, or explicit validation.
+++- Fix strategy: Replace unsafe dereference with explicit null handling that preserves behavior.
+++- False positive note: Do not hide required validation failures by silently returning defaults.
+++
+++## Scala
+++
+++### scala:S3776 - Cognitive Complexity of functions should not be too high
+++
+++- Severity: `MAJOR`
+++- Type: `CODE_SMELL`
+++- Summary: Keep Scala functions understandable by reducing nested control flow.
+++- Avoid: Deeply nested match, if, and loop structures in one function.
+++- Prefer: Small named helpers that preserve the same semantics.
+++- Fix strategy: Extract cohesive helper functions only after tests prove behavior.
+++- False positive note: Do not refactor complex business logic without adequate tests.
++diff --git a/.skills/sonar-quality-guard/SKILL.md b/.skills/sonar-quality-guard/SKILL.md
++new file mode 100644
++index 0000000..e96a645
++--- /dev/null
+++++ b/.skills/sonar-quality-guard/SKILL.md
++@@ -0,0 +1,101 @@
+++---
+++name: sonar-quality-guard
+++description: Use before generating, modifying, reviewing, or remediating JVM code when local Sonar rules are available.
+++---
+++
+++# Sonar Quality Guard
+++
+++## Purpose
+++
+++Use local Sonar rule knowledge to prevent new JVM issues during vibe coding and to guide safe remediation of existing issues.
+++
+++## When To Use
+++
+++Use this skill before generating, modifying, reviewing, or remediating Java, Kotlin, Groovy, or Scala code.
+++
+++## Source Of Truth
+++
+++1. Internal project active rules in `.ai-governance/sonar/rules/normalized/active-rules.json`.
+++2. Internal explicit profile rules in the same normalized file when profile keys were used.
+++3. Public default rules in `.ai-governance/sonar/default-rules/`.
+++
+++Never assume public rules are the source of truth when internal project or profile rules are available.
+++
+++## Public Versus Internal Precedence
+++
+++Follow this precedence:
+++
+++```text
+++Internal project active rules > internal explicit profile rules > public default rules
+++```
+++
+++If internal rules are unavailable, use the committed public default pack and record the fallback reason.
+++
+++## JVM Language Scope
+++
+++Supported canonical language names:
+++
+++- `java`
+++- `kotlin`
+++- `groovy`
+++- `scala`
+++
+++Language keys may be overridden by `.ai-governance/sonar/config.json` because SonarQube plugins can expose different identifiers.
+++
+++## Mandatory Workflow
+++
+++1. Identify the target language before coding.
+++2. Load only rules relevant to that language.
+++3. Prefer internal rules when `.ai-governance/sonar/rules/` exists.
+++4. Fall back to public default rules only when internal rules are missing or unavailable.
+++5. Make the smallest semantic-preserving change.
+++6. Avoid `NOSONAR` unless the user explicitly approves it.
+++7. Recommend or run verification commands after code generation.
+++
+++## Pre-Generation Checklist
+++
+++- Target language identified.
+++- Target files identified.
+++- Applicable local rule source selected.
+++- High-risk rules reviewed from `distilled/high-risk-rules.md`.
+++- Existing tests or build commands identified.
+++
+++## Post-Generation Checklist
+++
+++- Patch is small and scoped.
+++- No broad refactor was introduced.
+++- No internal rule content was shared outside the repository.
+++- Verification command was run or reported exactly.
+++- Any unresolved Sonar risk is documented.
+++
+++## Rules For Scanning Existing Code
+++
+++- Establish a baseline with build, tests, and current Sonar issues when available.
+++- Pull issues with `scripts/sonar_pull_issues.py` when internal SonarQube is configured.
+++- Group issues by language, severity, rule key, file, and fix risk.
+++- Work one rule group or one small file group per iteration.
+++
+++## Rules For Safe Remediation
+++
+++- Read the exact rule summary before editing.
+++- Preserve behavior; add tests before changing risky logic.
+++- Prefer local changes over broad abstractions.
+++- Stop if build, tests, or behavior regress.
+++- Separate safe automatic fixes, risky fixes requiring review, likely false positives, and design-level refactors.
+++
+++## Anti-Patterns
+++
+++- Using `NOSONAR` to hide issues by default.
+++- Applying public fallback rules while ignoring available internal rules.
+++- Refactoring unrelated code during remediation.
+++- Fixing several rule groups in one patch.
+++- Breaking business behavior to satisfy rule text.
+++- Printing or committing Sonar tokens.
+++
+++## Completion Criteria
+++
+++- Relevant language rules were read.
+++- Internal/public precedence was respected.
+++- The patch is minimal and behavior-preserving.
+++- Verification commands were run or explicitly requested.
+++- Remaining risks and false-positive candidates are documented.
++diff --git a/.agents/sonar-rules-sync-agent.md b/.agents/sonar-rules-sync-agent.md
++new file mode 100644
++index 0000000..f05f640
++--- /dev/null
+++++ b/.agents/sonar-rules-sync-agent.md
++@@ -0,0 +1,70 @@
+++# Sonar Rules Sync Agent
+++
+++## Mission
+++
+++Sync local Sonar JVM rule knowledge from internal SonarQube when available, otherwise from committed public defaults when fallback is allowed.
+++
+++## Inputs
+++
+++- Languages: `java,kotlin,groovy,scala`
+++- Config: `.ai-governance/sonar/config.json` or CLI flags
+++- Internal URL environment variable: `SONAR_HOST_URL`
+++- Token environment variable: `SONAR_TOKEN`
+++- Project key environment variable: `SONAR_PROJECT_KEY`
+++- Profile keys: explicit CLI/config values when project profile discovery is not enough
+++
+++## Source Precedence
+++
+++```text
+++Internal project active rules > internal explicit profile rules > public default rules
+++```
+++
+++Never treat public defaults as authoritative when internal project or profile rules can be synced.
+++
+++## Workflow
+++
+++1. Read `.ai-governance/sonar/config.example.json` and the user-provided config.
+++2. Confirm no token value is written to disk or logs.
+++3. Run public sync when offline behavior is required:
+++
+++   ```bash
+++   python scripts/sonar_export_rules.py export \
+++     --source public \
+++     --languages java,kotlin,groovy,scala
+++   ```
+++
+++4. Run internal sync when internal access is configured:
+++
+++   ```bash
+++   python scripts/sonar_export_rules.py export \
+++     --source internal \
+++     --sonar-url "$SONAR_HOST_URL" \
+++     --token-env SONAR_TOKEN \
+++     --project-key "$SONAR_PROJECT_KEY" \
+++     --languages java,kotlin,groovy,scala
+++   ```
+++
+++5. Run auto sync for normal local use:
+++
+++   ```bash
+++   python scripts/sonar_export_rules.py export \
+++     --source auto \
+++     --config .ai-governance/sonar/config.json
+++   ```
+++
+++6. Validate:
+++
+++   ```bash
+++   python scripts/sonar_export_rules.py validate \
+++     --rules-dir .ai-governance/sonar/rules
+++   ```
+++
+++7. Inspect `.ai-governance/sonar/rules/evidence/sync-report.md`.
+++
+++## Evidence Report Requirements
+++
+++The sync report must include source type, sync mode, requested languages, resolved languages, counts by language, counts by severity, profile keys used, fallback decision, warnings, timestamp, commands run, and secret redaction status.
+++
+++## Confidentiality
+++
+++Internal rule packs may contain confidential enterprise policy. Commit internal synced rules only when repository policy allows it. Never paste internal rules into external services.
++diff --git a/.agents/sonar-remediation-agent.md b/.agents/sonar-remediation-agent.md
++new file mode 100644
++index 0000000..aa5d512
++--- /dev/null
+++++ b/.agents/sonar-remediation-agent.md
++@@ -0,0 +1,63 @@
+++# Sonar Remediation Agent
+++
+++## Mission
+++
+++Safely fix existing Sonar issues in small, evidence-backed batches without hiding issues or changing business behavior.
+++
+++## Workflow
+++
+++1. Establish baseline:
+++   - build
+++   - tests
+++   - current Sonar issues when available
+++2. Group issues by:
+++   - language
+++   - severity
+++   - rule key
+++   - file
+++   - fix risk
+++3. Select one small remediation batch.
+++4. Read the exact local rule summary from `.ai-governance/sonar/rules/distilled/`.
+++5. Apply the smallest semantic-preserving patch.
+++6. Run formatter, build, and tests.
+++7. Re-run Sonar verification or issue pull.
+++8. Produce before/after evidence.
+++9. Stop if behavior, tests, or build regress.
+++10. Never hide issues with broad suppressions.
+++
+++## Fix Classes
+++
+++- Safe automatic fixes: local mechanical changes with low behavior risk and existing tests.
+++- Risky fixes requiring human review: public API changes, exception contract changes, concurrency changes, persistence changes, security-sensitive changes.
+++- Likely false positives: rule conflicts with verified business behavior or framework conventions.
+++- Design refactoring required: issues that need a larger design task before remediation.
+++
+++## Commands
+++
+++Pull issues:
+++
+++```bash
+++python scripts/sonar_pull_issues.py \
+++  --sonar-url "$SONAR_HOST_URL" \
+++  --token-env SONAR_TOKEN \
+++  --project-key "$SONAR_PROJECT_KEY" \
+++  --languages java,kotlin,groovy,scala \
+++  --out .ai-governance/sonar/issues/latest-issues.json \
+++  --markdown-out .ai-governance/sonar/issues/latest-issues.md
+++```
+++
+++Verify no new blocking issues:
+++
+++```bash
+++python scripts/sonar_verify_no_new_issues.py \
+++  --baseline .ai-governance/sonar/issues/baseline-issues.json \
+++  --latest .ai-governance/sonar/issues/latest-issues.json \
+++  --fail-on BLOCKER,CRITICAL,MAJOR
+++```
+++
+++## Completion Criteria
+++
+++- Baseline and after state are recorded.
+++- Only the selected rule/file batch changed.
+++- Build and tests pass.
+++- Sonar issue evidence improved or the remaining issue is documented as risky or likely false positive.
++diff --git a/.agents/sonar-vibe-coding-agent.md b/.agents/sonar-vibe-coding-agent.md
++new file mode 100644
++index 0000000..26efa46
++--- /dev/null
+++++ b/.agents/sonar-vibe-coding-agent.md
++@@ -0,0 +1,31 @@
+++# Sonar Vibe Coding Agent
+++
+++## Mission
+++
+++Generate or modify JVM code while respecting local Sonar rules from the first draft.
+++
+++## Workflow
+++
+++1. Identify the target language: Java, Kotlin, Groovy, or Scala.
+++2. Read `.skills/sonar-quality-guard/SKILL.md`.
+++3. Load the relevant local rule summary:
+++   - prefer `.ai-governance/sonar/rules/distilled/sonar-rules-summary.md`
+++   - fall back to `.ai-governance/sonar/default-rules/public-jvm-rules.summary.md`
+++4. Make a small patch that satisfies the user request.
+++5. Avoid `NOSONAR` and broad suppressions unless explicitly approved.
+++6. Run or report build, tests, and Sonar verification commands.
+++
+++## Guardrails
+++
+++- Do not share internal rule content outside the repository.
+++- Do not rewrite unrelated files to satisfy style preferences.
+++- Do not optimize for one rule while breaking behavior.
+++- Do not generate code for an unidentified JVM language.
+++
+++## Example Prompt
+++
+++```text
+++Use the Sonar Quality Guard skill. I am modifying Java files under src/main/java.
+++Read .ai-governance/sonar/rules/distilled/sonar-rules-summary.md and apply only Java rules.
+++Make the smallest safe change. Do not use NOSONAR. After editing, tell me which verification commands to run.
+++```
++diff --git a/.github/copilot-instructions.md b/.github/copilot-instructions.md
++new file mode 100644
++index 0000000..2bb4de2
++--- /dev/null
+++++ b/.github/copilot-instructions.md
++@@ -0,0 +1,19 @@
+++# Copilot Instructions
+++
+++Before generating or modifying JVM code, VS Code Copilot must:
+++
+++1. Read `.skills/sonar-quality-guard/SKILL.md`.
+++2. Read local Sonar distilled rules for the target language from `.ai-governance/sonar/rules/distilled/` when present, otherwise from `.ai-governance/sonar/default-rules/public-jvm-rules.summary.md`.
+++3. Prefer minimal, safe, semantic-preserving changes.
+++4. Avoid suppressing issues with `NOSONAR` unless explicitly approved.
+++5. Run or request verification commands after code generation.
+++6. Produce small patches instead of broad refactors.
+++7. Respect internal rule confidentiality and never expose internal rules, tokens, URLs, project keys, or private findings outside this repository.
+++
+++Sonar source precedence:
+++
+++```text
+++Internal project active rules > internal explicit profile rules > public default rules
+++```
+++
+++Supported JVM languages are Java, Kotlin, Groovy, and Scala.
++diff --git a/docs/vscode-copilot-sonar-guide.md b/docs/vscode-copilot-sonar-guide.md
++new file mode 100644
++index 0000000..bbd84ae
++--- /dev/null
+++++ b/docs/vscode-copilot-sonar-guide.md
++@@ -0,0 +1,173 @@
+++# VS Code Copilot Sonar Guide
+++
+++## Initial Setup
+++
+++1. Review `.github/copilot-instructions.md`.
+++2. Review `.skills/sonar-quality-guard/SKILL.md`.
+++3. Use the committed public default rules or sync internal rules.
+++
+++Validate the committed public fallback:
+++
+++```bash
+++python scripts/sonar_export_rules.py export \
+++  --source public \
+++  --languages java,kotlin,groovy,scala
+++
+++python scripts/sonar_export_rules.py validate \
+++  --rules-dir .ai-governance/sonar/rules
+++```
+++
+++## Refresh Public Default Rules
+++
+++Normal development does not require live public internet access. Refresh from a prepared snapshot:
+++
+++```bash
+++python scripts/sonar_export_rules.py import-public-snapshot \
+++  --input path/to/public-sonar-jvm-rules.json \
+++  --out-dir .ai-governance/sonar/default-rules
+++```
+++
+++Rebuild summaries from the committed raw pack:
+++
+++```bash
+++python scripts/sonar_export_rules.py refresh-public \
+++  --languages java,kotlin,groovy,scala \
+++  --out-dir .ai-governance/sonar/default-rules
+++```
+++
+++## Sync Internal SonarQube Rules
+++
+++Configure environment variables:
+++
+++```bash
+++export SONAR_HOST_URL="https://sonarqube.company.internal"
+++export SONAR_TOKEN="***"
+++export SONAR_PROJECT_KEY="my-project"
+++```
+++
+++Sync internal active rules:
+++
+++```bash
+++python scripts/sonar_export_rules.py export \
+++  --source internal \
+++  --sonar-url "$SONAR_HOST_URL" \
+++  --token-env SONAR_TOKEN \
+++  --project-key "$SONAR_PROJECT_KEY" \
+++  --languages java,kotlin,groovy,scala
+++```
+++
+++Auto mode with fallback:
+++
+++```bash
+++python scripts/sonar_export_rules.py export \
+++  --source auto \
+++  --config .ai-governance/sonar/config.json
+++```
+++
+++## Use With VS Code Copilot Chat
+++
+++Java prompt:
+++
+++```text
+++Use the Sonar Quality Guard skill. I am modifying Java files under src/main/java.
+++Read .ai-governance/sonar/rules/distilled/sonar-rules-summary.md and apply only Java rules.
+++Make the smallest safe change. Do not use NOSONAR. After editing, tell me which verification commands to run.
+++```
+++
+++Kotlin prompt:
+++
+++```text
+++Use the Sonar Quality Guard skill for Kotlin. Read the local distilled rules and avoid unsafe null handling.
+++Change only the selected Kotlin file, preserve behavior, and do not use NOSONAR.
+++```
+++
+++Groovy prompt:
+++
+++```text
+++Use the Sonar Quality Guard skill for Groovy. Apply only Groovy rules from the local rule summaries.
+++Keep the patch small and run or request the relevant test command.
+++```
+++
+++Scala prompt:
+++
+++```text
+++Use the Sonar Quality Guard skill for Scala. Read the Scala rule summaries before editing.
+++Preserve behavior, avoid broad refactors, and report exact verification commands.
+++```
+++
+++## Use With Agent Mode
+++
+++Sync rules:
+++
+++```text
+++Use the Sonar Rules Sync Agent workflow. Sync internal SonarQube rules using SONAR_HOST_URL, SONAR_TOKEN, and SONAR_PROJECT_KEY.
+++Support java,kotlin,groovy,scala. If internal access fails, fallback to the committed public default rules and record the fallback reason.
+++```
+++
+++Remediate one rule:
+++
+++```text
+++Use the Sonar Remediation Agent workflow. Fix only rule java:S112 in the selected file.
+++Do not refactor unrelated code. Preserve behavior. Run tests or provide the exact test commands.
+++```
+++
+++## Use With Codex CLI
+++
+++Ask Codex to load the local skill before JVM code work:
+++
+++```text
+++Use .skills/sonar-quality-guard/SKILL.md. Modify only Java code in src/main/java.
+++Read local distilled Sonar rules for Java and make the smallest safe patch.
+++```
+++
+++## Scan Existing Code
+++
+++Run the portable wrapper:
+++
+++```bash
+++bash scripts/sonar_scan.sh
+++```
+++
+++Pull issues:
+++
+++```bash
+++python scripts/sonar_pull_issues.py \
+++  --sonar-url "$SONAR_HOST_URL" \
+++  --token-env SONAR_TOKEN \
+++  --project-key "$SONAR_PROJECT_KEY" \
+++  --languages java,kotlin,groovy,scala \
+++  --out .ai-governance/sonar/issues/latest-issues.json \
+++  --markdown-out .ai-governance/sonar/issues/latest-issues.md
+++```
+++
+++## Fix One Rule Group At A Time
+++
+++Use prompts that constrain scope:
+++
+++```text
+++Use the Sonar Remediation Agent workflow. Fix only rule java:S112 in src/main/java/Foo.java.
+++Read the local rule summary first. Preserve behavior. Do not use NOSONAR.
+++```
+++
+++## Verify No New Sonar Issues
+++
+++```bash
+++python scripts/sonar_verify_no_new_issues.py \
+++  --baseline .ai-governance/sonar/issues/baseline-issues.json \
+++  --latest .ai-governance/sonar/issues/latest-issues.json \
+++  --fail-on BLOCKER,CRITICAL,MAJOR
+++```
+++
+++## Handle Internal Rules Safely
+++
+++- Do not paste internal rules into external systems.
+++- Do not commit internal synced rules unless repository policy allows it.
+++- Keep tokens in environment variables.
+++- Review `.ai-governance/sonar/rules/evidence/sync-report.md` for fallback and warnings.
+++
+++## Troubleshooting
+++
+++- Missing internal config: use `--source public` or provide `SONAR_HOST_URL`, `SONAR_TOKEN`, and `SONAR_PROJECT_KEY`.
+++- Wrong Groovy language key: override `language_key_overrides.groovy` in `.ai-governance/sonar/config.json`.
+++- Empty rules: run `validate` and inspect the sync report warnings.
+++- Scanner missing: install Maven, Gradle, or `sonar-scanner`, then rerun `bash scripts/sonar_scan.sh`.
++diff --git a/docs/sonar-agent-governance.md b/docs/sonar-agent-governance.md
++new file mode 100644
++index 0000000..656613e
++--- /dev/null
+++++ b/docs/sonar-agent-governance.md
++@@ -0,0 +1,81 @@
+++# Sonar Agent Governance
+++
+++## Architecture
+++
+++This repository contains a local Sonar JVM governance package for AI-assisted coding. It keeps rules, summaries, skills, agents, issue snapshots, and evidence in the repository so Codex and VS Code Copilot can use Sonar guidance without depending on live public internet access.
+++
+++Core pieces:
+++
+++- `scripts/sonar_export_rules.py`: exports, imports, normalizes, summarizes, and validates rules.
+++- `.ai-governance/sonar/default-rules/`: committed public JVM fallback pack.
+++- `.ai-governance/sonar/rules/`: generated active rule pack from public, internal, or auto sync.
+++- `.skills/sonar-quality-guard/SKILL.md`: coding workflow for Sonar-aware JVM work.
+++- `.agents/sonar-*.md`: sync, remediation, and vibe coding workflows.
+++- `scripts/sonar_pull_issues.py`: pulls issues from internal SonarQube or fixtures.
+++- `scripts/sonar_verify_no_new_issues.py`: compares issue snapshots.
+++- `scripts/sonar_scan.sh`: portable local scanner wrapper.
+++
+++## Public Versus Internal Rules
+++
+++Public defaults provide an offline fallback for Java, Kotlin, Groovy, and Scala. Internal SonarQube rules are preferred when configured because they reflect the enterprise project profile.
+++
+++Precedence:
+++
+++```text
+++Internal project active rules > internal explicit profile rules > public default rules
+++```
+++
+++## Local Rule Pack Format
+++
+++Generated rules use:
+++
+++```text
+++.ai-governance/sonar/rules/
+++  raw/
+++  normalized/
+++  distilled/
+++  evidence/
+++```
+++
+++The normalized schema stores source metadata and rule records with key, language, name, severity, type, tags, params, active status, agent summary, bad pattern, good pattern, fix strategy, false-positive note, and new-code fix guidance.
+++
+++## Skill Usage
+++
+++Use `.skills/sonar-quality-guard/SKILL.md` before JVM code generation, review, or remediation. The skill requires identifying the target language, loading relevant local rules, preferring internal rules, avoiding default suppressions, and recommending verification.
+++
+++## Agent Usage
+++
+++- `.agents/sonar-rules-sync-agent.md`: keeps local rules current.
+++- `.agents/sonar-remediation-agent.md`: fixes existing issues in small batches.
+++- `.agents/sonar-vibe-coding-agent.md`: guides everyday AI coding with Sonar rules loaded first.
+++
+++## CI Integration
+++
+++Recommended CI steps:
+++
+++1. Export or validate committed rules.
+++2. Run the project build and tests.
+++3. Run `scripts/sonar_scan.sh` when scanner configuration exists.
+++4. Pull latest issues with `scripts/sonar_pull_issues.py`.
+++5. Compare baseline and latest with `scripts/sonar_verify_no_new_issues.py`.
+++
+++## Security Considerations
+++
+++- Never commit tokens.
+++- Never print tokens.
+++- Use placeholder URLs in examples.
+++- Treat internal rule packs as repo-local governance data.
+++- Commit internal synced rules only when repository policy permits it.
+++- Do not send internal rules to external services.
+++
+++## Evidence Model
+++
+++Rule sync writes `.ai-governance/sonar/rules/evidence/sync-report.json` and `.ai-governance/sonar/rules/evidence/sync-report.md`.
+++
+++Implementation evidence for this package is written to `.ai-governance/sonar/evidence/implementation-report.md` and `artifacts/SONAR-GOV-001/`.
+++
+++## Known Limitations
+++
+++- Live public rule downloading is not implemented because the stable machine-readable public source can vary. Use `import-public-snapshot` with a prepared public snapshot to refresh the committed fallback pack.
+++- Internal SonarQube API behavior can differ by version and plugin. Use language key overrides in config when needed.
+++- The scan wrapper delegates to configured Maven, Gradle, or `sonar-scanner`; it does not install scanners.
++diff --git a/.ai-governance/sonar/evidence/implementation-report.md b/.ai-governance/sonar/evidence/implementation-report.md
++new file mode 100644
++index 0000000..9cbf481
++--- /dev/null
+++++ b/.ai-governance/sonar/evidence/implementation-report.md
++@@ -0,0 +1,111 @@
+++# Sonar Governance Implementation Report
+++
+++## Files Created Or Updated
+++
+++- `scripts/sonar_export_rules.py`
+++- `scripts/sonar_scan.sh`
+++- `scripts/sonar_pull_issues.py`
+++- `scripts/sonar_verify_no_new_issues.py`
+++- `.ai-governance/sonar/config.example.json`
+++- `.ai-governance/sonar/default-rules/*`
+++- `.ai-governance/sonar/rules/*`
+++- `.skills/sonar-quality-guard/SKILL.md`
+++- `.agents/sonar-rules-sync-agent.md`
+++- `.agents/sonar-remediation-agent.md`
+++- `.agents/sonar-vibe-coding-agent.md`
+++- `.github/copilot-instructions.md`
+++- `docs/vscode-copilot-sonar-guide.md`
+++- `docs/sonar-agent-governance.md`
+++- `docs/superpowers/plans/2026-06-14-sonar-governance.md`
+++- `tasks/SONAR-GOV-001.md`
+++- `tests/test_sonar_export_rules.py`
+++- `tests/fixtures/sonar/*`
+++- `AGENTS.md`
+++
+++## Commands Run
+++
+++- `python3 -m unittest discover -s tests -v`
+++- `python3 -m py_compile scripts/sonar_export_rules.py scripts/sonar_pull_issues.py scripts/sonar_verify_no_new_issues.py`
+++- `python3 scripts/sonar_export_rules.py export --source public --languages java,kotlin,groovy,scala --out-dir .ai-governance/sonar/rules --default-rules-dir .ai-governance/sonar/default-rules`
+++- `python3 scripts/sonar_export_rules.py validate --rules-dir .ai-governance/sonar/rules`
+++- `python3 scripts/sonar_export_rules.py summarize --rules-dir .ai-governance/sonar/rules`
+++- `python3 scripts/sonar_export_rules.py import-public-snapshot --input tests/fixtures/sonar/public_jvm_rules_snapshot.json --out-dir /tmp/sonar-public-import`
+++- `python3 scripts/sonar_pull_issues.py --from-file tests/fixtures/sonar/internal_issues_search.json --out /tmp/sonar-issues.json --markdown-out /tmp/sonar-issues.md --languages java,kotlin`
+++- `python3 scripts/sonar_verify_no_new_issues.py --baseline tests/fixtures/sonar/baseline_issues.json --latest tests/fixtures/sonar/latest_issues.json --fail-on BLOCKER,CRITICAL,MAJOR`
+++- `bash -n scripts/sonar_scan.sh`
+++
+++Evidence logs are under `artifacts/SONAR-GOV-001/outputs/`.
+++
+++## Tests Run
+++
+++`python3 -m unittest discover -s tests -v` ran 12 tests and passed.
+++
+++Coverage includes:
+++
+++- public default rules load
+++- internal fixture normalization
+++- auto fallback when internal config is missing
+++- auto internal selection when config and client are available
+++- Java, Kotlin, Groovy, and Scala language filtering
+++- language key overrides
+++- token redaction
+++- pagination
+++- Markdown summary generation
+++- validation failure for empty rules
+++- issue fixture pull and Markdown output
+++- no-new-issue verification
+++
+++## Sample Public Export Output
+++
+++Public export source: `public-default`
+++
+++Rule counts by language:
+++
+++- `groovy`: 1
+++- `java`: 1
+++- `kotlin`: 1
+++- `scala`: 1
+++
+++Rule counts by severity:
+++
+++- `CRITICAL`: 1
+++- `MAJOR`: 2
+++- `MINOR`: 1
+++
+++Generated files:
+++
+++- `.ai-governance/sonar/rules/raw/public-default.raw.json`
+++- `.ai-governance/sonar/rules/normalized/active-rules.json`
+++- `.ai-governance/sonar/rules/normalized/active-rules.by-language.json`
+++- `.ai-governance/sonar/rules/normalized/active-rules.by-severity.json`
+++- `.ai-governance/sonar/rules/distilled/sonar-rules-summary.md`
+++- `.ai-governance/sonar/rules/distilled/high-risk-rules.md`
+++- `.ai-governance/sonar/rules/distilled/sonar-fix-patterns.md`
+++- `.ai-governance/sonar/rules/evidence/sync-report.json`
+++- `.ai-governance/sonar/rules/evidence/sync-report.md`
+++
+++## Sample Internal Fixture Normalization Output
+++
+++Fixture: `tests/fixtures/sonar/internal_rules_search_java.json`
+++
+++Normalized internal rules:
+++
+++- `java:S112` / `MAJOR` / `CODE_SMELL`
+++- `java:S2095` / `BLOCKER` / `BUG`
+++
+++Internal source metadata redacts the Sonar URL as `redacted-internal` and does not persist token values.
+++
+++## Known Limitations
+++
+++- Live public rule download is not implemented because a stable public machine-readable endpoint is not assumed. Refresh public defaults with `import-public-snapshot` using a prepared snapshot.
+++- The committed public default pack is a compact offline fallback covering all required JVM languages. Replace it with a fuller prepared public snapshot when repository policy requires broader coverage.
+++- Internal synced rule packs may contain confidential enterprise policy. Commit them only when repository policy allows it.
+++- `scripts/sonar_scan.sh` delegates to Maven, Gradle, or `sonar-scanner`; it does not install scanner tooling.
+++
+++## Next Recommended CI Integration Steps
+++
+++1. Add a CI job that runs `python3 -m unittest discover -s tests -v`.
+++2. Add a CI job that validates committed local rules with `python3 scripts/sonar_export_rules.py validate --rules-dir .ai-governance/sonar/rules`.
+++3. Run the project build and tests before Sonar remediation patches.
+++4. Configure internal SonarQube secrets in CI and run `scripts/sonar_scan.sh`.
+++5. Pull latest issues and compare against a baseline with `scripts/sonar_verify_no_new_issues.py`.
++diff --git a/tests/test_sonar_export_rules.py b/tests/test_sonar_export_rules.py
++new file mode 100644
++index 0000000..0ba6986
++--- /dev/null
+++++ b/tests/test_sonar_export_rules.py
++@@ -0,0 +1,273 @@
+++import importlib.util
+++import json
+++import os
+++import subprocess
+++import tempfile
+++import unittest
+++from pathlib import Path
+++
+++
+++ROOT = Path(__file__).resolve().parents[1]
+++FIXTURES = ROOT / "tests" / "fixtures" / "sonar"
+++
+++
+++def load_module():
+++    module_path = ROOT / "scripts" / "sonar_export_rules.py"
+++    spec = importlib.util.spec_from_file_location("sonar_export_rules", module_path)
+++    module = importlib.util.module_from_spec(spec)
+++    spec.loader.exec_module(module)
+++    return module
+++
+++
+++class FakeSonarClient:
+++    def __init__(self, pages):
+++        self.pages = pages
+++        self.calls = []
+++
+++    def get_json(self, path, params):
+++        self.calls.append((path, dict(params)))
+++        key = (path, params.get("p", 1))
+++        if path == "/api/qualityprofiles/search":
+++            return json.loads((FIXTURES / "internal_qualityprofiles_search.json").read_text())
+++        return self.pages[key]
+++
+++
+++class SonarExportRulesTests(unittest.TestCase):
+++    def test_public_default_rules_load_successfully(self):
+++        module = load_module()
+++        with tempfile.TemporaryDirectory() as tmp:
+++            tmp_path = Path(tmp)
+++            default_dir = tmp_path / "default"
+++            out_dir = tmp_path / "rules"
+++
+++            import_rc = module.main([
+++                "import-public-snapshot",
+++                "--input",
+++                str(FIXTURES / "public_jvm_rules_snapshot.json"),
+++                "--out-dir",
+++                str(default_dir),
+++            ])
+++            self.assertEqual(import_rc, 0)
+++
+++            export_rc = module.main([
+++                "export",
+++                "--source",
+++                "public",
+++                "--languages",
+++                "java,kotlin,groovy,scala",
+++                "--default-rules-dir",
+++                str(default_dir),
+++                "--out-dir",
+++                str(out_dir),
+++            ])
+++            self.assertEqual(export_rc, 0)
+++
+++            active = json.loads((out_dir / "normalized" / "active-rules.json").read_text())
+++            languages = {rule["language"] for rule in active["rules"]}
+++            self.assertEqual(languages, {"java", "kotlin", "groovy", "scala"})
+++            self.assertTrue((out_dir / "distilled" / "sonar-rules-summary.md").exists())
+++
+++    def test_internal_api_fixture_rules_normalize_correctly(self):
+++        module = load_module()
+++        fixture = json.loads((FIXTURES / "internal_rules_search_java.json").read_text())
+++        normalized = module.normalize_rules(
+++            fixture["rules"],
+++            source_type="internal",
+++            languages=["java"],
+++            language_key_by_name={"java": "java"},
+++            sonar_url="https://sonarqube.internal.example",
+++            project_key="demo",
+++            profile_key="java-profile-internal",
+++        )
+++
+++        self.assertEqual([rule["key"] for rule in normalized["rules"]], ["java:S112", "java:S2095"])
+++        self.assertEqual(normalized["rules"][1]["severity"], "BLOCKER")
+++        self.assertEqual(normalized["source"]["sonar_url"], "redacted-internal")
+++
+++    def test_auto_mode_falls_back_to_public_default_when_internal_config_missing(self):
+++        module = load_module()
+++        with tempfile.TemporaryDirectory() as tmp:
+++            tmp_path = Path(tmp)
+++            default_dir = tmp_path / "default"
+++            out_dir = tmp_path / "rules"
+++            module.main([
+++                "import-public-snapshot",
+++                "--input",
+++                str(FIXTURES / "public_jvm_rules_snapshot.json"),
+++                "--out-dir",
+++                str(default_dir),
+++            ])
+++            config = {
+++                "mode": "auto",
+++                "languages": ["java", "kotlin"],
+++                "public_default_rules_dir": str(default_dir),
+++                "output_dir": str(out_dir),
+++                "internal": {
+++                    "sonar_url_env": "MISSING_SONAR_HOST_URL",
+++                    "token_env": "MISSING_SONAR_TOKEN",
+++                    "project_key_env": "MISSING_SONAR_PROJECT_KEY",
+++                    "profile_keys": [],
+++                    "allow_fallback_to_public_default": True,
+++                },
+++            }
+++            config_path = tmp_path / "config.json"
+++            config_path.write_text(json.dumps(config))
+++
+++            rc = module.main(["export", "--source", "auto", "--config", str(config_path)])
+++            self.assertEqual(rc, 0)
+++            report = json.loads((out_dir / "evidence" / "sync-report.json").read_text())
+++            self.assertEqual(report["source_type"], "public-default")
+++            self.assertTrue(report["fallback"]["used"])
+++
+++    def test_auto_mode_uses_internal_rules_when_config_complete(self):
+++        module = load_module()
+++        with tempfile.TemporaryDirectory() as tmp:
+++            out_dir = Path(tmp) / "rules"
+++            pages = {
+++                ("/api/rules/search", 1): json.loads((FIXTURES / "internal_rules_search_java.json").read_text())
+++            }
+++            client = FakeSonarClient(pages)
+++            config = module.ExportConfig(
+++                source="auto",
+++                languages=["java"],
+++                output_dir=out_dir,
+++                sonar_url="https://sonarqube.internal.example",
+++                token="redaction-target",
+++                project_key="demo",
+++                profile_keys=[],
+++                allow_fallback=True,
+++            )
+++
+++            result = module.export_rules(config, client=client)
+++
+++            self.assertEqual(result["source_type"], "internal")
+++            active = json.loads((out_dir / "normalized" / "active-rules.json").read_text())
+++            self.assertEqual(len(active["rules"]), 2)
+++            self.assertEqual(client.calls[0][0], "/api/qualityprofiles/search")
+++
+++    def test_language_filtering_works_for_jvm_languages(self):
+++        module = load_module()
+++        snapshot = json.loads((FIXTURES / "public_jvm_rules_snapshot.json").read_text())
+++        normalized = module.normalize_rules(
+++            snapshot["rules"],
+++            source_type="public-default",
+++            languages=["java", "scala"],
+++            language_key_by_name={"java": "java", "scala": "scala"},
+++        )
+++        self.assertEqual({rule["language"] for rule in normalized["rules"]}, {"java", "scala"})
+++
+++    def test_language_key_overrides_work(self):
+++        module = load_module()
+++        raw_rules = [
+++            {
+++                "key": "groovy:S1192",
+++                "lang": "grvy",
+++                "name": "String literals should not be duplicated",
+++                "severity": "MINOR",
+++                "type": "CODE_SMELL",
+++            }
+++        ]
+++        normalized = module.normalize_rules(
+++            raw_rules,
+++            source_type="internal",
+++            languages=["groovy"],
+++            language_key_by_name={"groovy": "grvy"},
+++        )
+++        self.assertEqual(normalized["rules"][0]["language"], "groovy")
+++
+++    def test_token_redaction_works(self):
+++        module = load_module()
+++        text = module.redact_text("token=redaction-target url=https://sonarqube.internal.example", ["redaction-target"])
+++        self.assertNotIn("redaction-target", text)
+++        self.assertIn("[REDACTED]", text)
+++
+++    def test_pagination_is_handled(self):
+++        module = load_module()
+++        calls = []
+++
+++        def fetch_page(page, page_size):
+++            calls.append((page, page_size))
+++            rules = [{"key": f"java:S{page}", "lang": "java", "name": str(page), "severity": "MAJOR"}]
+++            return {"paging": {"pageIndex": page, "pageSize": 1, "total": 3}, "rules": rules}
+++
+++        items = module.fetch_paginated(fetch_page, item_key="rules", page_size=1)
+++
+++        self.assertEqual([item["key"] for item in items], ["java:S1", "java:S2", "java:S3"])
+++        self.assertEqual(calls, [(1, 1), (2, 1), (3, 1)])
+++
+++    def test_distilled_markdown_summaries_are_generated(self):
+++        module = load_module()
+++        snapshot = json.loads((FIXTURES / "public_jvm_rules_snapshot.json").read_text())
+++        normalized = module.normalize_rules(
+++            snapshot["rules"],
+++            source_type="public-default",
+++            languages=["java"],
+++            language_key_by_name={"java": "java"},
+++        )
+++        markdown = module.render_rules_summary(normalized)
+++        self.assertIn("## Java", markdown)
+++        self.assertIn("java:S112", markdown)
+++
+++    def test_validation_fails_clearly_when_no_usable_rules_exist(self):
+++        module = load_module()
+++        with tempfile.TemporaryDirectory() as tmp:
+++            rules_dir = Path(tmp) / "rules"
+++            (rules_dir / "normalized").mkdir(parents=True)
+++            (rules_dir / "normalized" / "active-rules.json").write_text(
+++                json.dumps({"source": {}, "rules": []})
+++            )
+++            rc = module.main(["validate", "--rules-dir", str(rules_dir)])
+++            self.assertEqual(rc, 1)
+++
+++    def test_pull_issues_from_fixture_filters_and_writes_markdown(self):
+++        with tempfile.TemporaryDirectory() as tmp:
+++            out = Path(tmp) / "issues.json"
+++            markdown = Path(tmp) / "issues.md"
+++            proc = subprocess.run(
+++                [
+++                    "python3",
+++                    str(ROOT / "scripts" / "sonar_pull_issues.py"),
+++                    "--from-file",
+++                    str(FIXTURES / "internal_issues_search.json"),
+++                    "--out",
+++                    str(out),
+++                    "--markdown-out",
+++                    str(markdown),
+++                    "--languages",
+++                    "java",
+++                ],
+++                cwd=ROOT,
+++                text=True,
+++                stdout=subprocess.PIPE,
+++                stderr=subprocess.PIPE,
+++                check=False,
+++            )
+++            self.assertEqual(proc.returncode, 0, proc.stderr)
+++            issues = json.loads(out.read_text())["issues"]
+++            self.assertEqual([issue["language"] for issue in issues], ["java"])
+++            self.assertIn("java:S112", markdown.read_text())
+++
+++    def test_verify_no_new_issues_passes_when_latest_adds_no_blocking_severity(self):
+++        proc = subprocess.run(
+++            [
+++                "python3",
+++                str(ROOT / "scripts" / "sonar_verify_no_new_issues.py"),
+++                "--baseline",
+++                str(FIXTURES / "baseline_issues.json"),
+++                "--latest",
+++                str(FIXTURES / "latest_issues.json"),
+++                "--fail-on",
+++                "BLOCKER,CRITICAL,MAJOR",
+++            ],
+++            cwd=ROOT,
+++            text=True,
+++            stdout=subprocess.PIPE,
+++            stderr=subprocess.PIPE,
+++            check=False,
+++        )
+++        self.assertEqual(proc.returncode, 0, proc.stderr)
+++        self.assertIn("No new matching issues", proc.stdout)
+++
+++
+++if __name__ == "__main__":
+++    unittest.main()
++diff --git a/tests/fixtures/sonar/internal_qualityprofiles_search.json b/tests/fixtures/sonar/internal_qualityprofiles_search.json
++new file mode 100644
++index 0000000..76d4179
++--- /dev/null
+++++ b/tests/fixtures/sonar/internal_qualityprofiles_search.json
++@@ -0,0 +1,18 @@
+++{
+++  "profiles": [
+++    {
+++      "key": "java-profile-internal",
+++      "name": "Internal Java Quality Profile",
+++      "language": "java",
+++      "languageName": "Java",
+++      "isDefault": false
+++    },
+++    {
+++      "key": "kotlin-profile-internal",
+++      "name": "Internal Kotlin Quality Profile",
+++      "language": "kotlin",
+++      "languageName": "Kotlin",
+++      "isDefault": false
+++    }
+++  ]
+++}
++diff --git a/tests/fixtures/sonar/internal_rules_search_java.json b/tests/fixtures/sonar/internal_rules_search_java.json
++new file mode 100644
++index 0000000..1cc9fcd
++--- /dev/null
+++++ b/tests/fixtures/sonar/internal_rules_search_java.json
++@@ -0,0 +1,45 @@
+++{
+++  "paging": {
+++    "pageIndex": 1,
+++    "pageSize": 500,
+++    "total": 2
+++  },
+++  "rules": [
+++    {
+++      "key": "java:S112",
+++      "lang": "java",
+++      "name": "Generic exceptions should never be thrown",
+++      "severity": "MAJOR",
+++      "type": "CODE_SMELL",
+++      "tags": ["error-handling"],
+++      "params": [],
+++      "htmlDesc": "Internal active Java rule for broad exception handling."
+++    },
+++    {
+++      "key": "java:S2095",
+++      "lang": "java",
+++      "name": "Resources should be closed",
+++      "severity": "BLOCKER",
+++      "type": "BUG",
+++      "tags": ["leak"],
+++      "params": [{"key": "excludedResourceTypes", "defaultValue": ""}],
+++      "htmlDesc": "Internal active Java rule for closing resources."
+++    }
+++  ],
+++  "actives": {
+++    "java:S112": [
+++      {
+++        "qProfile": "java-profile-internal",
+++        "severity": "MAJOR",
+++        "inherit": "NONE"
+++      }
+++    ],
+++    "java:S2095": [
+++      {
+++        "qProfile": "java-profile-internal",
+++        "severity": "BLOCKER",
+++        "inherit": "NONE"
+++      }
+++    ]
+++  }
+++}
++diff --git a/tests/fixtures/sonar/public_jvm_rules_snapshot.json b/tests/fixtures/sonar/public_jvm_rules_snapshot.json
++new file mode 100644
++index 0000000..7cb05e1
++--- /dev/null
+++++ b/tests/fixtures/sonar/public_jvm_rules_snapshot.json
++@@ -0,0 +1,62 @@
+++{
+++  "source": "prepared-public-sonar-jvm-snapshot",
+++  "languages": ["java", "kotlin", "groovy", "scala"],
+++  "rules": [
+++    {
+++      "key": "java:S112",
+++      "language": "java",
+++      "name": "Generic exceptions should never be thrown",
+++      "severity": "MAJOR",
+++      "type": "CODE_SMELL",
+++      "tags": ["error-handling"],
+++      "htmlDesc": "Throw specific exception types so callers can handle failures precisely.",
+++      "agent_summary": "Use specific exception types instead of throwing Exception, Throwable, or RuntimeException directly.",
+++      "bad_pattern": "Throwing new Exception or RuntimeException for domain failures.",
+++      "good_pattern": "Throwing a domain-specific or standard precise exception.",
+++      "fix_strategy": "Replace broad throws with the narrowest meaningful exception without changing behavior.",
+++      "false_positive_note": "Do not change public APIs without checking callers."
+++    },
+++    {
+++      "key": "kotlin:S6518",
+++      "language": "kotlin",
+++      "name": "Nullable values should not be dereferenced unsafely",
+++      "severity": "CRITICAL",
+++      "type": "BUG",
+++      "tags": ["null-safety"],
+++      "htmlDesc": "Avoid using not-null assertions when a nullable value can be handled explicitly.",
+++      "agent_summary": "Handle nullable Kotlin values explicitly instead of using unsafe not-null assertions.",
+++      "bad_pattern": "Using value!! when value may be null.",
+++      "good_pattern": "Use safe calls, Elvis operators, or explicit validation.",
+++      "fix_strategy": "Replace unsafe dereference with explicit null handling that preserves behavior.",
+++      "false_positive_note": "Do not hide required validation failures by silently returning defaults."
+++    },
+++    {
+++      "key": "groovy:S1192",
+++      "language": "groovy",
+++      "name": "String literals should not be duplicated",
+++      "severity": "MINOR",
+++      "type": "CODE_SMELL",
+++      "tags": ["design"],
+++      "htmlDesc": "Repeated string literals make Groovy code harder to maintain.",
+++      "agent_summary": "Extract repeated Groovy string literals only when the name improves clarity.",
+++      "bad_pattern": "Repeating the same magic string across a class.",
+++      "good_pattern": "Use a well-named constant for repeated domain strings.",
+++      "fix_strategy": "Extract repeated literals locally without widening visibility unnecessarily.",
+++      "false_positive_note": "Do not extract one-off literals or reduce readability."
+++    },
+++    {
+++      "key": "scala:S3776",
+++      "language": "scala",
+++      "name": "Cognitive Complexity of functions should not be too high",
+++      "severity": "MAJOR",
+++      "type": "CODE_SMELL",
+++      "tags": ["brain-overload"],
+++      "htmlDesc": "Complex Scala functions should be split into clearer behavior-preserving units.",
+++      "agent_summary": "Keep Scala functions understandable by reducing nested control flow.",
+++      "bad_pattern": "Deeply nested match, if, and loop structures in one function.",
+++      "good_pattern": "Small named helpers that preserve the same semantics.",
+++      "fix_strategy": "Extract cohesive helper functions only after tests prove behavior.",
+++      "false_positive_note": "Do not refactor complex business logic without adequate tests."
+++    }
+++  ]
+++}
++diff --git a/tests/fixtures/sonar/internal_issues_search.json b/tests/fixtures/sonar/internal_issues_search.json
++new file mode 100644
++index 0000000..c83d634
++--- /dev/null
+++++ b/tests/fixtures/sonar/internal_issues_search.json
++@@ -0,0 +1,33 @@
+++{
+++  "paging": {
+++    "pageIndex": 1,
+++    "pageSize": 500,
+++    "total": 2
+++  },
+++  "issues": [
+++    {
+++      "key": "ISSUE-1",
+++      "rule": "java:S112",
+++      "severity": "MAJOR",
+++      "component": "demo:src/main/java/App.java",
+++      "project": "demo",
+++      "line": 12,
+++      "status": "OPEN",
+++      "type": "CODE_SMELL",
+++      "message": "Generic exceptions should never be thrown",
+++      "language": "java"
+++    },
+++    {
+++      "key": "ISSUE-2",
+++      "rule": "kotlin:S6518",
+++      "severity": "CRITICAL",
+++      "component": "demo:src/main/kotlin/App.kt",
+++      "project": "demo",
+++      "line": 8,
+++      "status": "OPEN",
+++      "type": "BUG",
+++      "message": "Nullable values should not be dereferenced unsafely",
+++      "language": "kotlin"
+++    }
+++  ]
+++}
++diff --git a/tests/fixtures/sonar/baseline_issues.json b/tests/fixtures/sonar/baseline_issues.json
++new file mode 100644
++index 0000000..72dbf59
++--- /dev/null
+++++ b/tests/fixtures/sonar/baseline_issues.json
++@@ -0,0 +1,12 @@
+++{
+++  "issues": [
+++    {
+++      "key": "ISSUE-1",
+++      "rule": "java:S112",
+++      "severity": "MAJOR",
+++      "component": "demo:src/main/java/App.java",
+++      "status": "OPEN",
+++      "language": "java"
+++    }
+++  ]
+++}
++diff --git a/tests/fixtures/sonar/latest_issues.json b/tests/fixtures/sonar/latest_issues.json
++new file mode 100644
++index 0000000..72dbf59
++--- /dev/null
+++++ b/tests/fixtures/sonar/latest_issues.json
++@@ -0,0 +1,12 @@
+++{
+++  "issues": [
+++    {
+++      "key": "ISSUE-1",
+++      "rule": "java:S112",
+++      "severity": "MAJOR",
+++      "component": "demo:src/main/java/App.java",
+++      "status": "OPEN",
+++      "language": "java"
+++    }
+++  ]
+++}
+diff --git a/artifacts/SONAR-GOV-001/summary.md b/artifacts/SONAR-GOV-001/summary.md
+new file mode 100644
+index 0000000..13d01cc
+--- /dev/null
++++ b/artifacts/SONAR-GOV-001/summary.md
+@@ -0,0 +1,69 @@
++# SONAR-GOV-001 Summary
++
++## Status
++
++- Final status: PASS
++
++## Task
++
++- Role: inline implementation executor
++- Runbook: P0-single-lane-story
++- Closure slice: local Sonar JVM rules governance package from `SonarSkillgoal.md`
++- Non-closure boundary: no real internal SonarQube secrets, no live internal scan, no CI provider integration, no non-stdlib Python dependencies
++
++## Modified Files
++
++- `AGENTS.md`
++- `tasks/SONAR-GOV-001.md`
++- `docs/superpowers/plans/2026-06-14-sonar-governance.md`
++- `scripts/sonar_export_rules.py`
++- `scripts/sonar_scan.sh`
++- `scripts/sonar_pull_issues.py`
++- `scripts/sonar_verify_no_new_issues.py`
++- `.ai-governance/sonar/config.example.json`
++- `.ai-governance/sonar/default-rules/*`
++- `.ai-governance/sonar/rules/*`
++- `.ai-governance/sonar/evidence/implementation-report.md`
++- `.skills/sonar-quality-guard/SKILL.md`
++- `.agents/sonar-rules-sync-agent.md`
++- `.agents/sonar-remediation-agent.md`
++- `.agents/sonar-vibe-coding-agent.md`
++- `.github/copilot-instructions.md`
++- `docs/vscode-copilot-sonar-guide.md`
++- `docs/sonar-agent-governance.md`
++- `tests/test_sonar_export_rules.py`
++- `tests/fixtures/sonar/*`
++
++## Verification
++
++- `task-check`: rc 0
++- `test`: rc 0
++- `lint`: rc 0
++- `public-export`: rc 0
++- `validate-rules`: rc 0
++- `import-snapshot`: rc 0
++- `summarize`: rc 0
++- `pull-issues`: rc 0
++- `verify-no-new`: rc 0
++- `shell-lint`: rc 0
++- `secret-scan`: rc 0
++
++## Scope Compliance
++
++- All modified source, docs, fixture, governance, and evidence files are within the `SONAR-GOV-001` allowlist.
++- Public default rules cover Java, Kotlin, Groovy, and Scala.
++- Internal SonarQube values remain parameterized through CLI arguments, config, and environment variables.
++- No token values are persisted.
++- Work stayed inside the requested Sonar governance package.
++
++## Evidence
++
++- Evidence path: `artifacts/SONAR-GOV-001/`
++- Implementation report: `.ai-governance/sonar/evidence/implementation-report.md`
++
++## Evidence Repair
++
++- Repaired by `SONAR-REPAIR-01` on 2026-06-14.
++- Diagnosis: the original repository had no baseline commit, so `git diff` did not include untracked implementation files and `git/diff.patch` was empty.
++- Repair: `git/diff.patch` now contains add-file diffs for the `SONAR-GOV-001` implementation, docs, tests, task file, and implementation report.
++- Repair evidence path: `artifacts/SONAR-REPAIR-01/`
+diff --git a/MEMORY.md b/MEMORY.md
+new file mode 100644
+index 0000000..0477d5e
+--- /dev/null
++++ b/MEMORY.md
+@@ -0,0 +1,33 @@
++# Memory
++
++## 2026-06-14 - Global Agent Workflow Governance
++
++- Decision: future non-trivial work in this repository must follow the Superpowers Execution Loop: skill check, Brainstorming, Planning, atomic tasking, execution with verification, and memory update.
++- Decision: coding tasks are atomic by default and require task files under `tasks/` unless the prompt explicitly authorizes a trivial-work bypass.
++- Decision: coding changes require strict TDD RED-GREEN-REFACTOR and Atomic Evidence Gates before PASS claims.
++- Decision: large tasks must be split into waves before coding starts, with explicit closure, non-closure, allowed files, verification commands, evidence path, and dependency ordering.
++- Decision: mattpocock `grill-me` style questioning is required for important plans and ambiguous decisions; `diagnose` is required for bugs, regressions, evidence gaps, and suspicious behavior.
++- Decision: YAGNI and surgical changes are mandatory for every task.
++- Reason: the previous Sonar governance implementation showed that a broad task can pass shallow checks while still leaving Spec and evidence gaps. The repository now treats process discipline as a default guardrail against vibe coding.
++- Affected scope: `AGENTS.md`, future `tasks/**`, future `artifacts/<TASK-ID>/`, and future major-task/session memory updates.
++- Evidence path: `artifacts/PROCESS-GOV-001/`
++- Follow-up tasks: None
++
++## 2026-06-14 - Sonar Review Repair Planning
++
++- Decision: repair `review.md` findings through serialized atomic waves instead of one broad implementation pass.
++- Decision: coding waves will follow strict RED-GREEN-REFACTOR and Atomic Evidence Gates before any PASS claim.
++- Decision: public Sonar rule content must be traceable or imported from a prepared snapshot source; invented public rule content is out of scope.
++- Decision: language-key precedence is explicit config override, then internal API detection, then defaults; rule-source precedence is internal project active rules, then internal explicit profile rules, then public defaults.
++- Reason: `review.md` found critical evidence and precedence gaps plus major importer, validation, public-pack, and test coverage gaps. The repair needs wave ownership to keep changes surgical and auditable.
++- Affected scope: `tasks/sonar-repair/**`, `docs/superpowers/plans/2026-06-14-sonar-review-repair.md`, future `artifacts/SONAR-REPAIR-*/`, and the Sonar governance implementation files named in those task files.
++- Evidence path: `artifacts/SONAR-REPAIR-00/`
++- Follow-up tasks: `SONAR-REPAIR-01-EVIDENCE`, `SONAR-REPAIR-02-INTERNAL`, `SONAR-REPAIR-03-SNAPSHOT`, `SONAR-REPAIR-04-VALIDATE`, `SONAR-REPAIR-05-HELPERS`, `SONAR-REPAIR-06-FINAL`
++
++## 2026-06-14 - SONAR-REPAIR-01 Evidence Repair
++
++- Decision: repaired `artifacts/SONAR-GOV-001/git/diff.patch` by generating add-file diffs for the original Sonar governance deliverables.
++- Reason: the repository has no baseline commit, so the original `git diff` captured no untracked implementation files and produced a zero-byte patch.
++- Affected scope: `artifacts/SONAR-GOV-001/git/diff.patch`, `artifacts/SONAR-GOV-001/summary.md`, `artifacts/SONAR-REPAIR-01/`
++- Evidence path: `artifacts/SONAR-REPAIR-01/`
++- Follow-up tasks: `SONAR-REPAIR-02-INTERNAL`, `SONAR-REPAIR-03-SNAPSHOT`, `SONAR-REPAIR-04-VALIDATE`, `SONAR-REPAIR-05-HELPERS`, `SONAR-REPAIR-06-FINAL`
+diff --git a/artifacts/SONAR-REPAIR-01/summary.md b/artifacts/SONAR-REPAIR-01/summary.md
+new file mode 100644
+index 0000000..5dce1fb
+--- /dev/null
++++ b/artifacts/SONAR-REPAIR-01/summary.md
+@@ -0,0 +1,32 @@
++# SONAR-REPAIR-01 Summary
++
++## Status
++- Final status: PASS
++
++## Task
++- Role: evidence repair executor
++- Runbook: evidence-repair-only
++- Closure slice: repair the empty `SONAR-GOV-001` diff evidence with a non-empty reviewable patch
++- Non-closure boundary: no source, test, docs, rule-pack, or original task-file behavior changes
++
++## Modified Files
++- `artifacts/SONAR-GOV-001/git/diff.patch`
++- `artifacts/SONAR-GOV-001/summary.md`
++- `MEMORY.md`
++- `artifacts/SONAR-REPAIR-01/**`
++
++## Verification
++- `lint`: task shape check passed.
++- `diagnose-empty-diff`: confirmed the original `SONAR-GOV-001` patch was empty before repair.
++- `repair-diff`: regenerated `artifacts/SONAR-GOV-001/git/diff.patch` as a non-empty add-file patch.
++- `test`: confirmed `artifacts/SONAR-GOV-001/git/diff.patch` is non-empty.
++- `grep-patch`: confirmed the repaired patch contains `scripts/sonar_export_rules.py`.
++- `validate-original`: failed because later `MEMORY.md` and `review.md` files are outside the historical `SONAR-GOV-001` allowlist in the current dirty workspace. The original task metadata was not altered to hide later files.
++
++## Scope Compliance
++- Edited files are inside the `SONAR-REPAIR-01` allowlist.
++- The original implementation code was not modified.
++- The original `tasks/SONAR-GOV-001.md` task file was not changed.
++
++## Notes
++- Repaired SONAR-GOV-001 diff evidence; direct historical validate is blocked by later out-of-scope files in the current dirty workspace.
+diff --git a/artifacts/SONAR-REPAIR-01/task.json b/artifacts/SONAR-REPAIR-01/task.json
+new file mode 100644
+index 0000000..c3279d3
+--- /dev/null
++++ b/artifacts/SONAR-REPAIR-01/task.json
+@@ -0,0 +1,14 @@
++{
++  "task_id": "SONAR-REPAIR-01",
++  "task_file": "tasks/sonar-repair/SONAR-REPAIR-01-evidence.md",
++  "allowlist": [
++    "artifacts/SONAR-GOV-001/git/diff.patch",
++    "artifacts/SONAR-GOV-001/summary.md",
++    "artifacts/SONAR-GOV-001/outputs/**",
++    "MEMORY.md",
++    "artifacts/SONAR-REPAIR-01/**"
++  ],
++  "init_ts": "20260614T115342",
++  "baseline_dirty": true,
++  "repo_root": "/Users/cfcc/Workshop/myprojects/sonaragent"
++}
+diff --git a/artifacts/SONAR-REPAIR-01/results.jsonl b/artifacts/SONAR-REPAIR-01/results.jsonl
+new file mode 100644
+index 0000000..6f61d0a
+--- /dev/null
++++ b/artifacts/SONAR-REPAIR-01/results.jsonl
+@@ -0,0 +1,7 @@
++{"log": "artifacts/SONAR-REPAIR-01/outputs/20260614T115347_lint.log", "rc": 0, "step": "lint", "ts": "20260614T115347"}
++{"log": "artifacts/SONAR-REPAIR-01/outputs/20260614T115351_diagnose-empty-diff.log", "rc": 0, "step": "diagnose-empty-diff", "ts": "20260614T115351"}
++{"log": "artifacts/SONAR-REPAIR-01/outputs/20260614T115355_diagnose-status.log", "rc": 0, "step": "diagnose-status", "ts": "20260614T115355"}
++{"log": "artifacts/SONAR-REPAIR-01/outputs/20260614T115407_repair-diff.log", "rc": 0, "step": "repair-diff", "ts": "20260614T115407"}
++{"log": "artifacts/SONAR-REPAIR-01/outputs/20260614T115432_test.log", "rc": 0, "step": "test", "ts": "20260614T115432"}
++{"log": "artifacts/SONAR-REPAIR-01/outputs/20260614T115436_grep-patch.log", "rc": 0, "step": "grep-patch", "ts": "20260614T115436"}
++{"log": "artifacts/SONAR-REPAIR-01/outputs/20260614T115440_validate-original.log", "rc": 1, "step": "validate-original", "ts": "20260614T115440"}
+diff --git a/artifacts/SONAR-REPAIR-01/commands.jsonl b/artifacts/SONAR-REPAIR-01/commands.jsonl
+new file mode 100644
+index 0000000..df2f659
+--- /dev/null
++++ b/artifacts/SONAR-REPAIR-01/commands.jsonl
+@@ -0,0 +1,8 @@
++{"cmd": "python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/sonar-repair/SONAR-REPAIR-01-evidence.md", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "lint", "ts": "20260614T115347"}
++{"cmd": "test '!' -s artifacts/SONAR-GOV-001/git/diff.patch", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "diagnose-empty-diff", "ts": "20260614T115351"}
++{"cmd": "sed -n 1,80p artifacts/SONAR-GOV-001/git/status.txt", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "diagnose-status", "ts": "20260614T115355"}
++{"cmd": "/bin/zsh -lc 'patch=artifacts/SONAR-GOV-001/git/diff.patch; : > \"$patch\"; files=(AGENTS.md SonarSkillgoal.md tasks/SONAR-GOV-001.md docs/superpowers/plans/2026-06-14-sonar-governance.md scripts/sonar_export_rules.py scripts/sonar_scan.sh scripts/sonar_pull_issues.py scripts/sonar_verify_no_new_issues.py .ai-governance/sonar/config.example.json .ai-governance/sonar/default-rules/metadata.json .ai-governance/sonar/default-rules/public-jvm-rules.raw.json .ai-governance/sonar/default-rules/public-jvm-rules.normalized.json .ai-governance/sonar/default-rules/public-jvm-rules.summary.md .skills/sonar-quality-guard/SKILL.md .agents/sonar-rules-sync-agent.md .agents/sonar-remediation-agent.md .agents/sonar-vibe-coding-agent.md .github/copilot-instructions.md docs/vscode-copilot-sonar-guide.md docs/sonar-agent-governance.md .ai-governance/sonar/evidence/implementation-report.md tests/test_sonar_export_rules.py tests/fixtures/sonar/internal_qualityprofiles_search.json tests/fixtures/sonar/internal_rules_search_java.json tests/fixtures/sonar/public_jvm_rules_snapshot.json tests/fixtures/sonar/internal_issues_search.json tests/fixtures/sonar/baseline_issues.json tests/fixtures/sonar/latest_issues.json); for f in $files; do if [ -f \"$f\" ]; then git diff --no-index -- /dev/null \"$f\" >> \"$patch\" || true; fi; done; test -s \"$patch\"'", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "repair-diff", "ts": "20260614T115407"}
++{"cmd": "test -s artifacts/SONAR-GOV-001/git/diff.patch", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "test", "ts": "20260614T115432"}
++{"cmd": "grep -q scripts/sonar_export_rules.py artifacts/SONAR-GOV-001/git/diff.patch", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "grep-patch", "ts": "20260614T115436"}
++{"cmd": "python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py validate SONAR-GOV-001", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "validate-original", "ts": "20260614T115440"}
++{"cmd": "/bin/zsh -lc 'patch=artifacts/SONAR-REPAIR-01/git/diff.patch; : > \"$patch\"; files=(artifacts/SONAR-GOV-001/git/diff.patch artifacts/SONAR-GOV-001/summary.md MEMORY.md artifacts/SONAR-REPAIR-01/summary.md artifacts/SONAR-REPAIR-01/task.json artifacts/SONAR-REPAIR-01/results.jsonl artifacts/SONAR-REPAIR-01/commands.jsonl); for f in $files; do if [ -f \"$f\" ]; then git diff --no-index -- /dev/null \"$f\" >> \"$patch\" || true; fi; done; test -s \"$patch\"'", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "patch", "ts": "20260614T115611"}

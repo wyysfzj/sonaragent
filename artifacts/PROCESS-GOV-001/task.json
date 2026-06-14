@@ -1,0 +1,13 @@
+{
+  "task_id": "PROCESS-GOV-001",
+  "task_file": "tasks/PROCESS-GOV-001.md",
+  "allowlist": [
+    "AGENTS.md",
+    "MEMORY.md",
+    "tasks/PROCESS-GOV-001.md",
+    "artifacts/PROCESS-GOV-001/**"
+  ],
+  "init_ts": "20260614T111214",
+  "baseline_dirty": true,
+  "repo_root": "/Users/cfcc/Workshop/myprojects/sonaragent"
+}

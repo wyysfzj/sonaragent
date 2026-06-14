@@ -1,0 +1,6 @@
+test_import_public_snapshot_accepts_json_xml_and_csv (tests.test_sonar_export_rules.SonarExportRulesTests.test_import_public_snapshot_accepts_json_xml_and_csv) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.022s
+
+OK

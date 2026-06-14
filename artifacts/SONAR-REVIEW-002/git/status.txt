@@ -1,0 +1,74 @@
+## No commits yet on master
+ A MEMORY.md
+ A artifacts/SONAR-REVIEW-002/baseline_allowlist.diff
+ A artifacts/SONAR-REVIEW-002/baseline_external_files.txt
+ A artifacts/SONAR-REVIEW-002/commands.jsonl
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T174811_lint.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T174816_test.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T174823_export-public.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T174831_shell-lint.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T174831_summarize-public.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T174831_validate-public.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T174843_validate-gate-12.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T174843_validate-gate-13.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T174843_validate-gate-14.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T174843_validate-gate-15.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T174858_inspect-final-export-counts.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T174858_inspect-public-metadata.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T174858_validate-gate-16.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T174858_validate-gate-17.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T174917_audit-artifact-file-completeness.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T175030_diagnose-active-pack-staleness.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T175036_validate-committed-active-rules.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T175050_inspect-committed-active-report.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T175050_inspect-doc-active-kb-references.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T175050_inspect-test-names.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T175118_audit-current-doc-legacy-text.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T175118_audit-default-pack-schema.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T175118_audit-secret-placeholders.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T175137_audit-secret-assignments-refined.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T175153_audit-sonar-token-literals.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T175333_assert-review-structure.log
+ A artifacts/SONAR-REVIEW-002/outputs/20260614T175333_test-after-review.log
+ A artifacts/SONAR-REVIEW-002/results.jsonl
+ A artifacts/SONAR-REVIEW-002/summary.md
+ A artifacts/SONAR-REVIEW-002/task.json
+ A review.md
+ A tasks/sonar-review/SONAR-REVIEW-002-current-gap-audit.md
+?? .agents/
+?? .ai-governance/
+?? .github/
+?? .skills/
+?? AGENTS.md
+?? SonarSkillgoal.md
+?? artifacts/PROCESS-GOV-001/
+?? artifacts/SONAR-GOV-001/
+?? artifacts/SONAR-PACK-12/
+?? artifacts/SONAR-PACK-13/
+?? artifacts/SONAR-PACK-14/
+?? artifacts/SONAR-PACK-15/
+?? artifacts/SONAR-PACK-16/
+?? artifacts/SONAR-PACK-17/
+?? artifacts/SONAR-REPAIR-00/
+?? artifacts/SONAR-REPAIR-01/
+?? artifacts/SONAR-REPAIR-02/
+?? artifacts/SONAR-REPAIR-03/
+?? artifacts/SONAR-REPAIR-04/
+?? artifacts/SONAR-REPAIR-05/
+?? artifacts/SONAR-REPAIR-06/
+?? artifacts/SONAR-REPAIR-07/
+?? artifacts/SONAR-REPAIR-08/
+?? artifacts/SONAR-REPAIR-09/
+?? artifacts/SONAR-REPAIR-10/
+?? artifacts/SONAR-REPAIR-11/
+?? artifacts/SONAR-REVIEW-001/
+?? artifacts/SONAR-REVIEW-002/git/
+?? artifacts/SONAR-REVIEW-002/outputs/20260614T175356_diagnose-status-granularity.log
+?? docs/
+?? scripts/
+?? tasks/PROCESS-GOV-001.md
+?? tasks/SONAR-GOV-001.md
+?? tasks/sonar-public-pack/
+?? tasks/sonar-repair/
+?? tasks/sonar-review/SONAR-REVIEW-001-current-gap-audit.md
+?? tests/

@@ -1,0 +1,11 @@
+{
+  "metadata_rule_count": 1,
+  "languages": [
+    "java"
+  ],
+  "rule": {
+    "key": "java:S1451",
+    "language": "java",
+    "description_length": 0
+  }
+}

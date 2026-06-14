@@ -1,0 +1,10 @@
+test_auto_mode_no_fallback_fails_without_internal_config (tests.test_sonar_export_rules.SonarExportRulesTests.test_auto_mode_no_fallback_fails_without_internal_config) ... ERROR:root:Auto mode requires complete internal configuration when fallback is disabled.
+ok
+test_verify_no_new_issues_fails_for_new_major_by_default (tests.test_sonar_export_rules.SonarExportRulesTests.test_verify_no_new_issues_fails_for_new_major_by_default) ... ok
+test_pull_issues_live_mode_applies_language_key_overrides (tests.test_sonar_export_rules.SonarExportRulesTests.test_pull_issues_live_mode_applies_language_key_overrides) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.060s
+
+OK
+Wrote 1 issue(s) to /var/folders/sk/ztjhws892vb_t2v7fplsqk7h0000gn/T/tmps18qiugl/issues.json

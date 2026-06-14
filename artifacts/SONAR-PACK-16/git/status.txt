@@ -1,0 +1,54 @@
+## No commits yet on master
+ A .ai-governance/sonar/evidence/final-review-report.md
+ A .ai-governance/sonar/evidence/implementation-report.md
+ A MEMORY.md
+ A artifacts/SONAR-PACK-16/baseline_allowlist.diff
+ A artifacts/SONAR-PACK-16/baseline_external_files.txt
+ A artifacts/SONAR-PACK-16/commands.jsonl
+ A artifacts/SONAR-PACK-16/outputs/20260614T170813_lint.log
+ A artifacts/SONAR-PACK-16/outputs/20260614T170932_assert-no-legacy-doc-text.log
+ A artifacts/SONAR-PACK-16/outputs/20260614T170940_assert-current-doc-text.log
+ A artifacts/SONAR-PACK-16/outputs/20260614T170940_test.log
+ A artifacts/SONAR-PACK-16/outputs/20260614T170949_export-public-pack.log
+ A artifacts/SONAR-PACK-16/outputs/20260614T170949_validate-public-pack-export.log
+ A artifacts/SONAR-PACK-16/outputs/20260614T171000_validate-public-pack-export-retry.log
+ A artifacts/SONAR-PACK-16/results.jsonl
+ A artifacts/SONAR-PACK-16/summary.md
+ A artifacts/SONAR-PACK-16/task.json
+ A docs/sonar-agent-governance.md
+ A docs/vscode-copilot-sonar-guide.md
+?? .agents/
+?? .ai-governance/sonar/config.example.json
+?? .ai-governance/sonar/default-rules/
+?? .ai-governance/sonar/evidence/public-rules-source-decision.md
+?? .ai-governance/sonar/rules/
+?? .github/
+?? .skills/
+?? AGENTS.md
+?? SonarSkillgoal.md
+?? artifacts/PROCESS-GOV-001/
+?? artifacts/SONAR-GOV-001/
+?? artifacts/SONAR-PACK-12/
+?? artifacts/SONAR-PACK-13/
+?? artifacts/SONAR-PACK-14/
+?? artifacts/SONAR-PACK-15/
+?? artifacts/SONAR-PACK-16/git/
+?? artifacts/SONAR-PACK-16/outputs/20260614T171034_diagnose-status-granularity.log
+?? artifacts/SONAR-REPAIR-00/
+?? artifacts/SONAR-REPAIR-01/
+?? artifacts/SONAR-REPAIR-02/
+?? artifacts/SONAR-REPAIR-03/
+?? artifacts/SONAR-REPAIR-04/
+?? artifacts/SONAR-REPAIR-05/
+?? artifacts/SONAR-REPAIR-06/
+?? artifacts/SONAR-REPAIR-07/
+?? artifacts/SONAR-REPAIR-08/
+?? artifacts/SONAR-REPAIR-09/
+?? artifacts/SONAR-REPAIR-10/
+?? artifacts/SONAR-REPAIR-11/
+?? artifacts/SONAR-REVIEW-001/
+?? docs/superpowers/
+?? review.md
+?? scripts/
+?? tasks/
+?? tests/

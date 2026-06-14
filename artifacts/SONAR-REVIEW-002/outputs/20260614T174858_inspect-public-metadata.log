@@ -1,0 +1,21 @@
+{
+  "source": "sonarcloud-public-rules-api",
+  "snapshot_format": "json",
+  "rule_count": 1041,
+  "counts_by_language": {
+    "groovy": 62,
+    "java": 763,
+    "kotlin": 175,
+    "scala": 41
+  },
+  "counts_by_severity": {
+    "BLOCKER": 75,
+    "CRITICAL": 196,
+    "INFO": 19,
+    "MAJOR": 491,
+    "MINOR": 260
+  },
+  "snapshot_role": "committed_public_default_pack",
+  "source_url_template": "https://sonarcloud.io/api/rules/search?organization=sonarsource&languages=java,kotlin,groovy,scala&ps=500&p=<page>",
+  "normal_development_requires_public_internet": false
+}

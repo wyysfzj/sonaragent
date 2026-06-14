@@ -1,0 +1,3 @@
+26:  --input path/to/public-sonar-jvm-rules.json \
+34:  --input path/to/public-sonar-jvm-rules.xml \
+38:  --input path/to/public-sonar-jvm-rules.csv \

@@ -1,0 +1,6 @@
+{"log": "artifacts/SONAR-REPAIR-05/outputs/20260614T121525_lint.log", "rc": 0, "step": "lint", "ts": "20260614T121525"}
+{"log": "artifacts/SONAR-REPAIR-05/outputs/20260614T121622_red-helpers.log", "rc": 1, "step": "red-helpers", "ts": "20260614T121622"}
+{"log": "artifacts/SONAR-REPAIR-05/outputs/20260614T121718_test.log", "rc": 0, "step": "test", "ts": "20260614T121718"}
+{"log": "artifacts/SONAR-REPAIR-05/outputs/20260614T121725_full-tests.log", "rc": 0, "step": "full-tests", "ts": "20260614T121725"}
+{"log": "artifacts/SONAR-REPAIR-05/outputs/20260614T121730_verify-no-new-default.log", "rc": 0, "step": "verify-no-new-default", "ts": "20260614T121730"}
+{"log": "artifacts/SONAR-REPAIR-05/outputs/20260614T121801_patch.log", "rc": 0, "step": "patch", "ts": "20260614T121801"}

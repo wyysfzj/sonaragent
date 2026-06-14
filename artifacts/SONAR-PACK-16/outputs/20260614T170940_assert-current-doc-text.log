@@ -1,0 +1,11 @@
+.ai-governance/sonar/evidence/final-review-report.md:9:The committed public default pack is no longer a 4-rule fallback. It is a traceable 1041-rule JVM pack imported from the public SonarCloud rules API under `organization=sonarsource`, committed under `.ai-governance/sonar/default-rules/`, and usable without live public internet during normal development.
+.ai-governance/sonar/evidence/final-review-report.md:15:- Source: public SonarCloud rules API.
+.ai-governance/sonar/evidence/final-review-report.md:24:- Total rules: 1041.
+.ai-governance/sonar/evidence/implementation-report.md:66:- SonarCloud `sysTags` preservation in normalized tags
+.ai-governance/sonar/evidence/implementation-report.md:67:- committed public default pack provenance, rule count, and JVM language coverage
+.ai-governance/sonar/evidence/implementation-report.md:113:- Normal development uses the committed public default pack without live public internet access.
+.ai-governance/sonar/evidence/implementation-report.md:115:- The current committed public default pack is a 1041-rule public SonarCloud JVM snapshot. Do not invent or hand-author public rule content to inflate future packs.
+docs/vscode-copilot-sonar-guide.md:9:Validate the committed public default pack:
+docs/vscode-copilot-sonar-guide.md:22:Normal development does not require live public internet access. The committed default pack is a traceable public SonarCloud JVM snapshot covering Java, Kotlin, Groovy, and Scala. Refresh from a prepared JSON snapshot when a newer public pack is needed:
+docs/sonar-agent-governance.md:20:Public defaults provide an offline-usable JVM Sonar rules pack for Java, Kotlin, Groovy, and Scala. The committed default pack is imported from the public SonarCloud rules API under `organization=sonarsource` and currently contains 1041 traceable rules:
+docs/sonar-agent-governance.md:91:- The committed public default pack reflects the public SonarCloud rule metadata captured in `.ai-governance/sonar/default-rules/metadata.json`; refresh it when the project needs a newer public snapshot.

@@ -1,0 +1,764 @@
+# High-Risk Sonar Rules
+
+- `groovydre:S1067` [groovy/CRITICAL]: Follow Sonar rule groovydre:S1067: Expressions should not be too complex.
+- `groovydre:S107` [groovy/MAJOR]: Follow Sonar rule groovydre:S107: Functions should not have too many parameters.
+- `groovydre:S1134` [groovy/MAJOR]: Follow Sonar rule groovydre:S1134: Track uses of "FIXME" tags.
+- `groovydre:S1145` [groovy/MAJOR]: Follow Sonar rule groovydre:S1145: Useless "if(true) {...}" and "if(false){...}" blocks should be removed.
+- `groovydre:S1151` [groovy/MAJOR]: Follow Sonar rule groovydre:S1151: "switch case" clauses should not have too many lines of code.
+- `groovydre:S1192` [groovy/CRITICAL]: Follow Sonar rule groovydre:S1192: String literals should not be duplicated.
+- `groovydre:S122` [groovy/MAJOR]: Follow Sonar rule groovydre:S122: Statements should be on separate lines.
+- `groovydre:S126` [groovy/CRITICAL]: Follow Sonar rule groovydre:S126: "if ... else if" constructs should end with "else" clauses.
+- `groovydre:S134` [groovy/CRITICAL]: Follow Sonar rule groovydre:S134: Control flow statements "if", "for", "while", "switch" and "try" should not be nested too deeply.
+- `groovydre:S138` [groovy/MAJOR]: Follow Sonar rule groovydre:S138: Functions should not have too many lines of code.
+- `groovydre:S1479` [groovy/MAJOR]: Follow Sonar rule groovydre:S1479: "switch" statements should not have too many "case" clauses.
+- `groovydre:S1821` [groovy/CRITICAL]: Follow Sonar rule groovydre:S1821: "switch" statements should not be nested.
+- `groovydre:S1862` [groovy/MAJOR]: Follow Sonar rule groovydre:S1862: Related "if/else if" statements should not have the same condition.
+- `groovydre:S2260` [groovy/MAJOR]: Follow Sonar rule groovydre:S2260: Groovy parser failure.
+- `groovydre:S3923` [groovy/MAJOR]: Follow Sonar rule groovydre:S3923: All branches in a conditional structure should not have exactly the same implementation.
+- `groovydre:S8269` [groovy/MAJOR]: Follow Sonar rule groovydre:S8269: "wait()" calls should be inside "while" loops.
+- `groovydre:S8272` [groovy/MAJOR]: Follow Sonar rule groovydre:S8272: Classes with a "clone()" method should implement "Cloneable".
+- `groovydre:S8275` [groovy/BLOCKER]: Follow Sonar rule groovydre:S8275: Null checks should use correct logical operators.
+- `groovydre:S8287` [groovy/BLOCKER]: Follow Sonar rule groovydre:S8287: Test methods should contain assertions.
+- `groovydre:S8289` [groovy/MAJOR]: Follow Sonar rule groovydre:S8289: File operations should specify charset encoding.
+- `groovydre:S8298` [groovy/MAJOR]: Follow Sonar rule groovydre:S8298: "@TimedInterrupt" should not be used on static methods.
+- `groovydre:S8303` [groovy/MAJOR]: Follow Sonar rule groovydre:S8303: Star imports should be replaced with explicit imports.
+- `groovydre:S8304` [groovy/CRITICAL]: Follow Sonar rule groovydre:S8304: Duplicate import statements should be removed.
+- `groovydre:S8306` [groovy/MAJOR]: Follow Sonar rule groovydre:S8306: Control structures should use braces.
+- `groovydre:S8309` [groovy/BLOCKER]: Follow Sonar rule groovydre:S8309: Do not use "sort(false)" to avoid confusion.
+- `groovydre:S8311` [groovy/MAJOR]: Follow Sonar rule groovydre:S8311: Method names should not use reserved keywords.
+- `groovydre:S8314` [groovy/CRITICAL]: Follow Sonar rule groovydre:S8314: Static imports should appear before regular imports.
+- `groovydre:S8315` [groovy/MAJOR]: Follow Sonar rule groovydre:S8315: Empty strings should not be used for type conversion.
+- `groovydre:S8320` [groovy/MAJOR]: Follow Sonar rule groovydre:S8320: GString expressions should not be used as map keys.
+- `groovydre:S8323` [groovy/BLOCKER]: Follow Sonar rule groovydre:S8323: Property names should use camelCase.
+- `groovydre:S8326` [groovy/MAJOR]: Follow Sonar rule groovydre:S8326: Range methods should be used appropriately to avoid unexpected behavior.
+- `groovydre:S8327` [groovy/CRITICAL]: Follow Sonar rule groovydre:S8327: Jenkins pipeline scripts should use pipeline steps instead of direct file I/O operations.
+- `groovydre:S8351` [groovy/MAJOR]: Follow Sonar rule groovydre:S8351: Input statements should be wrapped with timeouts and placed outside agent blocks.
+- `groovydre:S8353` [groovy/CRITICAL]: Follow Sonar rule groovydre:S8353: Pipeline parameters should not use environment variables in default values.
+- `groovydre:S8355` [groovy/CRITICAL]: Follow Sonar rule groovydre:S8355: Variables containing complex objects should not be declared in environment blocks.
+- `groovydre:S8356` [groovy/CRITICAL]: Follow Sonar rule groovydre:S8356: Pipeline parameter definitions should not reference locally-defined environment variables.
+- `groovydre:S8358` [groovy/CRITICAL]: Follow Sonar rule groovydre:S8358: Pipeline steps should not be called from "@NonCPS" methods.
+- `groovydre:S8359` [groovy/CRITICAL]: Follow Sonar rule groovydre:S8359: Methods with closure parameters should not have ambiguous overloads.
+- `groovydre:S8360` [groovy/CRITICAL]: Follow Sonar rule groovydre:S8360: "getItemByFullName" should be used to access Jenkins jobs in folders.
+- `groovydre:S8361` [groovy/CRITICAL]: Follow Sonar rule groovydre:S8361: String split results should not be accessed by index without bounds checking.
+- `groovydre:S8364` [groovy/CRITICAL]: Follow Sonar rule groovydre:S8364: JUnit step should specify test results file pattern.
+- `groovydre:S8365` [groovy/MAJOR]: Follow Sonar rule groovydre:S8365: Temporary files should be deleted after use in Jenkins pipelines.
+- `groovydre:S8366` [groovy/MAJOR]: Follow Sonar rule groovydre:S8366: Script-level variables should use "@Field" annotation instead of binding variables.
+- `groovydre:S8524` [groovy/CRITICAL]: Follow Sonar rule groovydre:S8524: Try-catch blocks should be wrapped in "script" blocks in declarative pipelines.
+- `groovydre:S8525` [groovy/MAJOR]: Follow Sonar rule groovydre:S8525: Scripted code should be wrapped in "script" blocks within declarative pipeline stages.
+- `groovydre:S8526` [groovy/CRITICAL]: Follow Sonar rule groovydre:S8526: SCM checkouts should use dedicated steps instead of shell commands with credentials.
+- `groovydre:S8527` [groovy/CRITICAL]: Follow Sonar rule groovydre:S8527: "credentials()" should be used instead of "withCredentials" in environment sections.
+- `groovydre:S8531` [groovy/CRITICAL]: Follow Sonar rule groovydre:S8531: Declarative and Scripted Pipeline syntax should not be mixed.
+- `groovydre:S8536` [groovy/CRITICAL]: Follow Sonar rule groovydre:S8536: Jenkins "parallel" steps should use named arguments.
+- `groovydre:S8538` [groovy/CRITICAL]: Follow Sonar rule groovydre:S8538: PATH modifications in "environment" blocks should use "$PATH" instead of "${env.PATH}".
+- `groovydre:S8539` [groovy/CRITICAL]: Follow Sonar rule groovydre:S8539: Choice parameters should be passed as strings when calling Jenkins jobs.
+- `groovydre:S8540` [groovy/CRITICAL]: Follow Sonar rule groovydre:S8540: GitHub source blocks in Jenkins multibranch pipelines should include an explicit "id" field.
+- `java:NoSonar` [java/MAJOR]: Follow Sonar rule java:NoSonar: Track uses of "NOSONAR" comments.
+- `java:S103` [java/MAJOR]: Follow Sonar rule java:S103: Lines should not be too long.
+- `java:S104` [java/MAJOR]: Follow Sonar rule java:S104: Files should not have too many lines of code.
+- `java:S106` [java/MAJOR]: Follow Sonar rule java:S106: Standard outputs should not be used directly to log anything.
+- `java:S1065` [java/MAJOR]: Follow Sonar rule java:S1065: Unused labels should be removed.
+- `java:S1066` [java/MAJOR]: Follow Sonar rule java:S1066: Mergeable "if" statements should be combined.
+- `java:S1067` [java/CRITICAL]: Follow Sonar rule java:S1067: Expressions should not be too complex.
+- `java:S1068` [java/MAJOR]: Follow Sonar rule java:S1068: Unused "private" fields should be removed.
+- `java:S107` [java/MAJOR]: Follow Sonar rule java:S107: Methods should not have too many parameters.
+- `java:S108` [java/MAJOR]: Follow Sonar rule java:S108: Nested blocks of code should not be left empty.
+- `java:S109` [java/MAJOR]: Follow Sonar rule java:S109: Magic numbers should not be used.
+- `java:S110` [java/MAJOR]: Follow Sonar rule java:S110: Inheritance tree of classes should not be too deep.
+- `java:S1110` [java/MAJOR]: Follow Sonar rule java:S1110: Redundant pairs of parentheses should be removed.
+- `java:S1111` [java/MAJOR]: Follow Sonar rule java:S1111: The "Object.finalize()" method should not be called.
+- `java:S1113` [java/CRITICAL]: Follow Sonar rule java:S1113: The "Object.finalize()" method should not be overridden.
+- `java:S1114` [java/CRITICAL]: Follow Sonar rule java:S1114: "super.finalize()" should be called at the end of "Object.finalize()" implementations.
+- `java:S1117` [java/MAJOR]: Follow Sonar rule java:S1117: Local variables should not shadow class fields.
+- `java:S1118` [java/MAJOR]: Follow Sonar rule java:S1118: Utility classes should not have public constructors.
+- `java:S1119` [java/MAJOR]: Follow Sonar rule java:S1119: Labels should not be used.
+- `java:S112` [java/MAJOR]: Follow Sonar rule java:S112: Generic exceptions should never be thrown.
+- `java:S1121` [java/MAJOR]: Follow Sonar rule java:S1121: Assignments should not be made from within sub-expressions.
+- `java:S1123` [java/MAJOR]: Follow Sonar rule java:S1123: Deprecated elements should have both the annotation and the Javadoc tag.
+- `java:S1134` [java/MAJOR]: Follow Sonar rule java:S1134: Track uses of "FIXME" tags.
+- `java:S1141` [java/MAJOR]: Follow Sonar rule java:S1141: Try-catch blocks should not be nested.
+- `java:S1142` [java/MAJOR]: Follow Sonar rule java:S1142: Methods should not have too many return statements.
+- `java:S1143` [java/CRITICAL]: Follow Sonar rule java:S1143: Jump statements should not occur in "finally" blocks.
+- `java:S1144` [java/MAJOR]: Follow Sonar rule java:S1144: Unused "private" methods should be removed.
+- `java:S1147` [java/BLOCKER]: Follow Sonar rule java:S1147: Exit methods should not be called.
+- `java:S1149` [java/MAJOR]: Follow Sonar rule java:S1149: Synchronized classes "Vector", "Hashtable", "Stack" and "StringBuffer" should not be used.
+- `java:S115` [java/CRITICAL]: Follow Sonar rule java:S115: Constant names should comply with a naming convention.
+- `java:S1150` [java/MAJOR]: Follow Sonar rule java:S1150: "Enumeration" should not be implemented.
+- `java:S1151` [java/MAJOR]: Follow Sonar rule java:S1151: "switch case" clauses should not have too many lines of code.
+- `java:S1160` [java/MAJOR]: Follow Sonar rule java:S1160: Public methods should throw at most one checked exception.
+- `java:S1161` [java/MAJOR]: Follow Sonar rule java:S1161: "@Override" should be used on overriding and implementing methods.
+- `java:S1162` [java/MAJOR]: Follow Sonar rule java:S1162: Checked exceptions should not be thrown.
+- `java:S1163` [java/CRITICAL]: Follow Sonar rule java:S1163: Exceptions should not be thrown in finally blocks.
+- `java:S1166` [java/MAJOR]: Follow Sonar rule java:S1166: Exception handlers should preserve the original exceptions.
+- `java:S1168` [java/MAJOR]: Follow Sonar rule java:S1168: Empty arrays and collections should be returned instead of null.
+- `java:S1171` [java/MAJOR]: Follow Sonar rule java:S1171: Only static class initializers should be used.
+- `java:S1172` [java/MAJOR]: Follow Sonar rule java:S1172: Unused method parameters should be removed.
+- `java:S1174` [java/CRITICAL]: Follow Sonar rule java:S1174: "Object.finalize()" should remain protected (versus public) when overriding.
+- `java:S1175` [java/CRITICAL]: Follow Sonar rule java:S1175: The signature of "finalize()" should match that of "Object.finalize()".
+- `java:S1176` [java/MAJOR]: Follow Sonar rule java:S1176: Public types, methods and fields (API) should be documented with Javadoc.
+- `java:S1181` [java/MAJOR]: Follow Sonar rule java:S1181: Throwable and Error should not be caught.
+- `java:S1186` [java/CRITICAL]: Follow Sonar rule java:S1186: Methods should not be empty.
+- `java:S1188` [java/MAJOR]: Follow Sonar rule java:S1188: Anonymous classes should not have too many lines.
+- `java:S1190` [java/BLOCKER]: Follow Sonar rule java:S1190: Future keywords should not be used as names.
+- `java:S1191` [java/MAJOR]: Follow Sonar rule java:S1191: Classes from "sun.*" packages should not be used.
+- `java:S1192` [java/CRITICAL]: Follow Sonar rule java:S1192: String literals should not be duplicated.
+- `java:S1193` [java/MAJOR]: Follow Sonar rule java:S1193: Exception types should not be tested using "instanceof" in catch blocks.
+- `java:S1194` [java/MAJOR]: Follow Sonar rule java:S1194: "java.lang.Error" should not be extended.
+- `java:S1200` [java/MAJOR]: Follow Sonar rule java:S1200: Classes should not be coupled to too many other classes.
+- `java:S1201` [java/MAJOR]: Follow Sonar rule java:S1201: "equals" method overrides should accept "Object" parameters.
+- `java:S121` [java/CRITICAL]: Follow Sonar rule java:S121: Control structures should use curly braces.
+- `java:S1214` [java/CRITICAL]: Follow Sonar rule java:S1214: Interfaces should not solely consist of constants.
+- `java:S1215` [java/CRITICAL]: Follow Sonar rule java:S1215: Execution of the Garbage Collector should be triggered only by the JVM.
+- `java:S1217` [java/MAJOR]: Follow Sonar rule java:S1217: "Thread.run()" should not be called directly.
+- `java:S1219` [java/BLOCKER]: Follow Sonar rule java:S1219: "switch" statements should not contain non-case labels.
+- `java:S122` [java/MAJOR]: Follow Sonar rule java:S122: Statements should be on separate lines.
+- `java:S1221` [java/MAJOR]: Follow Sonar rule java:S1221: Methods should not be named "tostring", "hashcode" or "equal".
+- `java:S1223` [java/MAJOR]: Follow Sonar rule java:S1223: Non-constructor methods should not have the same name as the enclosing class.
+- `java:S1244` [java/MAJOR]: Follow Sonar rule java:S1244: Floating point numbers should not be tested for equality.
+- `java:S125` [java/MAJOR]: Follow Sonar rule java:S125: Sections of code should not be commented out.
+- `java:S1258` [java/MAJOR]: Follow Sonar rule java:S1258: Classes and enums with private members should have a constructor.
+- `java:S126` [java/CRITICAL]: Follow Sonar rule java:S126: "if ... else if" constructs should end with "else" clauses.
+- `java:S127` [java/MAJOR]: Follow Sonar rule java:S127: "for" loop stop conditions should be invariant.
+- `java:S128` [java/BLOCKER]: Follow Sonar rule java:S128: Switch cases should end with an unconditional "break" statement.
+- `java:S131` [java/CRITICAL]: Follow Sonar rule java:S131: "switch" statements should have "default" clauses.
+- `java:S1314` [java/BLOCKER]: Follow Sonar rule java:S1314: Octal values should not be used.
+- `java:S1317` [java/MAJOR]: Follow Sonar rule java:S1317: "StringBuilder" and "StringBuffer" should not be instantiated with a character.
+- `java:S134` [java/CRITICAL]: Follow Sonar rule java:S134: Control flow statements "if", "for", "while", "switch" and "try" should not be nested too deeply.
+- `java:S138` [java/MAJOR]: Follow Sonar rule java:S138: Methods should not have too many lines.
+- `java:S1448` [java/MAJOR]: Follow Sonar rule java:S1448: Classes should not have too many methods.
+- `java:S1451` [java/BLOCKER]: Follow Sonar rule java:S1451: Track lack of copyright and license headers.
+- `java:S1452` [java/CRITICAL]: Follow Sonar rule java:S1452: Generic wildcard types should not be used in return types.
+- `java:S1479` [java/MAJOR]: Follow Sonar rule java:S1479: "switch" statements should not have too many "case" clauses.
+- `java:S1541` [java/CRITICAL]: Follow Sonar rule java:S1541: Methods should not be too complex.
+- `java:S1598` [java/CRITICAL]: Follow Sonar rule java:S1598: Package declaration should match source file directory.
+- `java:S1604` [java/MAJOR]: Follow Sonar rule java:S1604: Anonymous inner classes containing only one method should become lambdas.
+- `java:S1607` [java/MAJOR]: Follow Sonar rule java:S1607: JUnit4 @Ignored and JUnit5 @Disabled annotations should be used to disable tests and should provide a rationale.
+- `java:S1656` [java/MAJOR]: Follow Sonar rule java:S1656: Variables should not be self-assigned.
+- `java:S1695` [java/MAJOR]: Follow Sonar rule java:S1695: "NullPointerException" should not be explicitly thrown.
+- `java:S1696` [java/MAJOR]: Follow Sonar rule java:S1696: "NullPointerException" should not be caught.
+- `java:S1699` [java/CRITICAL]: Follow Sonar rule java:S1699: Constructors should only call non-overridable methods.
+- `java:S1700` [java/MAJOR]: Follow Sonar rule java:S1700: A field should not duplicate the name of its containing class.
+- `java:S1711` [java/MAJOR]: Follow Sonar rule java:S1711: Standard functional interfaces should not be redefined.
+- `java:S1751` [java/MAJOR]: Follow Sonar rule java:S1751: Loops with at most one iteration should be refactored.
+- `java:S1764` [java/MAJOR]: Follow Sonar rule java:S1764: Identical expressions should not be used on both sides of a binary operator.
+- `java:S1774` [java/MAJOR]: Follow Sonar rule java:S1774: The ternary operator should not be used.
+- `java:S1820` [java/MAJOR]: Follow Sonar rule java:S1820: Classes should not have too many fields.
+- `java:S1821` [java/CRITICAL]: Follow Sonar rule java:S1821: "switch" statements and expressions should not be nested.
+- `java:S1844` [java/MAJOR]: Follow Sonar rule java:S1844: "Object.wait" should not be called on objects that implement "java.util.concurrent.locks.Condition".
+- `java:S1845` [java/BLOCKER]: Follow Sonar rule java:S1845: Methods and field names should not be the same or differ only by capitalization.
+- `java:S1849` [java/MAJOR]: Follow Sonar rule java:S1849: "Iterator.hasNext()" should not call "Iterator.next()".
+- `java:S1854` [java/MAJOR]: Follow Sonar rule java:S1854: Unused assignments should be removed.
+- `java:S1860` [java/MAJOR]: Follow Sonar rule java:S1860: Synchronization should not be done on instances of value-based classes.
+- `java:S1862` [java/MAJOR]: Follow Sonar rule java:S1862: Related "if/else if" statements should not have the same condition.
+- `java:S1871` [java/MAJOR]: Follow Sonar rule java:S1871: Two branches in a conditional structure should not have exactly the same implementation.
+- `java:S1872` [java/MAJOR]: Follow Sonar rule java:S1872: Classes should not be compared by name.
+- `java:S1948` [java/CRITICAL]: Follow Sonar rule java:S1948: Fields in a "Serializable" class should either be transient or serializable.
+- `java:S1994` [java/CRITICAL]: Follow Sonar rule java:S1994: "for" loop increment clauses should modify the loops' counters.
+- `java:S1996` [java/MAJOR]: Follow Sonar rule java:S1996: Files should contain only one top-level class or interface each.
+- `java:S2047` [java/MAJOR]: Follow Sonar rule java:S2047: The names of methods with boolean return values should start with "is" or "has".
+- `java:S2053` [java/CRITICAL]: Follow Sonar rule java:S2053: Password hashing functions should use an unpredictable salt.
+- `java:S2057` [java/CRITICAL]: Follow Sonar rule java:S2057: "Serializable" classes should have a "serialVersionUID".
+- `java:S2060` [java/MAJOR]: Follow Sonar rule java:S2060: "Externalizable" classes should have no-arguments constructors.
+- `java:S2061` [java/MAJOR]: Follow Sonar rule java:S2061: Custom serialization methods should have required signatures.
+- `java:S2062` [java/CRITICAL]: Follow Sonar rule java:S2062: "readResolve" methods should be inheritable.
+- `java:S2063` [java/CRITICAL]: Follow Sonar rule java:S2063: Comparators should be "Serializable".
+- `java:S2068` [java/MAJOR]: Follow Sonar rule java:S2068: Credentials should not be hard-coded.
+- `java:S2077` [java/MAJOR]: Follow Sonar rule java:S2077: Formatting SQL queries is security-sensitive.
+- `java:S2093` [java/CRITICAL]: Follow Sonar rule java:S2093: Try-with-resources should be used.
+- `java:S2095` [java/BLOCKER]: Follow Sonar rule java:S2095: Resources should be closed.
+- `java:S2096` [java/BLOCKER]: Follow Sonar rule java:S2096: "main" should not "throw" anything.
+- `java:S2109` [java/MAJOR]: Follow Sonar rule java:S2109: Reflection should not be used to check non-runtime annotations.
+- `java:S2110` [java/MAJOR]: Follow Sonar rule java:S2110: Invalid "Date" values should not be used.
+- `java:S2111` [java/MAJOR]: Follow Sonar rule java:S2111: "BigDecimal(double)" should not be used.
+- `java:S2112` [java/MAJOR]: Follow Sonar rule java:S2112: "URL.hashCode" and "URL.equals" should be avoided.
+- `java:S2114` [java/MAJOR]: Follow Sonar rule java:S2114: Collections should not be passed as arguments to their own methods.
+- `java:S2115` [java/BLOCKER]: Follow Sonar rule java:S2115: A secure password should be used when connecting to a database.
+- `java:S2116` [java/MAJOR]: Follow Sonar rule java:S2116: "hashCode" and "toString" should not be called on array instances.
+- `java:S2118` [java/MAJOR]: Follow Sonar rule java:S2118: "writeObject" argument must implement "Serializable".
+- `java:S2119` [java/CRITICAL]: Follow Sonar rule java:S2119: "Random" objects should be reused.
+- `java:S2121` [java/MAJOR]: Follow Sonar rule java:S2121: String operations with predictable outcomes should be avoided.
+- `java:S2122` [java/CRITICAL]: Follow Sonar rule java:S2122: "ScheduledThreadPoolExecutor" should not have 0 core threads.
+- `java:S2123` [java/MAJOR]: Follow Sonar rule java:S2123: Values should not be uselessly incremented.
+- `java:S2127` [java/MAJOR]: Follow Sonar rule java:S2127: "Double.longBitsToDouble" should take "long" as argument.
+- `java:S2129` [java/MAJOR]: Follow Sonar rule java:S2129: Constructors should not be used to instantiate "String", "BigInteger", "BigDecimal" and primitive-wrapper classes.
+- `java:S2131` [java/MAJOR]: Follow Sonar rule java:S2131: Primitives should not be boxed just for "String" conversion.
+- `java:S2133` [java/MAJOR]: Follow Sonar rule java:S2133: Objects should not be created only to invoke "getClass".
+- `java:S2134` [java/MAJOR]: Follow Sonar rule java:S2134: Classes extending java.lang.Thread should provide a specific "run" behavior.
+- `java:S2139` [java/MAJOR]: Follow Sonar rule java:S2139: Exceptions should be either logged or rethrown but not both.
+- `java:S2141` [java/MAJOR]: Follow Sonar rule java:S2141: Classes that don't define "hashCode()" should not be used in hashes.
+- `java:S2142` [java/MAJOR]: Follow Sonar rule java:S2142: "InterruptedException" and "ThreadDeath" should not be ignored.
+- `java:S2151` [java/CRITICAL]: Follow Sonar rule java:S2151: "runFinalizersOnExit" should not be called.
+- `java:S2154` [java/MAJOR]: Follow Sonar rule java:S2154: Dissimilar primitive wrappers should not be used with the ternary operator without explicit casting.
+- `java:S2157` [java/CRITICAL]: Follow Sonar rule java:S2157: "Cloneables" should implement "clone".
+- `java:S2159` [java/MAJOR]: Follow Sonar rule java:S2159: Unnecessary equality checks should not be made.
+- `java:S2166` [java/MAJOR]: Follow Sonar rule java:S2166: Classes named like "Exception" should extend "Exception" or a subclass.
+- `java:S2168` [java/BLOCKER]: Follow Sonar rule java:S2168: Double-checked locking should not be used.
+- `java:S2175` [java/MAJOR]: Follow Sonar rule java:S2175: Inappropriate "Collection" calls should not be made.
+- `java:S2176` [java/CRITICAL]: Follow Sonar rule java:S2176: Class names should not shadow interfaces or superclasses.
+- `java:S2177` [java/MAJOR]: Follow Sonar rule java:S2177: Child class methods named for parent class methods should be overrides.
+- `java:S2178` [java/BLOCKER]: Follow Sonar rule java:S2178: Short-circuit logic should be used in boolean contexts.
+- `java:S2185` [java/MAJOR]: Follow Sonar rule java:S2185: Do not perform unnecessary mathematical operations.
+- `java:S2186` [java/CRITICAL]: Follow Sonar rule java:S2186: JUnit assertions should not be used in "run" methods.
+- `java:S2187` [java/BLOCKER]: Follow Sonar rule java:S2187: TestCases should contain tests.
+- `java:S2188` [java/BLOCKER]: Follow Sonar rule java:S2188: JUnit test cases should call super methods.
+- `java:S2189` [java/BLOCKER]: Follow Sonar rule java:S2189: Loops should not be infinite.
+- `java:S2197` [java/CRITICAL]: Follow Sonar rule java:S2197: Modulus results should not be checked for direct equality.
+- `java:S2201` [java/MAJOR]: Follow Sonar rule java:S2201: Return values from functions without side effects should not be ignored.
+- `java:S2204` [java/MAJOR]: Follow Sonar rule java:S2204: ".equals()" should not be used to test the values of "Atomic" classes.
+- `java:S2208` [java/CRITICAL]: Follow Sonar rule java:S2208: Wildcard imports should not be used.
+- `java:S2209` [java/MAJOR]: Follow Sonar rule java:S2209: "static" members should be accessed statically.
+- `java:S2211` [java/MAJOR]: Follow Sonar rule java:S2211: Types should be used in lambdas.
+- `java:S2222` [java/CRITICAL]: Follow Sonar rule java:S2222: Locks should be released on all paths.
+- `java:S2225` [java/MAJOR]: Follow Sonar rule java:S2225: "toString()" and "clone()" methods should not return null.
+- `java:S2226` [java/MAJOR]: Follow Sonar rule java:S2226: Servlets should not have mutable instance fields.
+- `java:S2229` [java/BLOCKER]: Follow Sonar rule java:S2229: Methods should not call same-class methods with incompatible "@Transactional" values.
+- `java:S2230` [java/MAJOR]: Follow Sonar rule java:S2230: Methods with Spring proxying annotations should be public.
+- `java:S2232` [java/MAJOR]: Follow Sonar rule java:S2232: "ResultSet.isLast()" should not be used.
+- `java:S2234` [java/MAJOR]: Follow Sonar rule java:S2234: Parameters should be passed in the correct order.
+- `java:S2235` [java/CRITICAL]: Follow Sonar rule java:S2235: "IllegalMonitorStateException" should not be caught.
+- `java:S2236` [java/BLOCKER]: Follow Sonar rule java:S2236: Methods "wait(...)", "notify()" and "notifyAll()" should not be called on Thread instances.
+- `java:S2245` [java/CRITICAL]: Follow Sonar rule java:S2245: Using pseudorandom number generators (PRNGs) is security-sensitive.
+- `java:S2251` [java/MAJOR]: Follow Sonar rule java:S2251: A "for" loop update clause should move the counter in the right direction.
+- `java:S2252` [java/MAJOR]: Follow Sonar rule java:S2252: Loop conditions should be true at least once.
+- `java:S2254` [java/CRITICAL]: Follow Sonar rule java:S2254: "HttpServletRequest.getRequestedSessionId()" should not be used.
+- `java:S2257` [java/CRITICAL]: Follow Sonar rule java:S2257: Custom cryptographic algorithms should not be used.
+- `java:S2260` [java/MAJOR]: Follow Sonar rule java:S2260: Java parser failure.
+- `java:S2273` [java/MAJOR]: Follow Sonar rule java:S2273: "Object.wait()", "Object.notify()" and "Object.notifyAll()" should only be called from synchronized code.
+- `java:S2274` [java/CRITICAL]: Follow Sonar rule java:S2274: "Object.wait(...)" and "Condition.await(...)" should be called inside a "while" loop.
+- `java:S2275` [java/BLOCKER]: Follow Sonar rule java:S2275: Printf-style format strings should not lead to unexpected behavior at runtime.
+- `java:S2276` [java/BLOCKER]: Follow Sonar rule java:S2276: "wait(...)" should be used instead of "Thread.sleep(...)" when a lock is held.
+- `java:S2301` [java/MAJOR]: Follow Sonar rule java:S2301: Public methods should not contain selector arguments.
+- `java:S2308` [java/MAJOR]: Follow Sonar rule java:S2308: "deleteOnExit" should not be used.
+- `java:S2326` [java/MAJOR]: Follow Sonar rule java:S2326: Unused type parameters should be removed.
+- `java:S2387` [java/BLOCKER]: Follow Sonar rule java:S2387: Child class fields should not shadow parent class fields.
+- `java:S2388` [java/MAJOR]: Follow Sonar rule java:S2388: Inner class calls to super class methods should be unambiguous.
+- `java:S2390` [java/CRITICAL]: Follow Sonar rule java:S2390: Classes should not access their own subclasses during class initialization.
+- `java:S2437` [java/BLOCKER]: Follow Sonar rule java:S2437: Unnecessary bit operations should not be performed.
+- `java:S2438` [java/MAJOR]: Follow Sonar rule java:S2438: "Thread" should not be used where a "Runnable" argument is expected.
+- `java:S2440` [java/MAJOR]: Follow Sonar rule java:S2440: Classes with only "static" methods should not be instantiated.
+- `java:S2441` [java/MAJOR]: Follow Sonar rule java:S2441: Non-serializable objects should not be stored in "javax.servlet.http.HttpSession" instances.
+- `java:S2442` [java/MAJOR]: Follow Sonar rule java:S2442: Synchronizing on a "Lock" object should be avoided.
+- `java:S2444` [java/CRITICAL]: Follow Sonar rule java:S2444: Lazy initialization of "static" fields should be "synchronized".
+- `java:S2445` [java/MAJOR]: Follow Sonar rule java:S2445: Blocks should be synchronized on "private final" fields.
+- `java:S2446` [java/MAJOR]: Follow Sonar rule java:S2446: "notifyAll()" should be preferred over "notify()".
+- `java:S2447` [java/CRITICAL]: Follow Sonar rule java:S2447: "null" should not be returned from a "Boolean" method.
+- `java:S2479` [java/CRITICAL]: Follow Sonar rule java:S2479: Whitespace and control characters in literals should be explicit.
+- `java:S2583` [java/MAJOR]: Follow Sonar rule java:S2583: Conditionally executed code should be reachable.
+- `java:S2589` [java/MAJOR]: Follow Sonar rule java:S2589: Boolean expressions should not be gratuitous.
+- `java:S2612` [java/MAJOR]: Follow Sonar rule java:S2612: File permissions should not be set to world-accessible values.
+- `java:S2629` [java/MAJOR]: Follow Sonar rule java:S2629: "Preconditions" and logging arguments should not require evaluation.
+- `java:S2638` [java/CRITICAL]: Follow Sonar rule java:S2638: Method overrides should not change contracts.
+- `java:S2639` [java/MAJOR]: Follow Sonar rule java:S2639: Inappropriate regular expressions should not be used.
+- `java:S2647` [java/CRITICAL]: Follow Sonar rule java:S2647: Basic authentication should not be used.
+- `java:S2658` [java/CRITICAL]: Follow Sonar rule java:S2658: Classes should not be loaded dynamically.
+- `java:S2675` [java/MAJOR]: Follow Sonar rule java:S2675: "readObject" should not be "synchronized".
+- `java:S2677` [java/MAJOR]: Follow Sonar rule java:S2677: "read" and "readLine" return values should be used.
+- `java:S2681` [java/MAJOR]: Follow Sonar rule java:S2681: Multiline blocks should be enclosed in curly braces.
+- `java:S2689` [java/BLOCKER]: Follow Sonar rule java:S2689: Files opened in append mode should not be used with "ObjectOutputStream".
+- `java:S2692` [java/CRITICAL]: Follow Sonar rule java:S2692: "indexOf" checks should not be for positive numbers.
+- `java:S2693` [java/BLOCKER]: Follow Sonar rule java:S2693: Threads should not be started in constructors.
+- `java:S2694` [java/MAJOR]: Follow Sonar rule java:S2694: Inner classes which do not reference their owning classes should be "static".
+- `java:S2695` [java/BLOCKER]: Follow Sonar rule java:S2695: "PreparedStatement" and "ResultSet" methods should be called with valid indices.
+- `java:S2696` [java/CRITICAL]: Follow Sonar rule java:S2696: Instance methods should not write to "static" fields.
+- `java:S2699` [java/BLOCKER]: Follow Sonar rule java:S2699: Tests should include assertions.
+- `java:S2718` [java/MAJOR]: Follow Sonar rule java:S2718: "DateUtils.truncate" from Apache Commons Lang library should not be used.
+- `java:S2755` [java/BLOCKER]: Follow Sonar rule java:S2755: XML parsers should not be vulnerable to XXE attacks.
+- `java:S2757` [java/MAJOR]: Follow Sonar rule java:S2757: Non-existent operators like "=+" should not be used.
+- `java:S2761` [java/MAJOR]: Follow Sonar rule java:S2761: Unary prefix operators should not be repeated.
+- `java:S2789` [java/MAJOR]: Follow Sonar rule java:S2789: "null" should not be used with "Optional".
+- `java:S2864` [java/MAJOR]: Follow Sonar rule java:S2864: "entrySet()" should be iterated when both the key and value are needed.
+- `java:S2885` [java/MAJOR]: Follow Sonar rule java:S2885: Non-thread-safe fields should not be static.
+- `java:S2886` [java/MAJOR]: Follow Sonar rule java:S2886: Getters and setters should be synchronized in pairs.
+- `java:S2925` [java/MAJOR]: Follow Sonar rule java:S2925: "Thread.sleep" should not be used in tests.
+- `java:S2970` [java/BLOCKER]: Follow Sonar rule java:S2970: Assertions should be complete.
+- `java:S2972` [java/MAJOR]: Follow Sonar rule java:S2972: Inner classes should not have too many lines of code.
+- `java:S2973` [java/MAJOR]: Follow Sonar rule java:S2973: Escaped Unicode characters should not be used.
+- `java:S2975` [java/BLOCKER]: Follow Sonar rule java:S2975: "clone" should not be overridden.
+- `java:S3010` [java/MAJOR]: Follow Sonar rule java:S3010: Static fields should not be updated in constructors.
+- `java:S3011` [java/MAJOR]: Follow Sonar rule java:S3011: Reflection should not be used to increase accessibility of classes, methods, or fields.
+- `java:S3014` [java/BLOCKER]: Follow Sonar rule java:S3014: "ThreadGroup" should not be used.
+- `java:S3030` [java/MAJOR]: Follow Sonar rule java:S3030: Classes should not have too many "static" imports.
+- `java:S3034` [java/MAJOR]: Follow Sonar rule java:S3034: Raw byte values should not be used in bitwise operations in combination with shifts.
+- `java:S3039` [java/MAJOR]: Follow Sonar rule java:S3039: Indexes to passed to "String" operations should be within the string's bounds.
+- `java:S3042` [java/MAJOR]: Follow Sonar rule java:S3042: "writeObject" should not be the only "synchronized" code in a class.
+- `java:S3046` [java/BLOCKER]: Follow Sonar rule java:S3046: "wait" should not be called when multiple locks are held.
+- `java:S3063` [java/MAJOR]: Follow Sonar rule java:S3063: "StringBuilder" data should be used.
+- `java:S3064` [java/MAJOR]: Follow Sonar rule java:S3064: Assignment of lazy-initialized members should be the last step with double-checked locking.
+- `java:S3065` [java/MAJOR]: Follow Sonar rule java:S3065: Min and max used in combination should not always return the same value.
+- `java:S3067` [java/MAJOR]: Follow Sonar rule java:S3067: "getClass" should not be used for synchronization.
+- `java:S3078` [java/MAJOR]: Follow Sonar rule java:S3078: "volatile" variables should not be used with compound operators.
+- `java:S3252` [java/CRITICAL]: Follow Sonar rule java:S3252: "static" base class members should not be accessed via derived types.
+- `java:S3305` [java/CRITICAL]: Follow Sonar rule java:S3305: Factory method injection should be used in "@Configuration" classes.
+- `java:S3306` [java/MAJOR]: Follow Sonar rule java:S3306: Constructor injection should be used instead of field injection.
+- `java:S3329` [java/CRITICAL]: Follow Sonar rule java:S3329: Cipher Block Chaining IVs should be unpredictable.
+- `java:S3346` [java/MAJOR]: Follow Sonar rule java:S3346: Expressions used in "assert" should not produce side effects.
+- `java:S3358` [java/MAJOR]: Follow Sonar rule java:S3358: Ternary operators should not be nested.
+- `java:S3366` [java/MAJOR]: Follow Sonar rule java:S3366: "this" should not be exposed from constructors.
+- `java:S3414` [java/MAJOR]: Follow Sonar rule java:S3414: Tests should be kept in a dedicated source directory.
+- `java:S3415` [java/MAJOR]: Follow Sonar rule java:S3415: Assertion arguments should be passed in the correct order.
+- `java:S3436` [java/MAJOR]: Follow Sonar rule java:S3436: Value-based classes should not be used for locking.
+- `java:S3457` [java/MAJOR]: Follow Sonar rule java:S3457: Format strings should be used correctly.
+- `java:S3516` [java/BLOCKER]: Follow Sonar rule java:S3516: Methods returns should not be invariant.
+- `java:S3551` [java/MAJOR]: Follow Sonar rule java:S3551: Overrides should match their parent class methods in synchronization.
+- `java:S3553` [java/MAJOR]: Follow Sonar rule java:S3553: "Optional" should not be used for parameters.
+- `java:S3631` [java/MAJOR]: Follow Sonar rule java:S3631: "Arrays.stream" should be used for primitive arrays.
+- `java:S3655` [java/MAJOR]: Follow Sonar rule java:S3655: Optional value should only be accessed after calling isPresent().
+- `java:S3725` [java/MAJOR]: Follow Sonar rule java:S3725: Java 8's "Files.exists" should not be used.
+- `java:S3740` [java/MAJOR]: Follow Sonar rule java:S3740: Raw types should not be used.
+- `java:S3749` [java/CRITICAL]: Follow Sonar rule java:S3749: Members of Spring components should be injected.
+- `java:S3750` [java/MAJOR]: Follow Sonar rule java:S3750: Spring "@Controller" classes should not use "@Scope".
+- `java:S3751` [java/MAJOR]: Follow Sonar rule java:S3751: "@RequestMapping" methods should not be "private".
+- `java:S3753` [java/BLOCKER]: Follow Sonar rule java:S3753: "@Controller" classes that use "@SessionAttributes" must call "setComplete" on their "SessionStatus" objects.
+- `java:S3776` [java/CRITICAL]: Follow Sonar rule java:S3776: Cognitive Complexity of methods should not be too high.
+- `java:S3824` [java/MAJOR]: Follow Sonar rule java:S3824: "Map.get" and value test should be replaced with single method call.
+- `java:S3864` [java/MAJOR]: Follow Sonar rule java:S3864: "Stream.peek" should be used with caution.
+- `java:S3923` [java/MAJOR]: Follow Sonar rule java:S3923: All branches in a conditional structure should not have exactly the same implementation.
+- `java:S3937` [java/CRITICAL]: Follow Sonar rule java:S3937: Number patterns should be regular.
+- `java:S3958` [java/MAJOR]: Follow Sonar rule java:S3958: Intermediate Stream methods should not be left unused.
+- `java:S3959` [java/MAJOR]: Follow Sonar rule java:S3959: Consumed Stream pipelines should not be reused.
+- `java:S3972` [java/CRITICAL]: Follow Sonar rule java:S3972: Conditionals should start on new lines.
+- `java:S3973` [java/CRITICAL]: Follow Sonar rule java:S3973: A conditionally executed single line should be denoted by indentation.
+- `java:S3981` [java/MAJOR]: Follow Sonar rule java:S3981: Collection sizes and array length comparisons should make sense.
+- `java:S3984` [java/MAJOR]: Follow Sonar rule java:S3984: Exceptions should not be created without being thrown.
+- `java:S3985` [java/MAJOR]: Follow Sonar rule java:S3985: Unused "private" classes should be removed.
+- `java:S3986` [java/MAJOR]: Follow Sonar rule java:S3986: Week Year ("YYYY") should not be used for date formatting.
+- `java:S4042` [java/MAJOR]: Follow Sonar rule java:S4042: "java.nio.Files#delete" should be preferred.
+- `java:S4143` [java/MAJOR]: Follow Sonar rule java:S4143: Map values should not be replaced unconditionally.
+- `java:S4144` [java/MAJOR]: Follow Sonar rule java:S4144: Methods should not have identical implementations.
+- `java:S4165` [java/MAJOR]: Follow Sonar rule java:S4165: Assignments should not be redundant.
+- `java:S4248` [java/MAJOR]: Follow Sonar rule java:S4248: Regex patterns should not be created needlessly.
+- `java:S4274` [java/MAJOR]: Follow Sonar rule java:S4274: Asserts should not be used to check the parameters of a public method.
+- `java:S4275` [java/CRITICAL]: Follow Sonar rule java:S4275: Getters and setters should access the expected fields.
+- `java:S4288` [java/MAJOR]: Follow Sonar rule java:S4288: Spring components should use constructor injection.
+- `java:S4347` [java/CRITICAL]: Follow Sonar rule java:S4347: Secure random number generators should not output predictable values.
+- `java:S4348` [java/MAJOR]: Follow Sonar rule java:S4348: "iterator" should not return "this".
+- `java:S4351` [java/MAJOR]: Follow Sonar rule java:S4351: "compareTo" should not be overloaded.
+- `java:S4423` [java/CRITICAL]: Follow Sonar rule java:S4423: Weak SSL/TLS protocols should not be used.
+- `java:S4425` [java/MAJOR]: Follow Sonar rule java:S4425: "Integer.toHexString" should not be used to build hexadecimal strings.
+- `java:S4426` [java/CRITICAL]: Follow Sonar rule java:S4426: Cryptographic keys should be robust.
+- `java:S4433` [java/CRITICAL]: Follow Sonar rule java:S4433: LDAP connections should be authenticated.
+- `java:S4434` [java/MAJOR]: Follow Sonar rule java:S4434: Deserialization of Java objects from LDAP should be disabled.
+- `java:S4449` [java/MAJOR]: Follow Sonar rule java:S4449: Nullness of parameters should be guaranteed.
+- `java:S4454` [java/CRITICAL]: Follow Sonar rule java:S4454: "equals" method parameters should not be marked "@Nonnull".
+- `java:S4502` [java/CRITICAL]: Follow Sonar rule java:S4502: Disabling CSRF protections is security-sensitive.
+- `java:S4512` [java/CRITICAL]: Follow Sonar rule java:S4512: JavaBean properties should not be populated from untrusted input.
+- `java:S4517` [java/MAJOR]: Follow Sonar rule java:S4517: InputSteam.read() implementation should not return a signed byte.
+- `java:S4524` [java/CRITICAL]: Follow Sonar rule java:S4524: "default" clauses should be last.
+- `java:S4544` [java/CRITICAL]: Follow Sonar rule java:S4544: Jackson deserialization should not use unsafe configuration.
+- `java:S4551` [java/MAJOR]: Follow Sonar rule java:S4551: Enum values should be compared with "==".
+- `java:S4601` [java/CRITICAL]: Follow Sonar rule java:S4601: "HttpSecurity" URL patterns should be correctly ordered.
+- `java:S4602` [java/BLOCKER]: Follow Sonar rule java:S4602: "@SpringBootApplication" and "@ComponentScan" should not be used in the default package.
+- `java:S4604` [java/MAJOR]: Follow Sonar rule java:S4604: "@EnableAutoConfiguration" should be fine-tuned.
+- `java:S4605` [java/CRITICAL]: Follow Sonar rule java:S4605: Spring beans should be considered by "@ComponentScan".
+- `java:S4635` [java/CRITICAL]: Follow Sonar rule java:S4635: String offset-based methods should be preferred for finding substrings from offsets.
+- `java:S4684` [java/CRITICAL]: Follow Sonar rule java:S4684: Database Operations should not be vulnerable to mass assignment.
+- `java:S4738` [java/MAJOR]: Follow Sonar rule java:S4738: Java features should be preferred to Guava.
+- `java:S4790` [java/CRITICAL]: Follow Sonar rule java:S4790: Using weak hashing algorithms is security-sensitive.
+- `java:S4792` [java/CRITICAL]: Follow Sonar rule java:S4792: Configuring loggers is security-sensitive.
+- `java:S4830` [java/CRITICAL]: Follow Sonar rule java:S4830: Server certificates should be verified during SSL/TLS connections.
+- `java:S4925` [java/MAJOR]: Follow Sonar rule java:S4925: "Class.forName()" should not load JDBC 4.0+ drivers.
+- `java:S4970` [java/CRITICAL]: Follow Sonar rule java:S4970: Derived exceptions should not hide their parents' catch blocks.
+- `java:S4973` [java/MAJOR]: Follow Sonar rule java:S4973: Strings and Boxed types should be compared using "equals()".
+- `java:S5042` [java/MAJOR]: Follow Sonar rule java:S5042: Expanding archive files should not be done without controlling resource consumption.
+- `java:S5122` [java/MAJOR]: Follow Sonar rule java:S5122: Cross-Origin Resource Sharing (CORS) policy should be restricted to trusted origins.
+- `java:S5128` [java/CRITICAL]: Follow Sonar rule java:S5128: "Bean Validation" (JSR 380) should be properly configured.
+- `java:S5164` [java/MAJOR]: Follow Sonar rule java:S5164: "ThreadLocal" variables should be cleaned up when no longer used.
+- `java:S5247` [java/MAJOR]: Follow Sonar rule java:S5247: Disabling auto-escaping in template engines is security-sensitive.
+- `java:S5261` [java/MAJOR]: Follow Sonar rule java:S5261: "else" statements should be clearly matched with an "if".
+- `java:S5320` [java/MAJOR]: Follow Sonar rule java:S5320: Intents should not be broadcast without receiver permissions.
+- `java:S5322` [java/CRITICAL]: Follow Sonar rule java:S5322: Android broadcast receivers should not be registered without a permission.
+- `java:S5324` [java/CRITICAL]: Follow Sonar rule java:S5324: Sensitive data should not be stored in Android external storage.
+- `java:S5329` [java/MAJOR]: Follow Sonar rule java:S5329: Collection constructors should not be used as java.util.function.Function.
+- `java:S5332` [java/CRITICAL]: Follow Sonar rule java:S5332: Using clear-text protocols is security-sensitive.
+- `java:S5344` [java/CRITICAL]: Follow Sonar rule java:S5344: Passwords should not be stored in plaintext or with a fast hashing algorithm.
+- `java:S5361` [java/CRITICAL]: Follow Sonar rule java:S5361: "String#replace" should be preferred to "String#replaceAll".
+- `java:S5413` [java/MAJOR]: Follow Sonar rule java:S5413: 'List.remove()' should not be used in ascending 'for' loops.
+- `java:S5443` [java/CRITICAL]: Follow Sonar rule java:S5443: Temporary files should not be created in publicly writable directories.
+- `java:S5445` [java/CRITICAL]: Follow Sonar rule java:S5445: Insecure temporary file creation methods should not be used.
+- `java:S5527` [java/CRITICAL]: Follow Sonar rule java:S5527: Server hostnames should be verified during SSL/TLS connections.
+- `java:S5542` [java/CRITICAL]: Follow Sonar rule java:S5542: Encryption algorithms should be used with secure mode and padding scheme.
+- `java:S5547` [java/CRITICAL]: Follow Sonar rule java:S5547: Cipher algorithms should be robust.
+- `java:S5612` [java/MAJOR]: Follow Sonar rule java:S5612: Lambdas should not have too many lines.
+- `java:S5659` [java/CRITICAL]: Follow Sonar rule java:S5659: JWT should be signed and verified with strong cipher algorithms.
+- `java:S5664` [java/MAJOR]: Follow Sonar rule java:S5664: Whitespace for text block indent should be consistent.
+- `java:S5669` [java/MAJOR]: Follow Sonar rule java:S5669: Vararg method arguments should not be confusing.
+- `java:S5679` [java/MAJOR]: Follow Sonar rule java:S5679: OpenSAML2 should be configured to prevent authentication bypass.
+- `java:S5693` [java/MAJOR]: Follow Sonar rule java:S5693: HTTP request content length should be limited.
+- `java:S5738` [java/MAJOR]: Follow Sonar rule java:S5738: "@Deprecated" code marked for removal should never be used.
+- `java:S5776` [java/MAJOR]: Follow Sonar rule java:S5776: Exception testing via JUnit ExpectedException rule should not be mixed with other assertions.
+- `java:S5778` [java/MAJOR]: Follow Sonar rule java:S5778: Only one method invocation is expected when testing runtime exceptions.
+- `java:S5779` [java/CRITICAL]: Follow Sonar rule java:S5779: Assertion methods should not be used within the try block of a try-catch catching an Error.
+- `java:S5783` [java/CRITICAL]: Follow Sonar rule java:S5783: Only one method invocation is expected when testing checked exceptions.
+- `java:S5785` [java/MAJOR]: Follow Sonar rule java:S5785: JUnit assertTrue/assertFalse should be simplified to the corresponding dedicated assertion.
+- `java:S5790` [java/CRITICAL]: Follow Sonar rule java:S5790: JUnit5 inner test classes should be annotated with @Nested.
+- `java:S5803` [java/CRITICAL]: Follow Sonar rule java:S5803: Class members annotated with "@VisibleForTesting" should not be accessed from production code.
+- `java:S5804` [java/MAJOR]: Follow Sonar rule java:S5804: Authentication mechanisms should not permit user enumeration..
+- `java:S5808` [java/MAJOR]: Follow Sonar rule java:S5808: Authorizations should be based on strong decisions.
+- `java:S5810` [java/MAJOR]: Follow Sonar rule java:S5810: JUnit5 test classes and methods should not be silently ignored.
+- `java:S5826` [java/CRITICAL]: Follow Sonar rule java:S5826: Methods setUp() and tearDown() should be correctly annotated starting with JUnit4.
+- `java:S5831` [java/MAJOR]: Follow Sonar rule java:S5831: AssertJ configuration should be applied.
+- `java:S5833` [java/MAJOR]: Follow Sonar rule java:S5833: AssertJ methods setting the assertion context should come before an assertion.
+- `java:S5843` [java/MAJOR]: Follow Sonar rule java:S5843: Regular expressions should not be too complicated.
+- `java:S5845` [java/CRITICAL]: Follow Sonar rule java:S5845: Assertions comparing incompatible types should not be made.
+- `java:S5846` [java/CRITICAL]: Follow Sonar rule java:S5846: Empty lines should not be tested with regex MULTILINE flag.
+- `java:S5850` [java/MAJOR]: Follow Sonar rule java:S5850: Alternatives in regular expressions should be grouped when used with anchors.
+- `java:S5852` [java/CRITICAL]: Follow Sonar rule java:S5852: Using slow regular expressions is security-sensitive.
+- `java:S5854` [java/MAJOR]: Follow Sonar rule java:S5854: Regexes containing characters subject to normalization should use the CANON_EQ flag.
+- `java:S5855` [java/MAJOR]: Follow Sonar rule java:S5855: Regex alternatives should not be redundant.
+- `java:S5856` [java/CRITICAL]: Follow Sonar rule java:S5856: Regular expressions should be syntactically valid.
+- `java:S5860` [java/MAJOR]: Follow Sonar rule java:S5860: Names of regular expressions named groups should be used.
+- `java:S5863` [java/MAJOR]: Follow Sonar rule java:S5863: Assertions should not compare an object to itself.
+- `java:S5866` [java/MAJOR]: Follow Sonar rule java:S5866: Case insensitive Unicode regular expressions should enable the "UNICODE_CASE" flag.
+- `java:S5868` [java/MAJOR]: Follow Sonar rule java:S5868: Unicode Grapheme Clusters should be avoided inside regex character classes.
+- `java:S5869` [java/MAJOR]: Follow Sonar rule java:S5869: Character classes in regular expressions should not contain the same character twice.
+- `java:S5876` [java/CRITICAL]: Follow Sonar rule java:S5876: A new session should be created during user authentication.
+- `java:S5917` [java/MAJOR]: Follow Sonar rule java:S5917: DateTimeFormatters should not use mismatched year and week numbers.
+- `java:S5958` [java/MAJOR]: Follow Sonar rule java:S5958: AssertJ "assertThatThrownBy" should not be used alone.
+- `java:S5960` [java/MAJOR]: Follow Sonar rule java:S5960: Assertions should not be used in production code.
+- `java:S5961` [java/MAJOR]: Follow Sonar rule java:S5961: Test methods should not contain too many assertions.
+- `java:S5967` [java/MAJOR]: Follow Sonar rule java:S5967: Tests method should not be annotated with competing annotations.
+- `java:S5969` [java/CRITICAL]: Follow Sonar rule java:S5969: Mocking all non-private methods of a class should be avoided.
+- `java:S5970` [java/MAJOR]: Follow Sonar rule java:S5970: Spring's ModelAndViewAssert assertions should be used instead of other assertions.
+- `java:S5973` [java/MAJOR]: Follow Sonar rule java:S5973: Tests should be stable.
+- `java:S5976` [java/MAJOR]: Follow Sonar rule java:S5976: Similar tests should be grouped in a single Parameterized test.
+- `java:S5977` [java/MAJOR]: Follow Sonar rule java:S5977: Tests should use fixed data instead of randomized data.
+- `java:S5979` [java/BLOCKER]: Follow Sonar rule java:S5979: Annotated Mockito objects should be initialized.
+- `java:S5993` [java/MAJOR]: Follow Sonar rule java:S5993: Constructors of an "abstract" class should not be declared "public".
+- `java:S5994` [java/CRITICAL]: Follow Sonar rule java:S5994: Regex patterns following a possessive quantifier should not always fail.
+- `java:S5996` [java/CRITICAL]: Follow Sonar rule java:S5996: Regex boundaries should not be used in a way that can never be matched.
+- `java:S5998` [java/MAJOR]: Follow Sonar rule java:S5998: Regular expressions should not overflow the stack.
+- `java:S6001` [java/CRITICAL]: Follow Sonar rule java:S6001: Back references in regular expressions should only refer to capturing groups that are matched before the reference.
+- `java:S6002` [java/CRITICAL]: Follow Sonar rule java:S6002: Regex lookahead assertions should not be contradictory.
+- `java:S6019` [java/MAJOR]: Follow Sonar rule java:S6019: Reluctant quantifiers in regular expressions should be followed by an expression that can't match the empty string.
+- `java:S6035` [java/MAJOR]: Follow Sonar rule java:S6035: Single-character alternations in regular expressions should be replaced with character classes.
+- `java:S6070` [java/MAJOR]: Follow Sonar rule java:S6070: The regex escape sequence \cX should only be used with characters in the @-_ range.
+- `java:S6073` [java/MAJOR]: Follow Sonar rule java:S6073: Mockito argument matchers should be used on all parameters.
+- `java:S6103` [java/MAJOR]: Follow Sonar rule java:S6103: AssertJ assertions with "Consumer" arguments should contain assertion inside consumers.
+- `java:S6104` [java/CRITICAL]: Follow Sonar rule java:S6104: Map "computeIfAbsent()" and "computeIfPresent()" should not be used to add "null" values..
+- `java:S6126` [java/MAJOR]: Follow Sonar rule java:S6126: String multiline concatenation should be replaced with Text Blocks.
+- `java:S6202` [java/MAJOR]: Follow Sonar rule java:S6202: Operator "instanceof" should be used instead of "A.class.isInstance()".
+- `java:S6204` [java/MAJOR]: Follow Sonar rule java:S6204: "Stream.toList()" method should be used instead of "collectors" when unmodifiable list needed.
+- `java:S6206` [java/MAJOR]: Follow Sonar rule java:S6206: Records should be used instead of ordinary classes when representing immutable data structure.
+- `java:S6207` [java/MAJOR]: Follow Sonar rule java:S6207: Redundant constructors/methods should be avoided in records.
+- `java:S6209` [java/CRITICAL]: Follow Sonar rule java:S6209: Members ignored during record serialization should not be used.
+- `java:S6211` [java/MAJOR]: Follow Sonar rule java:S6211: Custom getter method should not be used to override record's getter behavior.
+- `java:S6213` [java/MAJOR]: Follow Sonar rule java:S6213: Restricted Identifiers should not be used as Identifiers.
+- `java:S6216` [java/MAJOR]: Follow Sonar rule java:S6216: Reflection should not be used to increase accessibility of records' fields.
+- `java:S6218` [java/MAJOR]: Follow Sonar rule java:S6218: Equals method should be overridden in records containing array fields.
+- `java:S6241` [java/MAJOR]: Follow Sonar rule java:S6241: Region should be set explicitly when creating a new "AwsClient".
+- `java:S6242` [java/MAJOR]: Follow Sonar rule java:S6242: Credentials Provider should be set explicitly when creating a new "AwsClient".
+- `java:S6243` [java/MAJOR]: Follow Sonar rule java:S6243: Reusable resources should be initialized at construction time of Lambda functions.
+- `java:S6263` [java/MAJOR]: Follow Sonar rule java:S6263: Long-term AWS access keys should not be used.
+- `java:S6288` [java/MAJOR]: Follow Sonar rule java:S6288: Android KeyStore keys should require user authentication.
+- `java:S6291` [java/MAJOR]: Follow Sonar rule java:S6291: Using unencrypted databases in mobile applications is security-sensitive.
+- `java:S6293` [java/MAJOR]: Follow Sonar rule java:S6293: Biometric authentication should be cryptographically bound.
+- `java:S6300` [java/MAJOR]: Follow Sonar rule java:S6300: Using unencrypted files in mobile applications is security-sensitive.
+- `java:S6301` [java/MAJOR]: Follow Sonar rule java:S6301: Mobile database encryption keys should not be disclosed.
+- `java:S6326` [java/MAJOR]: Follow Sonar rule java:S6326: Regular expressions should not contain multiple spaces.
+- `java:S6331` [java/MAJOR]: Follow Sonar rule java:S6331: Regular expressions should not contain empty groups.
+- `java:S6355` [java/MAJOR]: Follow Sonar rule java:S6355: Deprecated annotations should include explanations.
+- `java:S6363` [java/MAJOR]: Follow Sonar rule java:S6363: WebViews should not allow unrestricted file access.
+- `java:S6373` [java/BLOCKER]: Follow Sonar rule java:S6373: XML parsers should not allow inclusion of arbitrary files.
+- `java:S6374` [java/MAJOR]: Follow Sonar rule java:S6374: XML parsers should not load external schemas.
+- `java:S6376` [java/MAJOR]: Follow Sonar rule java:S6376: XML parsers should not be vulnerable to Denial of Service attacks.
+- `java:S6377` [java/MAJOR]: Follow Sonar rule java:S6377: XML signatures should be validated securely.
+- `java:S6395` [java/MAJOR]: Follow Sonar rule java:S6395: Non-capturing groups without quantifier should not be used.
+- `java:S6396` [java/MAJOR]: Follow Sonar rule java:S6396: Superfluous curly brace quantifiers should be avoided.
+- `java:S6397` [java/MAJOR]: Follow Sonar rule java:S6397: Character classes in regular expressions should not contain only one character.
+- `java:S6411` [java/MAJOR]: Follow Sonar rule java:S6411: Types used as keys in Maps should implement Comparable.
+- `java:S6418` [java/BLOCKER]: Follow Sonar rule java:S6418: Secrets should not be hard-coded.
+- `java:S6432` [java/CRITICAL]: Follow Sonar rule java:S6432: Counter Mode initialization vectors should not be reused.
+- `java:S6437` [java/BLOCKER]: Follow Sonar rule java:S6437: Credentials should not be hard-coded.
+- `java:S6485` [java/MAJOR]: Follow Sonar rule java:S6485: Hash-based collections with known capacity should be initialized with the proper related static method..
+- `java:S6665` [java/MAJOR]: Follow Sonar rule java:S6665: Redundant nullability annotations should be removed.
+- `java:S6804` [java/MAJOR]: Follow Sonar rule java:S6804: "@Value" annotation should inject property or SpEL expression.
+- `java:S6806` [java/MAJOR]: Follow Sonar rule java:S6806: Model attributes should follow the Java identifier naming convention.
+- `java:S6809` [java/CRITICAL]: Follow Sonar rule java:S6809: Methods with Spring proxy should not be called via "this".
+- `java:S6810` [java/MAJOR]: Follow Sonar rule java:S6810: Async methods should return void or Future.
+- `java:S6813` [java/MAJOR]: Follow Sonar rule java:S6813: Field dependency injection should be avoided.
+- `java:S6814` [java/CRITICAL]: Follow Sonar rule java:S6814: Optional REST parameters should have an object type.
+- `java:S6816` [java/CRITICAL]: Follow Sonar rule java:S6816: Nullable injected fields and parameters should provide a default value.
+- `java:S6817` [java/CRITICAL]: Follow Sonar rule java:S6817: Use of the "@Async" annotation on methods declared within a "@Configuration" class in Spring Boot.
+- `java:S6818` [java/CRITICAL]: Follow Sonar rule java:S6818: "@Autowired" should only be used on a single constructor.
+- `java:S6829` [java/MAJOR]: Follow Sonar rule java:S6829: "@Autowired" should be used when multiple constructors are provided.
+- `java:S6830` [java/MAJOR]: Follow Sonar rule java:S6830: Bean names should adhere to the naming conventions.
+- `java:S6831` [java/MAJOR]: Follow Sonar rule java:S6831: "@Qualifier" should not be used on "@Bean" methods.
+- `java:S6832` [java/MAJOR]: Follow Sonar rule java:S6832: Non-singleton Spring beans should not be injected into singleton beans.
+- `java:S6833` [java/MAJOR]: Follow Sonar rule java:S6833: "@Controller" should be replaced with "@RestController".
+- `java:S6837` [java/MAJOR]: Follow Sonar rule java:S6837: Superfluous "@ResponseBody" annotations should be removed.
+- `java:S6838` [java/MAJOR]: Follow Sonar rule java:S6838: "@Bean" methods for Singleton should not be invoked in "@Configuration" when proxyBeanMethods is false.
+- `java:S6856` [java/MAJOR]: Follow Sonar rule java:S6856: Path template variables should be properly bound to method parameters.
+- `java:S6857` [java/CRITICAL]: Follow Sonar rule java:S6857: SpEL expression should have a valid syntax.
+- `java:S6862` [java/MAJOR]: Follow Sonar rule java:S6862: Beans in "@Configuration" class should have different names.
+- `java:S6863` [java/MAJOR]: Follow Sonar rule java:S6863: Set appropriate Status Codes on HTTP responses.
+- `java:S6876` [java/CRITICAL]: Follow Sonar rule java:S6876: Reverse iteration should utilize reversed view.
+- `java:S6877` [java/CRITICAL]: Follow Sonar rule java:S6877: Reverse view should be used instead of reverse copy in read-only cases.
+- `java:S6878` [java/MAJOR]: Follow Sonar rule java:S6878: Use record pattern instead of explicit field access.
+- `java:S6880` [java/MAJOR]: Follow Sonar rule java:S6880: Use switch instead of if-else chain to compare a variable against multiple cases.
+- `java:S6881` [java/CRITICAL]: Follow Sonar rule java:S6881: Virtual threads should be used for tasks that include heavy blocking operations.
+- `java:S6885` [java/MAJOR]: Follow Sonar rule java:S6885: Use built-in "Math.clamp" methods.
+- `java:S6889` [java/MAJOR]: Follow Sonar rule java:S6889: Proper Sensor Resource Management.
+- `java:S6891` [java/MAJOR]: Follow Sonar rule java:S6891: Exact alarms should not be abused.
+- `java:S6898` [java/MAJOR]: Follow Sonar rule java:S6898: High frame rates should not be used.
+- `java:S6901` [java/MAJOR]: Follow Sonar rule java:S6901: "setDaemon", "setPriority" and "getThreadGroup" should not be invoked on virtual threads.
+- `java:S6904` [java/MAJOR]: Follow Sonar rule java:S6904: Avoid using "FetchType.EAGER".
+- `java:S6905` [java/MAJOR]: Follow Sonar rule java:S6905: SQL queries should retrieve only necessary fields.
+- `java:S6906` [java/MAJOR]: Follow Sonar rule java:S6906: Virtual threads should not run tasks that include synchronized code.
+- `java:S6909` [java/MAJOR]: Follow Sonar rule java:S6909: Constant parameters in a "PreparedStatement" should not be set more than once.
+- `java:S6912` [java/MAJOR]: Follow Sonar rule java:S6912: Use batch Processing in JDBC.
+- `java:S6913` [java/MAJOR]: Follow Sonar rule java:S6913: "Math.clamp" should be used with correct ranges.
+- `java:S6914` [java/MAJOR]: Follow Sonar rule java:S6914: Use Fused Location to optimize battery power.
+- `java:S6915` [java/MAJOR]: Follow Sonar rule java:S6915: "String.indexOf" should be used with correct ranges.
+- `java:S6916` [java/MAJOR]: Follow Sonar rule java:S6916: Use when instead of a single if inside a pattern match body.
+- `java:S6923` [java/MAJOR]: Follow Sonar rule java:S6923: Motion Sensor should not use gyroscope.
+- `java:S6926` [java/MAJOR]: Follow Sonar rule java:S6926: Bluetooth should be configured to use low power.
+- `java:S7177` [java/MAJOR]: Follow Sonar rule java:S7177: Use appropriate @DirtiesContext modes.
+- `java:S7178` [java/CRITICAL]: Follow Sonar rule java:S7178: Injecting data into static fields is not supported by Spring.
+- `java:S7179` [java/MAJOR]: Follow Sonar rule java:S7179: @Cacheable and @CachePut should not be combined.
+- `java:S7180` [java/MAJOR]: Follow Sonar rule java:S7180: "@Cache*" annotations should only be applied on concrete classes.
+- `java:S7183` [java/MAJOR]: Follow Sonar rule java:S7183: @InitBinder methods should have void return type.
+- `java:S7184` [java/CRITICAL]: Follow Sonar rule java:S7184: "@Scheduled" annotation should only be applied to no-arg methods.
+- `java:S7185` [java/CRITICAL]: Follow Sonar rule java:S7185: @EventListener methods should have one parameter at most.
+- `java:S7186` [java/CRITICAL]: Follow Sonar rule java:S7186: Methods returning "Page" or "Slice" must take "Pageable" as an input parameter.
+- `java:S7190` [java/CRITICAL]: Follow Sonar rule java:S7190: Methods annotated with "@BeforeTransaction" or "@AfterTransaction" must respect the contract.
+- `java:S7409` [java/MAJOR]: Follow Sonar rule java:S7409: Native methods should not be exposed to untrusted WebView content.
+- `java:S7482` [java/MAJOR]: Follow Sonar rule java:S7482: Don't provide an initializer for a stateless stream gatherer.
+- `java:S8220` [java/BLOCKER]: Follow Sonar rule java:S8220: Conversions between local and timezone-aware types should use explicit timezone handling.
+- `java:S8346` [java/MAJOR]: Follow Sonar rule java:S8346: Increment and decrement operators (++/--) should not be used with floating point variables.
+- `java:S8432` [java/MAJOR]: Follow Sonar rule java:S8432: "ScopedValue.where" results should not be ignored.
+- `java:S8433` [java/MAJOR]: Follow Sonar rule java:S8433: Validation logic should be placed in constructor prologue when possible.
+- `java:S8444` [java/MAJOR]: Follow Sonar rule java:S8444: Excessive logic before super() should not bloat constructor.
+- `java:S8446` [java/MAJOR]: Follow Sonar rule java:S8446: Only one "main" method should be defined in a class.
+- `java:S8447` [java/CRITICAL]: Follow Sonar rule java:S8447: Subclass fields should be initialized before calls to "super()" or "this()".
+- `java:S8465` [java/MAJOR]: Follow Sonar rule java:S8465: ScopedValue instances should be assigned to a stable reference.
+- `java:S8491` [java/MAJOR]: Follow Sonar rule java:S8491: Dangling Javadoc comments should be removed.
+- `java:S864` [java/MAJOR]: Follow Sonar rule java:S864: Limited dependence should be placed on operator precedence.
+- `java:S8696` [java/CRITICAL]: Follow Sonar rule java:S8696: Value-based classes should be compared using their value.
+- `java:S8700` [java/MAJOR]: Follow Sonar rule java:S8700: Time zone-aware types should be used to compute durations.
+- `java:S8745` [java/MAJOR]: Follow Sonar rule java:S8745: Test classes should not contain multiple lifecycle methods of the same type.
+- `java:S881` [java/MAJOR]: Follow Sonar rule java:S881: Increment (++) and decrement (--) operators should not be used in a method call or mixed with other operators in an expression.
+- `java:S888` [java/CRITICAL]: Follow Sonar rule java:S888: Equality operators should not be used in "for" loop termination conditions.
+- `javaarchitecture:S7027` [java/CRITICAL]: Follow Sonar rule javaarchitecture:S7027: Circular dependencies between classes in the same package should be resolved.
+- `javaarchitecture:S7091` [java/CRITICAL]: Follow Sonar rule javaarchitecture:S7091: Circular dependencies between classes across packages should be resolved.
+- `javaarchitecture:S7134` [java/CRITICAL]: Follow Sonar rule javaarchitecture:S7134: Architectural constraints should not be violated.
+- `javaarchitecture:S7788` [java/MAJOR]: Follow Sonar rule javaarchitecture:S7788: Relationships should align with the intended architecture.
+- `javaarchitecture:S7789` [java/MAJOR]: Follow Sonar rule javaarchitecture:S7789: Classes should be located according to the intended architecture.
+- `javaarchitecture:S8134` [java/MAJOR]: Follow Sonar rule javaarchitecture:S8134: Forbidden relationships should be removed to solve tangles as directed by the project's architect.
+- `javaarchitecture:S8464` [java/MAJOR]: Follow Sonar rule javaarchitecture:S8464: Intended architecture components should be implemented.
+- `javaarchitecture:S8483` [java/MAJOR]: Follow Sonar rule javaarchitecture:S8483: Architecture directive to rename a component should be applied.
+- `javaarchitecture:S8484` [java/MAJOR]: Follow Sonar rule javaarchitecture:S8484: Architecture directive to move a component should be applied.
+- `javaarchitecture:S8487` [java/MAJOR]: Follow Sonar rule javaarchitecture:S8487: Relationships should align with the interface design of the intended architecture.
+- `javabugs:S2190` [java/BLOCKER]: Follow Sonar rule javabugs:S2190: Recursion should not be infinite.
+- `javabugs:S2259` [java/MAJOR]: Follow Sonar rule javabugs:S2259: Null pointers should not be dereferenced.
+- `javabugs:S3518` [java/CRITICAL]: Follow Sonar rule javabugs:S3518: Zero should not be a possible denominator.
+- `javabugs:S6320` [java/CRITICAL]: Follow Sonar rule javabugs:S6320: Cast operations should not trigger a ClassCastException.
+- `javabugs:S6322` [java/CRITICAL]: Follow Sonar rule javabugs:S6322: Unsupported methods should not be called on some collection implementations.
+- `javabugs:S6416` [java/CRITICAL]: Follow Sonar rule javabugs:S6416: Calls to methods should not trigger an exception.
+- `javabugs:S6417` [java/MAJOR]: Follow Sonar rule javabugs:S6417: Collections should not be modified while they are iterated.
+- `javabugs:S6466` [java/CRITICAL]: Follow Sonar rule javabugs:S6466: Accessing an array element should not trigger an ArrayIndexOutOfBoundsException.
+- `javabugs:S6646` [java/MAJOR]: Follow Sonar rule javabugs:S6646: Boolean expressions should not be gratuitous.
+- `javabugs:S6651` [java/MAJOR]: Follow Sonar rule javabugs:S6651: Conditionally executed code should be reachable.
+- `javabugs:S6707` [java/MAJOR]: Follow Sonar rule javabugs:S6707: Optional values should only be accessed after calling isPresent().
+- `javabugs:S6780` [java/MAJOR]: Follow Sonar rule javabugs:S6780: Assertion conditions should not evaluate to false.
+- `javabugs:S6976` [java/MAJOR]: Follow Sonar rule javabugs:S6976: Consumed Stream pipelines should not be reused.
+- `javasecurity:S2076` [java/BLOCKER]: Follow Sonar rule javasecurity:S2076: OS commands should not be vulnerable to command injection attacks.
+- `javasecurity:S2078` [java/BLOCKER]: Follow Sonar rule javasecurity:S2078: LDAP queries should not be vulnerable to injection attacks.
+- `javasecurity:S2083` [java/BLOCKER]: Follow Sonar rule javasecurity:S2083: I/O function calls should not be vulnerable to path injection attacks.
+- `javasecurity:S2091` [java/BLOCKER]: Follow Sonar rule javasecurity:S2091: XPath expressions should not be vulnerable to injection attacks.
+- `javasecurity:S2631` [java/CRITICAL]: Follow Sonar rule javasecurity:S2631: Regular expressions should not be vulnerable to Denial of Service attacks.
+- `javasecurity:S3649` [java/BLOCKER]: Follow Sonar rule javasecurity:S3649: Database queries should not be vulnerable to injection attacks.
+- `javasecurity:S5131` [java/BLOCKER]: Follow Sonar rule javasecurity:S5131: Endpoints should not be vulnerable to reflected cross-site scripting (XSS) attacks.
+- `javasecurity:S5135` [java/BLOCKER]: Follow Sonar rule javasecurity:S5135: Deserialization should not be vulnerable to injection attacks.
+- `javasecurity:S5144` [java/MAJOR]: Follow Sonar rule javasecurity:S5144: Server-side requests should not be vulnerable to forging attacks.
+- `javasecurity:S5146` [java/BLOCKER]: Follow Sonar rule javasecurity:S5146: HTTP request redirections should not be open to forging attacks.
+- `javasecurity:S5147` [java/BLOCKER]: Follow Sonar rule javasecurity:S5147: NoSQL operations should not be vulnerable to injection attacks.
+- `javasecurity:S5334` [java/BLOCKER]: Follow Sonar rule javasecurity:S5334: Dynamic code execution should not be vulnerable to injection attacks.
+- `javasecurity:S5496` [java/BLOCKER]: Follow Sonar rule javasecurity:S5496: Server-side templates should not be vulnerable to injection attacks.
+- `javasecurity:S6096` [java/BLOCKER]: Follow Sonar rule javasecurity:S6096: Extracting archives should not lead to zip slip vulnerabilities.
+- `javasecurity:S6173` [java/MAJOR]: Follow Sonar rule javasecurity:S6173: Reflection should not be vulnerable to injection attacks.
+- `javasecurity:S6287` [java/MAJOR]: Follow Sonar rule javasecurity:S6287: Applications should not create session cookies from untrusted input.
+- `javasecurity:S6350` [java/MAJOR]: Follow Sonar rule javasecurity:S6350: System command arguments constructed from user input should be validated.
+- `javasecurity:S6384` [java/BLOCKER]: Follow Sonar rule javasecurity:S6384: Components should not be vulnerable to intent redirection.
+- `javasecurity:S6390` [java/CRITICAL]: Follow Sonar rule javasecurity:S6390: Thread suspensions should not be vulnerable to Denial of Service attacks.
+- `javasecurity:S6398` [java/MAJOR]: Follow Sonar rule javasecurity:S6398: JSON operations should not be vulnerable to injection attacks.
+- `javasecurity:S6399` [java/MAJOR]: Follow Sonar rule javasecurity:S6399: XML operations should not be vulnerable to injection attacks.
+- `javasecurity:S6547` [java/MAJOR]: Follow Sonar rule javasecurity:S6547: Environment variables should not be defined from untrusted input.
+- `javasecurity:S6549` [java/MAJOR]: Follow Sonar rule javasecurity:S6549: Accessing files should not lead to filesystem oracle attacks.
+- `javasecurity:S7044` [java/MAJOR]: Follow Sonar rule javasecurity:S7044: Server-side requests should not be vulnerable to traversing attacks.
+- `javasecurity:S7606` [java/BLOCKER]: Follow Sonar rule javasecurity:S7606: WebViews should not be vulnerable to cross-app scripting attacks.
+- `javasecurity:S7610` [java/MAJOR]: Follow Sonar rule javasecurity:S7610: Sensitive information should not be logged in production builds.
+- `kotlin:ParsingError` [kotlin/MAJOR]: Follow Sonar rule kotlin:ParsingError: Kotlin parser failure.
+- `kotlin:S103` [kotlin/MAJOR]: Follow Sonar rule kotlin:S103: Lines should not be too long.
+- `kotlin:S104` [kotlin/MAJOR]: Follow Sonar rule kotlin:S104: Files should not have too many lines of code.
+- `kotlin:S1066` [kotlin/MAJOR]: Follow Sonar rule kotlin:S1066: Mergeable "if" statements should be combined.
+- `kotlin:S1067` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S1067: Expressions should not be too complex.
+- `kotlin:S107` [kotlin/MAJOR]: Follow Sonar rule kotlin:S107: Functions should not have too many parameters.
+- `kotlin:S108` [kotlin/MAJOR]: Follow Sonar rule kotlin:S108: Nested blocks of code should not be left empty.
+- `kotlin:S1110` [kotlin/MAJOR]: Follow Sonar rule kotlin:S1110: Redundant pairs of parentheses should be removed.
+- `kotlin:S1134` [kotlin/MAJOR]: Follow Sonar rule kotlin:S1134: Track uses of "FIXME" tags.
+- `kotlin:S1143` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S1143: Jump statements should not occur in "finally" blocks.
+- `kotlin:S1144` [kotlin/MAJOR]: Follow Sonar rule kotlin:S1144: Unused "private" methods should be removed.
+- `kotlin:S1145` [kotlin/MAJOR]: Follow Sonar rule kotlin:S1145: Useless "if(true) {...}" and "if(false){...}" blocks should be removed.
+- `kotlin:S1151` [kotlin/MAJOR]: Follow Sonar rule kotlin:S1151: "when" clauses should not have too many lines of code.
+- `kotlin:S1172` [kotlin/MAJOR]: Follow Sonar rule kotlin:S1172: Unused function parameters should be removed.
+- `kotlin:S1186` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S1186: Functions should not be empty.
+- `kotlin:S1192` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S1192: String literals should not be duplicated.
+- `kotlin:S122` [kotlin/MAJOR]: Follow Sonar rule kotlin:S122: Statements should be on separate lines.
+- `kotlin:S125` [kotlin/MAJOR]: Follow Sonar rule kotlin:S125: Sections of code should not be commented out.
+- `kotlin:S126` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S126: "if ... else if" constructs should end with "else" clauses.
+- `kotlin:S134` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S134: Control flow statements "if", "for", "while", "when" and "try" should not be nested too deeply.
+- `kotlin:S138` [kotlin/MAJOR]: Follow Sonar rule kotlin:S138: Functions should not have too many lines of code.
+- `kotlin:S1451` [kotlin/BLOCKER]: Follow Sonar rule kotlin:S1451: Track lack of copyright and license headers.
+- `kotlin:S1479` [kotlin/MAJOR]: Follow Sonar rule kotlin:S1479: "when" statements should not have too many clauses.
+- `kotlin:S1656` [kotlin/MAJOR]: Follow Sonar rule kotlin:S1656: Variables should not be self-assigned.
+- `kotlin:S1763` [kotlin/MAJOR]: Follow Sonar rule kotlin:S1763: All code should be reachable.
+- `kotlin:S1764` [kotlin/MAJOR]: Follow Sonar rule kotlin:S1764: Identical expressions should not be used on both sides of a binary operator.
+- `kotlin:S1821` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S1821: "when" statements should not be nested.
+- `kotlin:S1862` [kotlin/MAJOR]: Follow Sonar rule kotlin:S1862: Related "if/else if" statements should not have the same condition.
+- `kotlin:S1871` [kotlin/MAJOR]: Follow Sonar rule kotlin:S1871: Two branches in a conditional structure should not have exactly the same implementation.
+- `kotlin:S2053` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S2053: Password hashing functions should use an unpredictable salt.
+- `kotlin:S2068` [kotlin/MAJOR]: Follow Sonar rule kotlin:S2068: Credentials should not be hard-coded.
+- `kotlin:S2114` [kotlin/MAJOR]: Follow Sonar rule kotlin:S2114: Collections should not be passed as arguments to their own methods.
+- `kotlin:S2116` [kotlin/MAJOR]: Follow Sonar rule kotlin:S2116: "hashCode" and "toString" should not be called on array instances.
+- `kotlin:S2122` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S2122: "ScheduledThreadPoolExecutor" should not have 0 core threads.
+- `kotlin:S2123` [kotlin/MAJOR]: Follow Sonar rule kotlin:S2123: Values should not be uselessly incremented.
+- `kotlin:S2151` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S2151: "runFinalizersOnExit" should not be called.
+- `kotlin:S2175` [kotlin/MAJOR]: Follow Sonar rule kotlin:S2175: Inappropriate collection calls should not be made.
+- `kotlin:S2245` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S2245: Using pseudorandom number generators (PRNGs) is security-sensitive.
+- `kotlin:S2695` [kotlin/BLOCKER]: Follow Sonar rule kotlin:S2695: "PreparedStatement" and "ResultSet" methods should be called with valid indices.
+- `kotlin:S2757` [kotlin/MAJOR]: Follow Sonar rule kotlin:S2757: Non-existent operators like "=+" should not be used.
+- `kotlin:S3329` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S3329: Cipher Block Chaining IVs should be unpredictable.
+- `kotlin:S3353` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S3353: "var" should be "val" if local variable is never re-assigned.
+- `kotlin:S3776` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S3776: Cognitive Complexity of functions should not be too high.
+- `kotlin:S3923` [kotlin/MAJOR]: Follow Sonar rule kotlin:S3923: All branches in a conditional structure should not have exactly the same implementation.
+- `kotlin:S3958` [kotlin/MAJOR]: Follow Sonar rule kotlin:S3958: Intermediate Sequence and Stream functions should not be left unused.
+- `kotlin:S3981` [kotlin/MAJOR]: Follow Sonar rule kotlin:S3981: Collection and array sizes comparisons should make sense.
+- `kotlin:S4144` [kotlin/MAJOR]: Follow Sonar rule kotlin:S4144: Functions should not have identical implementations.
+- `kotlin:S4347` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S4347: Secure random number generators should not output predictable values.
+- `kotlin:S4423` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S4423: Weak SSL/TLS protocols should not be used.
+- `kotlin:S4426` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S4426: Cryptographic keys should be robust.
+- `kotlin:S4738` [kotlin/MAJOR]: Follow Sonar rule kotlin:S4738: Native features should be preferred to Guava.
+- `kotlin:S4790` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S4790: Using weak hashing algorithms is security-sensitive.
+- `kotlin:S4830` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S4830: Server certificates should be verified during SSL/TLS connections.
+- `kotlin:S5320` [kotlin/MAJOR]: Follow Sonar rule kotlin:S5320: Intents should not be broadcast without receiver permissions.
+- `kotlin:S5322` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S5322: Android broadcast receivers should not be registered without a permission.
+- `kotlin:S5324` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S5324: Sensitive data should not be stored in Android external storage.
+- `kotlin:S5332` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S5332: Using clear-text protocols is security-sensitive.
+- `kotlin:S5344` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S5344: Passwords should not be stored in plaintext or with a fast hashing algorithm.
+- `kotlin:S5527` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S5527: Server hostnames should be verified during SSL/TLS connections.
+- `kotlin:S5542` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S5542: Encryption algorithms should be used with secure mode and padding scheme.
+- `kotlin:S5547` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S5547: Cipher algorithms should be robust.
+- `kotlin:S5612` [kotlin/MAJOR]: Follow Sonar rule kotlin:S5612: Lambdas should not have too many lines.
+- `kotlin:S5843` [kotlin/MAJOR]: Follow Sonar rule kotlin:S5843: Regular expressions should not be too complicated.
+- `kotlin:S5846` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S5846: Empty lines should not be tested with regex MULTILINE flag.
+- `kotlin:S5850` [kotlin/MAJOR]: Follow Sonar rule kotlin:S5850: Alternatives in regular expressions should be grouped when used with anchors.
+- `kotlin:S5856` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S5856: Regular expressions should be syntactically valid.
+- `kotlin:S5868` [kotlin/MAJOR]: Follow Sonar rule kotlin:S5868: Unicode Grapheme Clusters should be avoided inside regex character classes.
+- `kotlin:S5869` [kotlin/MAJOR]: Follow Sonar rule kotlin:S5869: Character classes in regular expressions should not contain the same character twice.
+- `kotlin:S6202` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6202: Operator "is" should be used instead of "isInstance()".
+- `kotlin:S6207` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6207: Redundant methods should be avoided in data classes.
+- `kotlin:S6218` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6218: Equals method should be overridden in data classes containing array fields.
+- `kotlin:S6288` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6288: Android KeyStore keys should require user authentication.
+- `kotlin:S6291` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6291: Using unencrypted databases in mobile applications is security-sensitive.
+- `kotlin:S6293` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6293: Biometric authentication should be cryptographically bound.
+- `kotlin:S6300` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6300: Using unencrypted files in mobile applications is security-sensitive.
+- `kotlin:S6301` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6301: Mobile database encryption keys should not be disclosed.
+- `kotlin:S6305` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6305: "MutableStateFlow" and "MutableSharedFlow" should not be exposed.
+- `kotlin:S6306` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6306: Coroutine usage should adhere to structured concurrency principles.
+- `kotlin:S6307` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6307: Suspending functions should be main-safe.
+- `kotlin:S6309` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6309: Functions returning Flow/Channel should not be suspending.
+- `kotlin:S6310` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6310: Dispatchers should be injectable.
+- `kotlin:S6311` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6311: Suspending functions should not be called on a different dispatcher.
+- `kotlin:S6312` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6312: Extension functions on CoroutineScopes should not be declared as "suspend".
+- `kotlin:S6313` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6313: ViewModel classes should create coroutines.
+- `kotlin:S6314` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6314: Flow intermediate operation results should not be left unused.
+- `kotlin:S6315` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6315: The return value of functions returning "Deferred" should be used.
+- `kotlin:S6316` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6316: Kotlin coroutines API for timeouts should be used.
+- `kotlin:S6362` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6362: Enabling JavaScript support for WebViews is security-sensitive.
+- `kotlin:S6363` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6363: WebViews should not allow unrestricted file access.
+- `kotlin:S6418` [kotlin/BLOCKER]: Follow Sonar rule kotlin:S6418: Secrets should not be hard-coded.
+- `kotlin:S6432` [kotlin/CRITICAL]: Follow Sonar rule kotlin:S6432: Counter Mode initialization vectors should not be reused.
+- `kotlin:S6508` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6508: "Unit" should be used instead of "Void".
+- `kotlin:S6510` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6510: "return" statements should be lifted before "if" or "when" statement.
+- `kotlin:S6511` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6511: "when" statements should be used instead of chained "if" statements.
+- `kotlin:S6514` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6514: Delegator pattern should use "by" clause.
+- `kotlin:S6515` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6515: Singleton pattern should use object declarations or expressions.
+- `kotlin:S6516` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6516: Functional interface implementations should use lambda expressions.
+- `kotlin:S6517` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6517: Single function interfaces should be functional interfaces.
+- `kotlin:S6518` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6518: Element access should use indexed access operators.
+- `kotlin:S6519` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6519: Structural equality tests should use "==" or "!=".
+- `kotlin:S6524` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6524: Collection should be immutable if contents is not changed.
+- `kotlin:S6526` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6526: Abstract class should be interface.
+- `kotlin:S6529` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6529: Expression should be simplified with "isEmpty", "isNotEmpty" or "isNullOrEmpty".
+- `kotlin:S6530` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6530: Type casts and type checks that can never succeed should be removed.
+- `kotlin:S6531` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6531: Redundant type casts should be removed.
+- `kotlin:S6532` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6532: Check for preconditions should be simplified.
+- `kotlin:S6558` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6558: "It" shouldn't be used as a lambda parameter name.
+- `kotlin:S6611` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6611: "Map" values should be accessed safely.
+- `kotlin:S6615` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6615: Variables assigned values should be read.
+- `kotlin:S6619` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6619: Null checks should be useful.
+- `kotlin:S6623` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6623: "tasks.register()" should be preferred over "tasks.create()".
+- `kotlin:S6624` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6624: Dependency versions shouldn't be hard-coded.
+- `kotlin:S6625` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6625: "rootProject.name" should always be present in Gradle settings.
+- `kotlin:S6626` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6626: Tasks should define "description" and "group".
+- `kotlin:S6629` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6629: Dependencies should be grouped by destination.
+- `kotlin:S6631` [kotlin/MAJOR]: Follow Sonar rule kotlin:S6631: Gradle settings file should always be present.
+- `kotlin:S7204` [kotlin/MAJOR]: Follow Sonar rule kotlin:S7204: Obfuscation should be enabled for release builds.
+- `kotlin:S7409` [kotlin/MAJOR]: Follow Sonar rule kotlin:S7409: Native methods should not be exposed to untrusted WebView content.
+- `kotlin:S7410` [kotlin/MAJOR]: Follow Sonar rule kotlin:S7410: Keyboard cache should be disabled for password inputs.
+- `kotlinsecurity:S2076` [kotlin/BLOCKER]: Follow Sonar rule kotlinsecurity:S2076: OS commands should not be vulnerable to command injection attacks.
+- `kotlinsecurity:S2078` [kotlin/BLOCKER]: Follow Sonar rule kotlinsecurity:S2078: LDAP queries should not be vulnerable to injection attacks.
+- `kotlinsecurity:S2083` [kotlin/BLOCKER]: Follow Sonar rule kotlinsecurity:S2083: I/O function calls should not be vulnerable to path injection attacks.
+- `kotlinsecurity:S2091` [kotlin/BLOCKER]: Follow Sonar rule kotlinsecurity:S2091: XPath expressions should not be vulnerable to injection attacks.
+- `kotlinsecurity:S2631` [kotlin/CRITICAL]: Follow Sonar rule kotlinsecurity:S2631: Regular expressions should not be vulnerable to Denial of Service attacks.
+- `kotlinsecurity:S3649` [kotlin/BLOCKER]: Follow Sonar rule kotlinsecurity:S3649: Database queries should not be vulnerable to injection attacks.
+- `kotlinsecurity:S5131` [kotlin/BLOCKER]: Follow Sonar rule kotlinsecurity:S5131: Endpoints should not be vulnerable to reflected cross-site scripting (XSS) attacks.
+- `kotlinsecurity:S5135` [kotlin/BLOCKER]: Follow Sonar rule kotlinsecurity:S5135: Deserialization should not be vulnerable to injection attacks.
+- `kotlinsecurity:S5144` [kotlin/MAJOR]: Follow Sonar rule kotlinsecurity:S5144: Server-side requests should not be vulnerable to forging attacks.
+- `kotlinsecurity:S5146` [kotlin/BLOCKER]: Follow Sonar rule kotlinsecurity:S5146: HTTP request redirections should not be open to forging attacks.
+- `kotlinsecurity:S5147` [kotlin/BLOCKER]: Follow Sonar rule kotlinsecurity:S5147: NoSQL operations should not be vulnerable to injection attacks.
+- `kotlinsecurity:S5334` [kotlin/BLOCKER]: Follow Sonar rule kotlinsecurity:S5334: Dynamic code execution should not be vulnerable to injection attacks.
+- `kotlinsecurity:S5496` [kotlin/BLOCKER]: Follow Sonar rule kotlinsecurity:S5496: Server-side templates should not be vulnerable to injection attacks.
+- `kotlinsecurity:S6096` [kotlin/BLOCKER]: Follow Sonar rule kotlinsecurity:S6096: Extracting archives should not lead to zip slip vulnerabilities.
+- `kotlinsecurity:S6173` [kotlin/MAJOR]: Follow Sonar rule kotlinsecurity:S6173: Reflection should not be vulnerable to injection attacks.
+- `kotlinsecurity:S6287` [kotlin/MAJOR]: Follow Sonar rule kotlinsecurity:S6287: Applications should not create session cookies from untrusted input.
+- `kotlinsecurity:S6350` [kotlin/MAJOR]: Follow Sonar rule kotlinsecurity:S6350: System command arguments constructed from user input should be validated.
+- `kotlinsecurity:S6384` [kotlin/BLOCKER]: Follow Sonar rule kotlinsecurity:S6384: Components should not be vulnerable to intent redirection.
+- `kotlinsecurity:S6390` [kotlin/CRITICAL]: Follow Sonar rule kotlinsecurity:S6390: Thread suspensions should not be vulnerable to Denial of Service attacks.
+- `kotlinsecurity:S6398` [kotlin/MAJOR]: Follow Sonar rule kotlinsecurity:S6398: JSON operations should not be vulnerable to injection attacks.
+- `kotlinsecurity:S6399` [kotlin/MAJOR]: Follow Sonar rule kotlinsecurity:S6399: XML operations should not be vulnerable to injection attacks.
+- `kotlinsecurity:S6547` [kotlin/MAJOR]: Follow Sonar rule kotlinsecurity:S6547: Environment variables should not be defined from untrusted input.
+- `kotlinsecurity:S6549` [kotlin/MAJOR]: Follow Sonar rule kotlinsecurity:S6549: Accessing files should not lead to filesystem oracle attacks.
+- `kotlinsecurity:S7044` [kotlin/MAJOR]: Follow Sonar rule kotlinsecurity:S7044: Server-side requests should not be vulnerable to traversing attacks.
+- `kotlinsecurity:S7606` [kotlin/BLOCKER]: Follow Sonar rule kotlinsecurity:S7606: WebViews should not be vulnerable to cross-app scripting attacks.
+- `kotlinsecurity:S7610` [kotlin/MAJOR]: Follow Sonar rule kotlinsecurity:S7610: Sensitive information should not be logged in production builds.
+- `scala:ParsingError` [scala/MAJOR]: Follow Sonar rule scala:ParsingError: Scala parser failure.
+- `scala:S103` [scala/MAJOR]: Follow Sonar rule scala:S103: Lines should not be too long.
+- `scala:S104` [scala/MAJOR]: Follow Sonar rule scala:S104: Files should not have too many lines of code.
+- `scala:S1066` [scala/MAJOR]: Follow Sonar rule scala:S1066: Mergeable "if" statements should be combined.
+- `scala:S1067` [scala/CRITICAL]: Follow Sonar rule scala:S1067: Expressions should not be too complex.
+- `scala:S107` [scala/MAJOR]: Follow Sonar rule scala:S107: Functions should not have too many parameters.
+- `scala:S108` [scala/MAJOR]: Follow Sonar rule scala:S108: Nested blocks of code should not be left empty.
+- `scala:S1134` [scala/MAJOR]: Follow Sonar rule scala:S1134: Track uses of "FIXME" tags.
+- `scala:S1144` [scala/MAJOR]: Follow Sonar rule scala:S1144: Unused "private" methods should be removed.
+- `scala:S1145` [scala/MAJOR]: Follow Sonar rule scala:S1145: Useless "if(true) {...}" and "if(false){...}" blocks should be removed.
+- `scala:S1151` [scala/MAJOR]: Follow Sonar rule scala:S1151: "match case" clauses should not have too many lines of code.
+- `scala:S1172` [scala/MAJOR]: Follow Sonar rule scala:S1172: Unused function parameters should be removed.
+- `scala:S1186` [scala/CRITICAL]: Follow Sonar rule scala:S1186: Methods should not be empty.
+- `scala:S1192` [scala/CRITICAL]: Follow Sonar rule scala:S1192: String literals should not be duplicated.
+- `scala:S122` [scala/MAJOR]: Follow Sonar rule scala:S122: Statements should be on separate lines.
+- `scala:S125` [scala/MAJOR]: Follow Sonar rule scala:S125: Sections of code should not be commented out.
+- `scala:S126` [scala/CRITICAL]: Follow Sonar rule scala:S126: "if ... else if" constructs should end with "else" clauses.
+- `scala:S134` [scala/CRITICAL]: Follow Sonar rule scala:S134: Control flow statements "if", "for", "while", "match" and "try" should not be nested too deeply.
+- `scala:S138` [scala/MAJOR]: Follow Sonar rule scala:S138: Methods should not have too many lines of code.
+- `scala:S1451` [scala/BLOCKER]: Follow Sonar rule scala:S1451: Track lack of copyright and license headers.
+- `scala:S1479` [scala/MAJOR]: Follow Sonar rule scala:S1479: "match" expressions should not have too many "case" clauses.
+- `scala:S1656` [scala/MAJOR]: Follow Sonar rule scala:S1656: Variables should not be self-assigned.
+- `scala:S1763` [scala/MAJOR]: Follow Sonar rule scala:S1763: All code should be reachable.
+- `scala:S1764` [scala/MAJOR]: Follow Sonar rule scala:S1764: Identical expressions should not be used on both sides of a binary operator.
+- `scala:S1821` [scala/CRITICAL]: Follow Sonar rule scala:S1821: "match" statements should not be nested.
+- `scala:S1862` [scala/MAJOR]: Follow Sonar rule scala:S1862: Related "if"/"else if" statements and "case" in a "match" should not have the same condition.
+- `scala:S1871` [scala/MAJOR]: Follow Sonar rule scala:S1871: Two branches in a conditional structure should not have exactly the same implementation.
+- `scala:S2068` [scala/MAJOR]: Follow Sonar rule scala:S2068: Credentials should not be hard-coded.
+- `scala:S3776` [scala/CRITICAL]: Follow Sonar rule scala:S3776: Cognitive Complexity of functions should not be too high.
+- `scala:S3923` [scala/MAJOR]: Follow Sonar rule scala:S3923: All branches in a conditional structure should not have exactly the same implementation.
+- `scala:S4144` [scala/MAJOR]: Follow Sonar rule scala:S4144: Methods should not have identical implementations.

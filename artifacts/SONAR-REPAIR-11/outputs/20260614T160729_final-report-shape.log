@@ -1,0 +1,11 @@
+7:CONDITIONAL PASS.
+9:All hard evidence and behavior gaps from `review.md` are repaired or explicitly re-reviewed with current evidence. The original `artifacts/SONAR-REPAIR-06/` final integration evidence is superseded because its export and summarize commands wrote generated rule files into the repository. `artifacts/SONAR-REPAIR-08/` reruns final verification with generated rule outputs under `/tmp`.
+11:The remaining condition is public corpus breadth: the committed public pack is an offline fallback seed, not a full public Sonar JVM corpus. This is accepted through the `SonarSkillgoal.md` prepared snapshot importer route, with acceptance evidence in `artifacts/SONAR-REPAIR-10/`.
+22:- Final integration atomicity repair: `artifacts/SONAR-REPAIR-08/`
+23:- Language warning and guide docs: `artifacts/SONAR-REPAIR-09/`
+24:- Public fallback seed acceptance: `artifacts/SONAR-REPAIR-10/`
+25:- Final current review: `artifacts/SONAR-REPAIR-11/`
+48:   - Evidence: `artifacts/SONAR-REPAIR-03/`, `artifacts/SONAR-REPAIR-10/`
+70:   - Superseding atomic final suite: see `artifacts/SONAR-REPAIR-08/`.
+93:The historical `artifacts/SONAR-REPAIR-06/` command list below is superseded for atomicity by `artifacts/SONAR-REPAIR-08/`. The corrected final verification commands write generated rules to `/tmp/sonar-repair-08-rules`.
+114:- Historical `SONAR-REPAIR-06` final verification wrote generated rules into the repository. Use `artifacts/SONAR-REPAIR-08/` as the atomic final verification evidence.

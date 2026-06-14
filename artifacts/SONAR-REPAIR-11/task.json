@@ -1,0 +1,12 @@
+{
+  "task_id": "SONAR-REPAIR-11",
+  "task_file": "tasks/sonar-repair/SONAR-REPAIR-11-final-current-review.md",
+  "allowlist": [
+    "review.md",
+    "MEMORY.md",
+    ".ai-governance/sonar/evidence/final-review-report.md"
+  ],
+  "init_ts": "20260614T160456",
+  "baseline_dirty": true,
+  "repo_root": "/Users/cfcc/Workshop/myprojects/sonaragent"
+}

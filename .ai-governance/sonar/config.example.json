@@ -1,0 +1,19 @@
+{
+  "mode": "auto",
+  "languages": ["java", "kotlin", "groovy", "scala"],
+  "public_default_rules_dir": ".ai-governance/sonar/default-rules",
+  "output_dir": ".ai-governance/sonar/rules",
+  "internal": {
+    "sonar_url_env": "SONAR_HOST_URL",
+    "token_env": "SONAR_TOKEN",
+    "project_key_env": "SONAR_PROJECT_KEY",
+    "profile_keys": [],
+    "allow_fallback_to_public_default": true
+  },
+  "language_key_overrides": {
+    "java": "java",
+    "kotlin": "kotlin",
+    "groovy": "grvy",
+    "scala": "scala"
+  }
+}

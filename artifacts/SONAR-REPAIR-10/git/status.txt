@@ -1,0 +1,46 @@
+## No commits yet on master
+ A .ai-governance/sonar/evidence/final-review-report.md
+ A .ai-governance/sonar/evidence/implementation-report.md
+ A MEMORY.md
+ A artifacts/SONAR-REPAIR-10/baseline_allowlist.diff
+ A artifacts/SONAR-REPAIR-10/baseline_external_files.txt
+ A artifacts/SONAR-REPAIR-10/commands.jsonl
+ A artifacts/SONAR-REPAIR-10/outputs/20260614T160317_lint.log
+ A artifacts/SONAR-REPAIR-10/outputs/20260614T160323_import-json.log
+ A artifacts/SONAR-REPAIR-10/outputs/20260614T160327_import-xml.log
+ A artifacts/SONAR-REPAIR-10/outputs/20260614T160332_import-csv.log
+ A artifacts/SONAR-REPAIR-10/outputs/20260614T160337_test.log
+ A artifacts/SONAR-REPAIR-10/outputs/20260614T160344_acceptance-text.log
+ A artifacts/SONAR-REPAIR-10/results.jsonl
+ A artifacts/SONAR-REPAIR-10/summary.md
+ A artifacts/SONAR-REPAIR-10/task.json
+ A docs/sonar-agent-governance.md
+?? .agents/
+?? .ai-governance/sonar/config.example.json
+?? .ai-governance/sonar/default-rules/
+?? .ai-governance/sonar/rules/
+?? .github/
+?? .skills/
+?? AGENTS.md
+?? SonarSkillgoal.md
+?? artifacts/PROCESS-GOV-001/
+?? artifacts/SONAR-GOV-001/
+?? artifacts/SONAR-REPAIR-00/
+?? artifacts/SONAR-REPAIR-01/
+?? artifacts/SONAR-REPAIR-02/
+?? artifacts/SONAR-REPAIR-03/
+?? artifacts/SONAR-REPAIR-04/
+?? artifacts/SONAR-REPAIR-05/
+?? artifacts/SONAR-REPAIR-06/
+?? artifacts/SONAR-REPAIR-07/
+?? artifacts/SONAR-REPAIR-08/
+?? artifacts/SONAR-REPAIR-09/
+?? artifacts/SONAR-REPAIR-10/git/
+?? artifacts/SONAR-REPAIR-10/outputs/20260614T160407_diagnose-status-granularity.log
+?? artifacts/SONAR-REVIEW-001/
+?? docs/superpowers/
+?? docs/vscode-copilot-sonar-guide.md
+?? review.md
+?? scripts/
+?? tasks/
+?? tests/

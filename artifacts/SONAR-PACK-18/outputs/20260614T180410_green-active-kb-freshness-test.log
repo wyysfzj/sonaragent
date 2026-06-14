@@ -1,0 +1,6 @@
+test_committed_public_active_kb_matches_default_pack (tests.test_sonar_export_rules.SonarExportRulesTests.test_committed_public_active_kb_matches_default_pack) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK

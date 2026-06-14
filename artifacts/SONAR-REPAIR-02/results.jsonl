@@ -1,0 +1,5 @@
+{"log": "artifacts/SONAR-REPAIR-02/outputs/20260614T115707_lint.log", "rc": 0, "step": "lint", "ts": "20260614T115707"}
+{"log": "artifacts/SONAR-REPAIR-02/outputs/20260614T115753_red-precedence-detection.log", "rc": 1, "step": "red-precedence-detection", "ts": "20260614T115753"}
+{"log": "artifacts/SONAR-REPAIR-02/outputs/20260614T115854_test.log", "rc": 0, "step": "test", "ts": "20260614T115854"}
+{"log": "artifacts/SONAR-REPAIR-02/outputs/20260614T115858_full-tests.log", "rc": 0, "step": "full-tests", "ts": "20260614T115858"}
+{"log": "artifacts/SONAR-REPAIR-02/outputs/20260614T115934_patch.log", "rc": 0, "step": "patch", "ts": "20260614T115934"}

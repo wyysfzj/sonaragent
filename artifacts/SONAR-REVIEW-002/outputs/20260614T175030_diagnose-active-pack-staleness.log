@@ -1,0 +1,24 @@
+{
+  "default_rule_count": 1041,
+  "active_rule_count": 4,
+  "default_languages": {
+    "groovy": 62,
+    "java": 763,
+    "kotlin": 175,
+    "scala": 41
+  },
+  "active_languages": {
+    "groovy": 1,
+    "java": 1,
+    "kotlin": 1,
+    "scala": 1
+  },
+  "active_source": {
+    "language": "java,kotlin,groovy,scala",
+    "profile_key": null,
+    "project_key": null,
+    "sonar_url": "public",
+    "source_type": "public-default",
+    "synced_at": "2026-06-14T04:18:43Z"
+  }
+}

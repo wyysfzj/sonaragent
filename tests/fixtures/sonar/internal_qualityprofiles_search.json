@@ -1,0 +1,18 @@
+{
+  "profiles": [
+    {
+      "key": "java-profile-internal",
+      "name": "Internal Java Quality Profile",
+      "language": "java",
+      "languageName": "Java",
+      "isDefault": false
+    },
+    {
+      "key": "kotlin-profile-internal",
+      "name": "Internal Kotlin Quality Profile",
+      "language": "kotlin",
+      "languageName": "Kotlin",
+      "isDefault": false
+    }
+  ]
+}

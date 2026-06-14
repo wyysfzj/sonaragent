@@ -1,0 +1,8 @@
+{"cmd": "python3 -m unittest tests.test_sonar_export_rules.SonarExportRulesTests.test_internal_language_detection_failure_is_reported -v", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "red-language-warning", "ts": "20260614T155743"}
+{"cmd": "python3 /Users/cfcc/.codex/skills/atomic-evidence-gates/scripts/evidence_gate.py check-task tasks/sonar-repair/SONAR-REPAIR-09-language-warning-docs.md", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "lint", "ts": "20260614T155804"}
+{"cmd": "python3 -m unittest tests.test_sonar_export_rules.SonarExportRulesTests.test_internal_language_detection_failure_is_reported -v", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "target-test", "ts": "20260614T155809"}
+{"cmd": "python3 -m unittest discover -s tests -v", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "test", "ts": "20260614T155813"}
+{"cmd": "python3 scripts/sonar_export_rules.py export --source public --languages java,kotlin,groovy,scala --out-dir /tmp/sonar-repair-09-rules --default-rules-dir .ai-governance/sonar/default-rules", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "public-export-tmp", "ts": "20260614T155818"}
+{"cmd": "python3 scripts/sonar_export_rules.py validate --rules-dir /tmp/sonar-repair-09-rules", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "validate-rules-tmp", "ts": "20260614T155825"}
+{"cmd": "rg -n 'public-sonar-jvm-rules\\.(json|xml|csv)' docs/vscode-copilot-sonar-guide.md", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "docs-importer-formats", "ts": "20260614T155831"}
+{"cmd": "git status --porcelain", "cwd": "/Users/cfcc/Workshop/myprojects/sonaragent", "step": "diagnose-status-granularity", "ts": "20260614T155903"}

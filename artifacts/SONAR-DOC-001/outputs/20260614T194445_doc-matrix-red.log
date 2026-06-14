@@ -1,0 +1,10 @@
+MISSING install prerequisites: ['Python 3.11', 'Git']
+MISSING public setup: ['export --source public']
+MISSING agent mode: ['Agent mode']
+MISSING jvm prompts: ['Java generation', 'Kotlin generation', 'Groovy generation', 'Scala generation']
+MISSING troubleshooting: ['no-new-issues']
+MISSING security: ['Security', 'Never paste tokens']
+MISSING evidence: ['Evidence', 'artifacts/<TASK-ID>', 'sync-report.json']
+MISSING maintenance: ['Maintenance', 'stale active KB']
+MISSING counts: ['1041', '763', '175', '62', '41']
+checks=11 missing=9

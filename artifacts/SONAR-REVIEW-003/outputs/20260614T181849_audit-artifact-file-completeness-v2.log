@@ -1,0 +1,25 @@
+PROCESS-GOV-001: missing=[] empty=[] logs=3 diff_bytes=12858
+SONAR-GOV-001: missing=[] empty=[] logs=29 diff_bytes=135858
+SONAR-PACK-12: missing=[] empty=[] logs=8 diff_bytes=50789
+SONAR-PACK-13: missing=[] empty=[] logs=17 diff_bytes=503130
+SONAR-PACK-14: missing=[] empty=[] logs=20 diff_bytes=117521
+SONAR-PACK-15: missing=[] empty=[] logs=16 diff_bytes=3583037
+SONAR-PACK-16: missing=[] empty=[] logs=8 diff_bytes=54907
+SONAR-PACK-17: missing=[] empty=[] logs=16 diff_bytes=53862
+SONAR-PACK-18: missing=[] empty=[] logs=16 diff_bytes=26207286
+SONAR-REPAIR-00: missing=[] empty=[] logs=11 diff_bytes=31617
+SONAR-REPAIR-01: missing=[] empty=[] logs=8 diff_bytes=152912
+SONAR-REPAIR-02: missing=[] empty=[] logs=5 diff_bytes=61423
+SONAR-REPAIR-03: missing=[] empty=[] logs=8 diff_bytes=86488
+SONAR-REPAIR-04: missing=[] empty=[] logs=7 diff_bytes=93324
+SONAR-REPAIR-05: missing=[] empty=[] logs=6 diff_bytes=89555
+SONAR-REPAIR-06: missing=[] empty=[] logs=17 diff_bytes=44534
+SONAR-REPAIR-07: missing=[] empty=[] logs=7 diff_bytes=44603
+SONAR-REPAIR-08: missing=[] empty=[] logs=10 diff_bytes=36465
+SONAR-REPAIR-09: missing=[] empty=[] logs=8 diff_bytes=99600
+SONAR-REPAIR-10: missing=[] empty=[] logs=7 diff_bytes=40855
+SONAR-REPAIR-11: missing=[] empty=[] logs=14 diff_bytes=47035
+SONAR-REVIEW-001: missing=[] empty=[] logs=18 diff_bytes=39138
+SONAR-REVIEW-002: missing=[] empty=[] logs=28 diff_bytes=87393
+SONAR-REVIEW-003: missing=['summary.md', 'git/diff.patch'] empty=[] logs=16 diff_bytes=-1
+failures [('SONAR-REVIEW-003', ['summary.md', 'git/diff.patch'], [], 16)]

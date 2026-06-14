@@ -1,0 +1,6 @@
+test_sonarcloud_sys_tags_are_preserved_as_tags (tests.test_sonar_export_rules.SonarExportRulesTests.test_sonarcloud_sys_tags_are_preserved_as_tags) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.025s
+
+OK

@@ -1,0 +1,43 @@
+test_project_profile_precedence_wins_over_explicit_profiles (tests.test_sonar_export_rules.SonarExportRulesTests.test_project_profile_precedence_wins_over_explicit_profiles) ... FAIL
+test_explicit_profiles_used_when_project_profiles_missing (tests.test_sonar_export_rules.SonarExportRulesTests.test_explicit_profiles_used_when_project_profiles_missing) ... ok
+test_internal_language_keys_are_detected_from_api (tests.test_sonar_export_rules.SonarExportRulesTests.test_internal_language_keys_are_detected_from_api) ... FAIL
+test_language_key_overrides_beat_detected_keys (tests.test_sonar_export_rules.SonarExportRulesTests.test_language_key_overrides_beat_detected_keys) ... ok
+
+======================================================================
+FAIL: test_project_profile_precedence_wins_over_explicit_profiles (tests.test_sonar_export_rules.SonarExportRulesTests.test_project_profile_precedence_wins_over_explicit_profiles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 200, in test_project_profile_precedence_wins_over_explicit_profiles
+    self.assertEqual([call["qprofile"] for call in rule_calls], ["project-java-profile"])
+AssertionError: Lists differ: ['explicit-java-profile'] != ['project-java-profile']
+
+First differing element 0:
+'explicit-java-profile'
+'project-java-profile'
+
+- ['explicit-java-profile']
+?    ---- -
+
++ ['project-java-profile']
+?   ++++
+
+
+======================================================================
+FAIL: test_internal_language_keys_are_detected_from_api (tests.test_sonar_export_rules.SonarExportRulesTests.test_internal_language_keys_are_detected_from_api)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/cfcc/Workshop/myprojects/sonaragent/tests/test_sonar_export_rules.py", line 268, in test_internal_language_keys_are_detected_from_api
+    self.assertEqual([call["languages"] for call in rule_calls], ["kotlin-internal"])
+AssertionError: Lists differ: ['kotlin'] != ['kotlin-internal']
+
+First differing element 0:
+'kotlin'
+'kotlin-internal'
+
+- ['kotlin']
++ ['kotlin-internal']
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.027s
+
+FAILED (failures=2)

@@ -1,0 +1,46 @@
+MEMORY.md:48:- Decision: the committed public default metadata now records snapshot format, input path, provenance, and that the current pack is an offline fallback seed.
+MEMORY.md:77:- Decision: final repair conclusion is CONDITIONAL PASS because the public rule-pack gap is resolved through the importer-path clause rather than by committing a fuller public corpus.
+MEMORY.md:124:- Decision: the committed public default pack is documented as an offline fallback seed, not a full public Sonar JVM corpus.
+MEMORY.md:127:- Reason: current `review.md` listed the 4-rule public pack as a Major gap unless the importer-path acceptance was explicit and evidence-backed.
+MEMORY.md:134:- Decision: final current review conclusion is CONDITIONAL PASS.
+MEMORY.md:140:- Follow-up tasks: import a fuller traceable public JVM Sonar snapshot to upgrade from CONDITIONAL PASS to PASS.
+MEMORY.md:144:- Decision: upgrade from CONDITIONAL PASS to PASS through serialized public-pack waves: source discovery, importer compatibility, pack generation, validation/docs, and final review.
+MEMORY.md:147:- Reason: the remaining `SonarSkillgoal.md` gap is the 4-rule offline seed public default pack.
+MEMORY.md:148:- Affected scope: `docs/superpowers/plans/2026-06-14-sonar-public-pack-upgrade.md`, `tasks/sonar-public-pack/SONAR-PACK-12-planning.md`, `tasks/sonar-public-pack/SONAR-PACK-13-source-discovery.md`, `tasks/sonar-public-pack/SONAR-PACK-14-importer-compatibility.md`, `tasks/sonar-public-pack/SONAR-PACK-15-public-pack-generation.md`, `tasks/sonar-public-pack/SONAR-PACK-16-validation-docs.md`, `tasks/sonar-public-pack/SONAR-PACK-17-final-review.md`
+MEMORY.md:150:- Follow-up tasks: `SONAR-PACK-13-SOURCE-DISCOVERY`, `SONAR-PACK-14-IMPORTER-COMPATIBILITY`, `SONAR-PACK-15-PUBLIC-PACK-GENERATION`, `SONAR-PACK-16-VALIDATION-DOCS`, `SONAR-PACK-17-FINAL-REVIEW`
+MEMORY.md:159:- Follow-up tasks: `SONAR-PACK-14-IMPORTER-COMPATIBILITY`, `SONAR-PACK-15-PUBLIC-PACK-GENERATION`, `SONAR-PACK-16-VALIDATION-DOCS`, `SONAR-PACK-17-FINAL-REVIEW`
+MEMORY.md:168:- Follow-up tasks: `SONAR-PACK-15-PUBLIC-PACK-GENERATION`, `SONAR-PACK-16-VALIDATION-DOCS`, `SONAR-PACK-17-FINAL-REVIEW`
+MEMORY.md:172:- Decision: replaced the 4-rule public default seed with a committed 1041-rule public JVM pack imported from the public SonarCloud rules API under `organization=sonarsource`.
+MEMORY.md:178:- Follow-up tasks: `SONAR-PACK-16-VALIDATION-DOCS`, `SONAR-PACK-17-FINAL-REVIEW`
+MEMORY.md:187:- Follow-up tasks: `SONAR-PACK-17-FINAL-REVIEW`
+MEMORY.md:189:## 2026-06-14 - SONAR-PACK-17 Final Public Pack Review
+MEMORY.md:195:- Evidence path: `artifacts/SONAR-PACK-17/`
+MEMORY.md:200:- Decision: current `review.md` conclusion is FAIL despite the 1041-rule default pack passing, because `.ai-governance/sonar/rules/**` remains a stale 4-rule active KB.
+MEMORY.md:208:## 2026-06-14 - SONAR-PACK-18 Active KB Sync
+MEMORY.md:213:- Reason: `SONAR-REVIEW-002` found the default pack was upgraded but the direct-consumption active KB remained the stale 4-rule output.
+MEMORY.md:214:- Affected scope: `tasks/sonar-public-pack/SONAR-PACK-18-active-kb-sync.md`, `tests/test_sonar_export_rules.py`, `.ai-governance/sonar/rules/**`, `review.md`, `MEMORY.md`
+MEMORY.md:215:- Evidence path: `artifacts/SONAR-PACK-18/`
+review.md:9:上一轮 `review.md` 的 Major GAP 已修复：`.ai-governance/sonar/default-rules/**` 是可追溯的 1041-rule SonarCloud JVM public default pack，且 `.ai-governance/sonar/rules/**` 现在已从该 committed default pack 重新生成，不再是旧 4-rule active KB。
+review.md:21:- RED freshness test 证明旧 active KB 漂移会失败：`artifacts/SONAR-PACK-18/outputs/20260614T180353_red-active-kb-freshness-test.log`。
+review.md:22:- GREEN freshness test 通过：`artifacts/SONAR-PACK-18/outputs/20260614T180410_green-active-kb-freshness-test.log`。
+review.md:23:- Active count inspection 记录 metadata 与 active/sync-report counts 对齐：`artifacts/SONAR-PACK-18/outputs/20260614T180423_inspect-active-counts.log`。
+review.md:24:- Full unittest 通过：`artifacts/SONAR-PACK-18/outputs/20260614T180435_full-unittest.log`。
+review.md:25:- Active KB validate/summarize/二次 validate 通过：`artifacts/SONAR-PACK-18/outputs/20260614T180441_validate-active-kb.log`、`artifacts/SONAR-PACK-18/outputs/20260614T180447_summarize-active-kb.log`、`artifacts/SONAR-PACK-18/outputs/20260614T180451_validate-after-summarize.log`。
+review.md:64:   - 不必须。用户要求 freshness validation 或 regression coverage；新增 committed-state unittest 是最小可验证保护。该测试在 stale 4-rule active KB 下失败，修复后通过。
+review.md:79:SONAR-PACK-18 原子边界：
+review.md:81:- Task file：`tasks/sonar-public-pack/SONAR-PACK-18-active-kb-sync.md`。
+review.md:82:- Evidence path：`artifacts/SONAR-PACK-18/`。
+review.md:83:- Allowed files：task file、`tests/test_sonar_export_rules.py`、`.ai-governance/sonar/rules/**`、`review.md`、`MEMORY.md`、`artifacts/SONAR-PACK-18/**`。
+review.md:94:Evidence gate final validation is part of `SONAR-PACK-18` closure and its output is recorded under `artifacts/SONAR-PACK-18/`.
+review.md:108:1. **Committed active rules KB 仍是旧 4-rule output，与 1041-rule default pack 不一致。**
+review.md:122:- 保持当前 `SONAR-PACK-18` freshness regression test。
+review.md:130:理由：当前实现已同时满足 traceable 1041-rule public default pack 和 committed active local normalized rules knowledge base 两个要求；active KB 覆盖 Java/Kotlin/Groovy/Scala，counts 与 default metadata 完全一致；新测试能防止本次 stale drift 再次静默通过；完整测试与 active KB validate/summarize 已通过；`SONAR-PACK-18` 构成本结论的审计证据。
+.ai-governance/sonar/evidence/final-review-report.md:9:The committed public default pack is no longer a 4-rule fallback. It is a traceable 1041-rule JVM pack imported from the public SonarCloud rules API under `organization=sonarsource`, committed under `.ai-governance/sonar/default-rules/`, and usable without live public internet during normal development.
+.ai-governance/sonar/evidence/final-review-report.md:11:The formal repository review conclusion is updated in `review.md` by `SONAR-PACK-17`.
+.ai-governance/sonar/evidence/final-review-report.md:45:- Atomic evidence gates passed for `SONAR-PACK-12` through `SONAR-PACK-16`.
+.ai-governance/sonar/evidence/implementation-report.md:41:`python3 -m unittest discover -s tests -v` ran 25 tests and passed.
+.ai-governance/sonar/evidence/public-rules-source-decision.md:72:- The previous 4-rule fixture snapshot: rejected because it is an offline seed, not a usable public default pack.
+docs/superpowers/plans/2026-06-14-sonar-public-pack-upgrade.md:5:**Goal:** Upgrade the committed public JVM Sonar default pack from a 4-rule seed to a usable, traceable default pack covering Java, Kotlin, Groovy, and Scala.
+docs/superpowers/plans/2026-06-14-sonar-public-pack-upgrade.md:93:- Update tests proving the pack is no longer a 4-rule seed.
+docs/superpowers/plans/2026-06-14-sonar-public-pack-upgrade.md:105:Task: `tasks/sonar-public-pack/SONAR-PACK-17-final-review.md`
+docs/superpowers/plans/2026-06-14-sonar-public-pack-upgrade.md:118:6. `SONAR-PACK-17-FINAL-REVIEW`

@@ -1,0 +1,40 @@
+{
+  "commands_run": [
+    "python scripts/sonar_export_rules.py export --source public --languages java,kotlin,groovy,scala --out-dir .ai-governance/sonar/rules --default-rules-dir .ai-governance/sonar/default-rules"
+  ],
+  "fallback": {
+    "reason": "",
+    "used": false
+  },
+  "languages_requested": [
+    "java",
+    "kotlin",
+    "groovy",
+    "scala"
+  ],
+  "languages_resolved": [
+    "groovy",
+    "java",
+    "kotlin",
+    "scala"
+  ],
+  "profile_keys_used": [],
+  "rule_counts_by_language": {
+    "groovy": 62,
+    "java": 763,
+    "kotlin": 175,
+    "scala": 41
+  },
+  "rule_counts_by_severity": {
+    "BLOCKER": 75,
+    "CRITICAL": 196,
+    "INFO": 19,
+    "MAJOR": 491,
+    "MINOR": 260
+  },
+  "secrets_redacted": true,
+  "source_type": "public-default",
+  "sync_mode": "public",
+  "timestamp": "2026-06-14T10:04:03Z",
+  "warnings": []
+}

@@ -1,0 +1,12 @@
+{
+  "issues": [
+    {
+      "key": "ISSUE-1",
+      "rule": "java:S112",
+      "severity": "MAJOR",
+      "component": "demo:src/main/java/App.java",
+      "status": "OPEN",
+      "language": "java"
+    }
+  ]
+}
